@@ -21,6 +21,12 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Netlify build output
+.netlify/
+
+# Local config backups
+*.bak
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

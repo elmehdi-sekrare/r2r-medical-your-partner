@@ -5,7 +5,7 @@ import { openQuickView } from "@/lib/quick-view";
 import { AvailabilityBadge, PriceStatusBadge } from "@/components/AvailabilityBadge";
 import { BrandMark } from "@/components/Brand";
 import type { Product } from "@/data/products";
-import { getCategory, getProductMeta } from "@/data/products";
+import { getCategory, getFallbackImage, getProductMeta } from "@/data/products";
 import { getIcon } from "@/lib/icon-map";
 import { addToQuote, removeFromQuote, toggleCompare, toggleFavorite, useCompare, useFavorites, useQuoteBasket } from "@/lib/quote";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,7 @@ export function ProductImageFallback({
 }
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+  const [src, setSrc] = useState<string | undefined>(product.image || getFallbackImage(product));
   const [errored, setErrored] = useState(false);
   const cat = getCategory(product.categorySlug);
   const favorites = useFavorites();
@@ -83,13 +84,17 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       >
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm">
           <div className="absolute inset-0 brand-circuit opacity-25 transition-opacity duration-300 group-hover:opacity-40" />
-          {!errored && product.image ? (
+          {!errored && src ? (
             <img
-              src={product.image}
+              src={src}
               alt={product.name}
               loading="lazy"
               referrerPolicy="no-referrer"
-              onError={() => setErrored(true)}
+              onError={() => {
+                const next = getFallbackImage(product, src);
+                if (next && next !== src) setSrc(next);
+                else setErrored(true);
+              }}
               className="relative h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
             />
           ) : (

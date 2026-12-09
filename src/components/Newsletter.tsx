@@ -34,7 +34,7 @@ export function Newsletter() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="votre@email.com"
             required
-            className="h-10 flex-1 rounded-lg bg-muted px-3 text-sm outline-none focus:ring-2 focus:ring-primary"
+            className="h-10 min-w-0 flex-1 rounded-lg bg-muted px-3 text-sm outline-none focus:ring-2 focus:ring-primary"
           />
           <button
             type="submit"

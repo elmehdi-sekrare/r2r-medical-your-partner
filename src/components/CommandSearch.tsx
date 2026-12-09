@@ -210,7 +210,7 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
                   </div>
                   <p className="text-sm font-semibold">Recherche rapide</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Tapez pour trouver parmi 412 produits médicaux
+                    Tapez pour trouver parmi 838+ produits médicaux
                   </p>
                 </div>
               )}

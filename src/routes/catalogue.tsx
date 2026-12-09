@@ -2,17 +2,17 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, PackageCheck, Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { CATEGORIES, PRODUCTS, PRODUCT_TYPES, PRODUCT_USE_CASES, getProductMeta } from "@/data/products";
+import { CATEGORIES, PRODUCTS, PRODUCT_TYPES, PRODUCT_USE_CASES, SPECIALTIES, getProductMeta } from "@/data/products";
 import { EmptyState } from "@/components/EmptyState";
 import { ProductCard } from "@/components/ProductCard";
 import { SearchSuggestions } from "@/components/SearchSuggestions";
-import { useRecentlyViewed } from "@/lib/quote";
 import { canonical, seoMeta } from "@/lib/seo";
 import { buildWhatsAppMessageUrl } from "@/lib/whatsapp";
 import { z } from "zod";
 
 const searchSchema = z.object({
   category: z.string().optional(),
+  specialty: z.string().optional(),
   q: z.string().optional(),
   type: z.string().optional(),
   use: z.string().optional(),
@@ -68,12 +68,11 @@ function expandSearch(value: string) {
 
 function CataloguePage() {
   const navigate = useNavigate({ from: "/catalogue" });
-  const { category, q, type, use, availability, sort } = Route.useSearch();
+  const { category, specialty, q, type, use, availability, sort } = Route.useSearch();
   const [query, setQuery] = useState(q ?? "");
   const [shown, setShown] = useState(PAGE_SIZE);
   const [mobileFilters, setMobileFilters] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
-  const recent = useRecentlyViewed();
 
   const filtered = useMemo(() => {
     const searchTerms = expandSearch(query);
@@ -82,6 +81,7 @@ function CataloguePage() {
       const haystack = normalizeSearch(
         `${p.name} ${p.rawName} ${p.category} ${meta.productType} ${meta.useCase} ${meta.brand}`,
       );
+      if (specialty && p.specialtySlug !== specialty) return false;
       if (category && p.categorySlug !== category) return false;
       if (type && meta.productType !== type) return false;
       if (use && meta.useCase !== use) return false;
@@ -96,15 +96,20 @@ function CataloguePage() {
       if (sort === "name-desc") return b.name.localeCompare(a.name);
       return a.name.localeCompare(b.name);
     });
-  }, [availability, category, query, sort, type, use]);
+  }, [availability, category, specialty, query, sort, type, use]);
 
   const visible = filtered.slice(0, shown);
   const suggestedCategories = CATEGORIES.filter((item) =>
     expandSearch(query).some((term) => normalizeSearch(item.name).includes(term)),
   ).slice(0, 3);
   const selectedCategory = CATEGORIES.find((item) => item.slug === category);
+  const selectedSpecialty = SPECIALTIES.find((item) => item.slug === specialty);
+  const visibleCategories = specialty
+    ? CATEGORIES.filter((c) => c.specialtySlug === specialty)
+    : CATEGORIES;
   const activeFilters = [
     query && `Recherche: ${query}`,
+    selectedSpecialty && `Spécialité: ${selectedSpecialty.name}`,
     selectedCategory && `Catégorie: ${selectedCategory.name}`,
     type && `Type: ${type}`,
     use && `Usage: ${use}`,
@@ -116,6 +121,13 @@ function CataloguePage() {
 
   const setCategory = (slug: string | undefined) => {
     navigate({ search: (s: Record<string, string | undefined>) => ({ ...s, category: slug }) });
+    setShown(PAGE_SIZE);
+  };
+
+  const setSpecialty = (slug: string | undefined) => {
+    navigate({
+      search: (s: Record<string, string | undefined>) => ({ ...s, specialty: slug, category: undefined }),
+    });
     setShown(PAGE_SIZE);
   };
 
@@ -219,6 +231,20 @@ function CataloguePage() {
       </div>
 
       <div>
+        <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Spécialité</label>
+        <select
+          value={specialty ?? ""}
+          onChange={(event) => setSpecialty(event.target.value || undefined)}
+          className="mt-2 h-11 w-full rounded-xl border border-transparent bg-muted px-3 text-sm outline-none focus:border-primary"
+        >
+          <option value="">Toutes les spécialités</option>
+          {SPECIALTIES.map((s) => (
+            <option key={s.slug} value={s.slug}>{s.name} ({s.count})</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
         <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Catégories</label>
         <div className="mt-2 space-y-1">
           <button
@@ -230,7 +256,7 @@ function CataloguePage() {
             <span>Toutes</span>
             <span className="text-xs opacity-70">{PRODUCTS.length}</span>
           </button>
-          {CATEGORIES.map((c) => (
+          {visibleCategories.map((c) => (
             <button
               key={c.slug}
               onClick={() => setCategory(c.slug)}
@@ -405,19 +431,8 @@ function CataloguePage() {
               </div>
             </div>
           )}
-          {!category && !query && recent.length > 0 && (
-            <section className="mb-8">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-display text-xl font-bold">Récemment consultés</h2>
-                <span className="text-xs text-muted-foreground">{recent.length} produit{recent.length > 1 ? "s" : ""}</span>
-              </div>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {recent.slice(0, 3).map((product, index) => (
-                  <ProductCard key={product.slug} product={product} index={index} />
-                ))}
-              </div>
-            </section>
-          )}
+          {/* "Récemment consultés" removed from catalogue/filter pages to avoid confusion
+              with category results (client request). */}
           {visible.length === 0 ? (
             <EmptyState
               icon={PackageCheck}

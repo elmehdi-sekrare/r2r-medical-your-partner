@@ -1,93 +1,934 @@
-// Auto-generated. 412 products from r2rmedical.ma
-export type Category = {
-  slug: string;
-  name: string;
-  icon: string;
-  description: string;
-  count: number;
-};
-
+// Auto-generated from PDF + reclassified existing products.
+// Hierarchy: Specialty → Category → Product.
+export type Specialty = { slug: string; name: string; icon: string; description: string; categorySlugs: string[]; count: number };
+export type Category = { slug: string; name: string; specialtySlug: string; icon: string; description: string; count: number };
 export type Product = {
-  slug: string;
-  name: string;
-  rawName: string;
-  categorySlug: string;
-  category: string;
-  image: string;
-  sourceUrl: string;
-  price: string;
+  slug: string; name: string; rawName: string;
+  categorySlug: string; category: string; specialtySlug: string;
+  image: string; sourceUrl: string; price: string; description: string;
 };
 
-export const CATEGORIES: Category[] = [
+export const SPECIALTIES: Specialty[] = [
+  {
+    "slug": "anesthesie-reanimation",
+    "name": "Anesthésie & Réanimation",
+    "icon": "Activity",
+    "description": "Tout l'équipement pour le bloc, la salle de réveil et la réanimation : circuits patient, sondes, masques, ballons, cathéters.",
+    "categorySlugs": [
+      "kit-peridural",
+      "aiguilles-rachis",
+      "circuit-patient",
+      "filtres-antibacteriens",
+      "systeme-drainage",
+      "sondes-aspiration",
+      "masques-nebuliseur",
+      "masques-haute-concentration",
+      "masques-oxygene",
+      "lunettes-oxygene",
+      "masques-anesthesie",
+      "masques-larynges",
+      "sondes-gastriques",
+      "sondes-salem",
+      "sondes-intubation",
+      "sondes-carlens",
+      "sondes-fogarty",
+      "ballons-anesthesie",
+      "canules-guedel",
+      "insufflateurs",
+      "catheters",
+      "anesthesie-divers"
+    ],
+    "count": 229
+  },
+  {
+    "slug": "urologie",
+    "name": "Urologie",
+    "icon": "Droplet",
+    "description": "Sondes de Foley, sondes JJ, sondes Dufour, sondes urétérales et accessoires urinaires.",
+    "categorySlugs": [
+      "sondes-foley",
+      "sondes-jj",
+      "sondes-dufour",
+      "sondes-ureterales",
+      "poches-urines"
+    ],
+    "count": 40
+  },
+  {
+    "slug": "biopsie-ponction",
+    "name": "Biopsie & Ponction",
+    "icon": "Crosshair",
+    "description": "Trocards de biopsie ostéo-médullaire, hépatique, pistolets automatiques et aiguilles de Chiba.",
+    "categorySlugs": [
+      "trocards-bom",
+      "trocards-myelogramme",
+      "trocards-hepatique",
+      "trocards-semi-auto",
+      "trocards-auto",
+      "aiguilles-chiba"
+    ],
+    "count": 41
+  },
+  {
+    "slug": "sutures",
+    "name": "Fils de Suture",
+    "icon": "Link2",
+    "description": "Fils résorbables (Vicryl, Rapid), non-résorbables (Prolène, Nylon) et soie pour toutes spécialités.",
+    "categorySlugs": [
+      "sutures-vicryl",
+      "sutures-prolene",
+      "sutures-nylon",
+      "sutures-rapid",
+      "sutures-soie"
+    ],
+    "count": 18
+  },
+  {
+    "slug": "aiguilles-seringues",
+    "name": "Aiguilles & Seringues",
+    "icon": "Syringe",
+    "description": "Aiguilles stériles 18G→30G, seringues 1cc→60cc, seringues à insuline et seringues Luer-Lock.",
+    "categorySlugs": [
+      "aiguilles-steriles",
+      "seringues",
+      "seringues-insuline"
+    ],
+    "count": 31
+  },
+  {
+    "slug": "perfusion-transfusion",
+    "name": "Perfusion & Transfusion",
+    "icon": "Droplets",
+    "description": "Perfuseurs, transfuseurs, robinets 3 voies, prolongateurs et sets de pression.",
+    "categorySlugs": [
+      "perfuseurs",
+      "transfuseurs",
+      "robinets-3voies",
+      "sets-pression"
+    ],
+    "count": 19
+  },
+  {
+    "slug": "instruments-chirurgicaux",
+    "name": "Instruments Chirurgicaux",
+    "icon": "Scissors",
+    "description": "Pinces, ciseaux, bistouris, boîtes de chirurgie, manches et instruments réutilisables.",
+    "categorySlugs": [
+      "pinces",
+      "ciseaux",
+      "bistouris-manches",
+      "boites-chirurgie",
+      "instruments-divers"
+    ],
+    "count": 27
+  },
+  {
+    "slug": "chirurgie-generale",
+    "name": "Chirurgie Générale & Cœlioscopie",
+    "icon": "Stethoscope",
+    "description": "Trocarts cœlioscopie, clips hémostatiques, plaques à hernie, agrafeuses et lames de bistouri.",
+    "categorySlugs": [
+      "trocarts-celioscopie",
+      "clips-hemostatiques",
+      "lames-bistouri",
+      "plaques-hernie",
+      "agrafeuses"
+    ],
+    "count": 26
+  },
+  {
+    "slug": "gynecologie",
+    "name": "Gynécologie & Obstétrique",
+    "icon": "Heart",
+    "description": "Spéculums, curettes, bandelettes urinaires, gel échographique et accessoires obstétricaux.",
+    "categorySlugs": [
+      "speculums",
+      "curettes",
+      "tests-grossesse"
+    ],
+    "count": 8
+  },
+  {
+    "slug": "traumatologie",
+    "name": "Traumatologie & Plâtrerie",
+    "icon": "Bone",
+    "description": "Bandes de résine, jersey, bandes de protection, Tensoplast et matériel de contention.",
+    "categorySlugs": [
+      "bandes-resine",
+      "jersey",
+      "bandes-protection",
+      "tensoplast"
+    ],
+    "count": 18
+  },
+  {
+    "slug": "radiologie",
+    "name": "Radiologie & Imagerie",
+    "icon": "Image",
+    "description": "Films FujiFilm, papier Sony pour échographes, gel d'échographie et accessoires radio.",
+    "categorySlugs": [
+      "films-radio",
+      "papier-echographe",
+      "gel-echo"
+    ],
+    "count": 9
+  },
+  {
+    "slug": "diagnostic-monitoring",
+    "name": "Diagnostic & Monitoring",
+    "icon": "HeartPulse",
+    "description": "Stéthoscopes, tensiomètres, ECG, oxymètres, moniteurs multi-paramètres et électrodes.",
+    "categorySlugs": [
+      "diagnostic",
+      "electrodes"
+    ],
+    "count": 84
+  },
   {
     "slug": "oxygenotherapie",
     "name": "Oxygénothérapie & Respiratoire",
     "icon": "Wind",
-    "description": "Concentrateurs, CPAP, nébuliseurs et accessoires respiratoires.",
-    "count": 34
+    "description": "Concentrateurs, CPAP, nébuliseurs, lunettes à oxygène et accessoires respiratoires.",
+    "categorySlugs": [
+      "oxygenotherapie"
+    ],
+    "count": 22
   },
   {
-    "slug": "anesthesie",
-    "name": "Anesthésie & Réanimation",
-    "icon": "Activity",
-    "description": "Laryngoscopes, sondes, masques et matériel de réanimation.",
-    "count": 73
-  },
-  {
-    "slug": "consommables",
-    "name": "Dispositifs Médicaux & Consommables",
-    "icon": "Package",
-    "description": "Consommables médicaux pour usage hospitalier et clinique.",
-    "count": 55
-  },
-  {
-    "slug": "diagnostic",
-    "name": "Diagnostic & Monitoring",
-    "icon": "Stethoscope",
-    "description": "Stéthoscopes, tensiomètres, ECG, oxymètres et moniteurs.",
-    "count": 78
-  },
-  {
-    "slug": "orthopedie",
+    "slug": "orthopedie-maintien",
     "name": "Orthopédie & Maintien",
     "icon": "Bone",
-    "description": "Orthèses, ceintures, attelles et supports orthopédiques.",
+    "description": "Orthèses, ceintures, attelles et supports orthopédiques pour rééducation et maintien.",
+    "categorySlugs": [
+      "orthopedie"
+    ],
     "count": 62
-  },
-  {
-    "slug": "protection",
-    "name": "Protection & Hygiène",
-    "icon": "ShieldCheck",
-    "description": "Gants, tabliers, protections anti-X et hygiène.",
-    "count": 31
   },
   {
     "slug": "mobilite",
     "name": "Mobilité & Aide au Déplacement",
     "icon": "Accessibility",
-    "description": "Fauteuils roulants, déambulateurs, cannes et béquilles.",
-    "count": 25
+    "description": "Fauteuils roulants, déambulateurs, cannes et béquilles pour autonomie patient.",
+    "categorySlugs": [
+      "mobilite"
+    ],
+    "count": 37
   },
   {
-    "slug": "instruments",
-    "name": "Instruments Chirurgicaux",
-    "icon": "Scissors",
-    "description": "Pinces, ciseaux, bistouris et instruments chirurgicaux.",
-    "count": 27
+    "slug": "protection-hygiene",
+    "name": "Protection & Hygiène",
+    "icon": "ShieldCheck",
+    "description": "Gants latex/nitrile, masques, charlottes, surblouses, gels hydroalcooliques et alcools.",
+    "categorySlugs": [
+      "gants",
+      "masques-protection",
+      "non-tisse",
+      "hygiene-solutions"
+    ],
+    "count": 55
   },
   {
-    "slug": "pansements",
+    "slug": "pansements-soins",
     "name": "Pansements & Soins",
     "icon": "Bandage",
-    "description": "Pansements, compresses, gazes et matériel de soins.",
-    "count": 21
+    "description": "Compresses stériles, gazes, sparadraps, coton hydrophile et matériel de soins infirmiers.",
+    "categorySlugs": [
+      "pansements",
+      "sparadraps",
+      "coton-hydrophile"
+    ],
+    "count": 27
   },
   {
     "slug": "sterilisation",
     "name": "Stérilisation",
     "icon": "Sparkles",
-    "description": "Stérilisateurs, autoclaves et indicateurs de stérilisation.",
+    "description": "Gaines, rubans témoins, tests Bowie-Dick, intégrateurs et stérilisateurs autoclaves.",
+    "categorySlugs": [
+      "gaines-sterilisation",
+      "indicateurs-sterilisation"
+    ],
+    "count": 13
+  },
+  {
+    "slug": "divers",
+    "name": "Divers & Consommables",
+    "icon": "Package",
+    "description": "Aspirateurs mobiles, papiers ECG, brassards, housses caméra/microscope et accessoires divers.",
+    "categorySlugs": [
+      "aspirateurs",
+      "housses",
+      "papiers-ecg",
+      "divers-consommables"
+    ],
+    "count": 72
+  }
+];
+
+export const CATEGORIES: Category[] = [
+  {
+    "slug": "kit-peridural",
+    "name": "Kits Péridurale",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Syringe",
+    "description": "Sous-catégorie Kits Péridurale — Anesthésie & Réanimation.",
+    "count": 1
+  },
+  {
+    "slug": "aiguilles-rachis",
+    "name": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Syringe",
+    "description": "Sous-catégorie Aiguilles de Rachianesthésie — Anesthésie & Réanimation.",
     "count": 6
+  },
+  {
+    "slug": "circuit-patient",
+    "name": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Circuits Patient — Anesthésie & Réanimation.",
+    "count": 13
+  },
+  {
+    "slug": "filtres-antibacteriens",
+    "name": "Filtres Antibactériens",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Filter",
+    "description": "Sous-catégorie Filtres Antibactériens — Anesthésie & Réanimation.",
+    "count": 4
+  },
+  {
+    "slug": "systeme-drainage",
+    "name": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Droplet",
+    "description": "Sous-catégorie Systèmes de Drainage — Anesthésie & Réanimation.",
+    "count": 8
+  },
+  {
+    "slug": "sondes-aspiration",
+    "name": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Sondes d'Aspiration — Anesthésie & Réanimation.",
+    "count": 9
+  },
+  {
+    "slug": "masques-nebuliseur",
+    "name": "Masques Nébuliseur",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Masques Nébuliseur — Anesthésie & Réanimation.",
+    "count": 4
+  },
+  {
+    "slug": "masques-haute-concentration",
+    "name": "Masques Haute Concentration",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Masques Haute Concentration — Anesthésie & Réanimation.",
+    "count": 3
+  },
+  {
+    "slug": "masques-oxygene",
+    "name": "Masques à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Masques à Oxygène — Anesthésie & Réanimation.",
+    "count": 2
+  },
+  {
+    "slug": "lunettes-oxygene",
+    "name": "Lunettes à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Lunettes à Oxygène — Anesthésie & Réanimation.",
+    "count": 5
+  },
+  {
+    "slug": "masques-anesthesie",
+    "name": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Masques d'Anesthésie — Anesthésie & Réanimation.",
+    "count": 24
+  },
+  {
+    "slug": "masques-larynges",
+    "name": "Masques Laryngés",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Masques Laryngés — Anesthésie & Réanimation.",
+    "count": 5
+  },
+  {
+    "slug": "sondes-gastriques",
+    "name": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Sondes Gastriques — Anesthésie & Réanimation.",
+    "count": 16
+  },
+  {
+    "slug": "sondes-salem",
+    "name": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Sondes de Salem — Anesthésie & Réanimation.",
+    "count": 7
+  },
+  {
+    "slug": "sondes-intubation",
+    "name": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Sondes d'Intubation — Anesthésie & Réanimation.",
+    "count": 33
+  },
+  {
+    "slug": "sondes-carlens",
+    "name": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Sondes de Carlens — Anesthésie & Réanimation.",
+    "count": 7
+  },
+  {
+    "slug": "sondes-fogarty",
+    "name": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Sondes Fogarty — Anesthésie & Réanimation.",
+    "count": 7
+  },
+  {
+    "slug": "ballons-anesthesie",
+    "name": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Circle",
+    "description": "Sous-catégorie Ballons d'Anesthésie — Anesthésie & Réanimation.",
+    "count": 6
+  },
+  {
+    "slug": "canules-guedel",
+    "name": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Canules de Guedel — Anesthésie & Réanimation.",
+    "count": 6
+  },
+  {
+    "slug": "insufflateurs",
+    "name": "Insufflateurs",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Wind",
+    "description": "Sous-catégorie Insufflateurs — Anesthésie & Réanimation.",
+    "count": 3
+  },
+  {
+    "slug": "catheters",
+    "name": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Activity",
+    "description": "Sous-catégorie Cathéters Veineux & Artériels — Anesthésie & Réanimation.",
+    "count": 17
+  },
+  {
+    "slug": "anesthesie-divers",
+    "name": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "icon": "Package",
+    "description": "Sous-catégorie Anesthésie - Divers — Anesthésie & Réanimation.",
+    "count": 43
+  },
+  {
+    "slug": "sondes-foley",
+    "name": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "icon": "Droplet",
+    "description": "Sous-catégorie Sondes de Foley — Urologie.",
+    "count": 14
+  },
+  {
+    "slug": "sondes-jj",
+    "name": "Sondes Double J (JJ)",
+    "specialtySlug": "urologie",
+    "icon": "Droplet",
+    "description": "Sous-catégorie Sondes Double J (JJ) — Urologie.",
+    "count": 5
+  },
+  {
+    "slug": "sondes-dufour",
+    "name": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "icon": "Droplet",
+    "description": "Sous-catégorie Sondes Dufour Prostatiques — Urologie.",
+    "count": 6
+  },
+  {
+    "slug": "sondes-ureterales",
+    "name": "Sondes Urétérales",
+    "specialtySlug": "urologie",
+    "icon": "Droplet",
+    "description": "Sous-catégorie Sondes Urétérales — Urologie.",
+    "count": 3
+  },
+  {
+    "slug": "poches-urines",
+    "name": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "icon": "Droplet",
+    "description": "Sous-catégorie Poches & Accessoires Urinaires — Urologie.",
+    "count": 12
+  },
+  {
+    "slug": "trocards-bom",
+    "name": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "icon": "Crosshair",
+    "description": "Sous-catégorie Trocards Biopsie Ostéo-Médullaire — Biopsie & Ponction.",
+    "count": 6
+  },
+  {
+    "slug": "trocards-myelogramme",
+    "name": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "icon": "Crosshair",
+    "description": "Sous-catégorie Trocards Myélogramme — Biopsie & Ponction.",
+    "count": 8
+  },
+  {
+    "slug": "trocards-hepatique",
+    "name": "Trocards Biopsie Hépatique",
+    "specialtySlug": "biopsie-ponction",
+    "icon": "Crosshair",
+    "description": "Sous-catégorie Trocards Biopsie Hépatique — Biopsie & Ponction.",
+    "count": 3
+  },
+  {
+    "slug": "trocards-semi-auto",
+    "name": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "icon": "Crosshair",
+    "description": "Sous-catégorie Trocards Semi-Automatiques — Biopsie & Ponction.",
+    "count": 12
+  },
+  {
+    "slug": "trocards-auto",
+    "name": "Pistolets Biopsie Automatique",
+    "specialtySlug": "biopsie-ponction",
+    "icon": "Crosshair",
+    "description": "Sous-catégorie Pistolets Biopsie Automatique — Biopsie & Ponction.",
+    "count": 5
+  },
+  {
+    "slug": "aiguilles-chiba",
+    "name": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "icon": "Crosshair",
+    "description": "Sous-catégorie Aiguilles de Chiba — Biopsie & Ponction.",
+    "count": 7
+  },
+  {
+    "slug": "sutures-vicryl",
+    "name": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "icon": "Link2",
+    "description": "Sous-catégorie Vicryl (Résorbable) — Fils de Suture.",
+    "count": 11
+  },
+  {
+    "slug": "sutures-prolene",
+    "name": "Prolène (Non-Résorbable)",
+    "specialtySlug": "sutures",
+    "icon": "Link2",
+    "description": "Sous-catégorie Prolène (Non-Résorbable) — Fils de Suture.",
+    "count": 1
+  },
+  {
+    "slug": "sutures-nylon",
+    "name": "Nylon (Monofilament)",
+    "specialtySlug": "sutures",
+    "icon": "Link2",
+    "description": "Sous-catégorie Nylon (Monofilament) — Fils de Suture.",
+    "count": 4
+  },
+  {
+    "slug": "sutures-rapid",
+    "name": "Rapid (Résorption Rapide)",
+    "specialtySlug": "sutures",
+    "icon": "Link2",
+    "description": "Sous-catégorie Rapid (Résorption Rapide) — Fils de Suture.",
+    "count": 1
+  },
+  {
+    "slug": "sutures-soie",
+    "name": "Soie",
+    "specialtySlug": "sutures",
+    "icon": "Link2",
+    "description": "Sous-catégorie Soie — Fils de Suture.",
+    "count": 1
+  },
+  {
+    "slug": "aiguilles-steriles",
+    "name": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
+    "icon": "Syringe",
+    "description": "Sous-catégorie Aiguilles Stériles — Aiguilles & Seringues.",
+    "count": 11
+  },
+  {
+    "slug": "seringues",
+    "name": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "icon": "Syringe",
+    "description": "Sous-catégorie Seringues — Aiguilles & Seringues.",
+    "count": 18
+  },
+  {
+    "slug": "seringues-insuline",
+    "name": "Seringues à Insuline",
+    "specialtySlug": "aiguilles-seringues",
+    "icon": "Syringe",
+    "description": "Sous-catégorie Seringues à Insuline — Aiguilles & Seringues.",
+    "count": 2
+  },
+  {
+    "slug": "perfuseurs",
+    "name": "Perfuseurs",
+    "specialtySlug": "perfusion-transfusion",
+    "icon": "Droplets",
+    "description": "Sous-catégorie Perfuseurs — Perfusion & Transfusion.",
+    "count": 3
+  },
+  {
+    "slug": "transfuseurs",
+    "name": "Transfuseurs",
+    "specialtySlug": "perfusion-transfusion",
+    "icon": "Droplets",
+    "description": "Sous-catégorie Transfuseurs — Perfusion & Transfusion.",
+    "count": 1
+  },
+  {
+    "slug": "robinets-3voies",
+    "name": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
+    "icon": "Droplets",
+    "description": "Sous-catégorie Robinets 3 Voies & Prolongateurs — Perfusion & Transfusion.",
+    "count": 9
+  },
+  {
+    "slug": "sets-pression",
+    "name": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "icon": "Droplets",
+    "description": "Sous-catégorie Sets de Pression — Perfusion & Transfusion.",
+    "count": 6
+  },
+  {
+    "slug": "pinces",
+    "name": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
+    "icon": "Scissors",
+    "description": "Sous-catégorie Pinces Chirurgicales — Instruments Chirurgicaux.",
+    "count": 14
+  },
+  {
+    "slug": "ciseaux",
+    "name": "Ciseaux Chirurgicaux",
+    "specialtySlug": "instruments-chirurgicaux",
+    "icon": "Scissors",
+    "description": "Sous-catégorie Ciseaux Chirurgicaux — Instruments Chirurgicaux.",
+    "count": 4
+  },
+  {
+    "slug": "bistouris-manches",
+    "name": "Bistouris & Manches",
+    "specialtySlug": "instruments-chirurgicaux",
+    "icon": "Scissors",
+    "description": "Sous-catégorie Bistouris & Manches — Instruments Chirurgicaux.",
+    "count": 2
+  },
+  {
+    "slug": "boites-chirurgie",
+    "name": "Boîtes de Chirurgie",
+    "specialtySlug": "instruments-chirurgicaux",
+    "icon": "Scissors",
+    "description": "Sous-catégorie Boîtes de Chirurgie — Instruments Chirurgicaux.",
+    "count": 1
+  },
+  {
+    "slug": "instruments-divers",
+    "name": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
+    "icon": "Scissors",
+    "description": "Sous-catégorie Autres Instruments — Instruments Chirurgicaux.",
+    "count": 6
+  },
+  {
+    "slug": "trocarts-celioscopie",
+    "name": "Trocarts Cœlioscopie",
+    "specialtySlug": "chirurgie-generale",
+    "icon": "Stethoscope",
+    "description": "Sous-catégorie Trocarts Cœlioscopie — Chirurgie Générale & Cœlioscopie.",
+    "count": 3
+  },
+  {
+    "slug": "clips-hemostatiques",
+    "name": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "icon": "Stethoscope",
+    "description": "Sous-catégorie Clips Hémostatiques — Chirurgie Générale & Cœlioscopie.",
+    "count": 9
+  },
+  {
+    "slug": "lames-bistouri",
+    "name": "Lames de Bistouri",
+    "specialtySlug": "chirurgie-generale",
+    "icon": "Scissors",
+    "description": "Sous-catégorie Lames de Bistouri — Chirurgie Générale & Cœlioscopie.",
+    "count": 2
+  },
+  {
+    "slug": "plaques-hernie",
+    "name": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "icon": "Stethoscope",
+    "description": "Sous-catégorie Plaques à Hernie — Chirurgie Générale & Cœlioscopie.",
+    "count": 9
+  },
+  {
+    "slug": "agrafeuses",
+    "name": "Agrafeuses Chirurgicales",
+    "specialtySlug": "chirurgie-generale",
+    "icon": "Stethoscope",
+    "description": "Sous-catégorie Agrafeuses Chirurgicales — Chirurgie Générale & Cœlioscopie.",
+    "count": 3
+  },
+  {
+    "slug": "speculums",
+    "name": "Spéculums Vaginaux",
+    "specialtySlug": "gynecologie",
+    "icon": "Heart",
+    "description": "Sous-catégorie Spéculums Vaginaux — Gynécologie & Obstétrique.",
+    "count": 4
+  },
+  {
+    "slug": "curettes",
+    "name": "Curettes",
+    "specialtySlug": "gynecologie",
+    "icon": "Heart",
+    "description": "Sous-catégorie Curettes — Gynécologie & Obstétrique.",
+    "count": 1
+  },
+  {
+    "slug": "tests-grossesse",
+    "name": "Tests & Bandelettes",
+    "specialtySlug": "gynecologie",
+    "icon": "Heart",
+    "description": "Sous-catégorie Tests & Bandelettes — Gynécologie & Obstétrique.",
+    "count": 3
+  },
+  {
+    "slug": "bandes-resine",
+    "name": "Bandes de Résine",
+    "specialtySlug": "traumatologie",
+    "icon": "Bone",
+    "description": "Sous-catégorie Bandes de Résine — Traumatologie & Plâtrerie.",
+    "count": 4
+  },
+  {
+    "slug": "jersey",
+    "name": "Jersey",
+    "specialtySlug": "traumatologie",
+    "icon": "Bone",
+    "description": "Sous-catégorie Jersey — Traumatologie & Plâtrerie.",
+    "count": 4
+  },
+  {
+    "slug": "bandes-protection",
+    "name": "Bandes de Protection",
+    "specialtySlug": "traumatologie",
+    "icon": "Bone",
+    "description": "Sous-catégorie Bandes de Protection — Traumatologie & Plâtrerie.",
+    "count": 4
+  },
+  {
+    "slug": "tensoplast",
+    "name": "Tensoplast",
+    "specialtySlug": "traumatologie",
+    "icon": "Bone",
+    "description": "Sous-catégorie Tensoplast — Traumatologie & Plâtrerie.",
+    "count": 6
+  },
+  {
+    "slug": "films-radio",
+    "name": "Films Radiologiques",
+    "specialtySlug": "radiologie",
+    "icon": "Image",
+    "description": "Sous-catégorie Films Radiologiques — Radiologie & Imagerie.",
+    "count": 4
+  },
+  {
+    "slug": "papier-echographe",
+    "name": "Papiers Échographe",
+    "specialtySlug": "radiologie",
+    "icon": "Image",
+    "description": "Sous-catégorie Papiers Échographe — Radiologie & Imagerie.",
+    "count": 2
+  },
+  {
+    "slug": "gel-echo",
+    "name": "Gel & Accessoires Écho",
+    "specialtySlug": "radiologie",
+    "icon": "Image",
+    "description": "Sous-catégorie Gel & Accessoires Écho — Radiologie & Imagerie.",
+    "count": 3
+  },
+  {
+    "slug": "diagnostic",
+    "name": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
+    "icon": "Stethoscope",
+    "description": "Sous-catégorie Diagnostic & Monitoring — Diagnostic & Monitoring.",
+    "count": 76
+  },
+  {
+    "slug": "electrodes",
+    "name": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
+    "icon": "Activity",
+    "description": "Sous-catégorie Électrodes & Accessoires Monitoring — Diagnostic & Monitoring.",
+    "count": 8
+  },
+  {
+    "slug": "oxygenotherapie",
+    "name": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
+    "icon": "Wind",
+    "description": "Sous-catégorie Oxygénothérapie — Oxygénothérapie & Respiratoire.",
+    "count": 22
+  },
+  {
+    "slug": "orthopedie",
+    "name": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
+    "icon": "Bone",
+    "description": "Sous-catégorie Orthopédie & Maintien — Orthopédie & Maintien.",
+    "count": 62
+  },
+  {
+    "slug": "mobilite",
+    "name": "Mobilité",
+    "specialtySlug": "mobilite",
+    "icon": "Accessibility",
+    "description": "Sous-catégorie Mobilité — Mobilité & Aide au Déplacement.",
+    "count": 37
+  },
+  {
+    "slug": "gants",
+    "name": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "icon": "ShieldCheck",
+    "description": "Sous-catégorie Gants — Protection & Hygiène.",
+    "count": 17
+  },
+  {
+    "slug": "masques-protection",
+    "name": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
+    "icon": "ShieldCheck",
+    "description": "Sous-catégorie Masques de Protection — Protection & Hygiène.",
+    "count": 16
+  },
+  {
+    "slug": "non-tisse",
+    "name": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "icon": "ShieldCheck",
+    "description": "Sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses) — Protection & Hygiène.",
+    "count": 17
+  },
+  {
+    "slug": "hygiene-solutions",
+    "name": "Gels & Solutions Hydroalcooliques",
+    "specialtySlug": "protection-hygiene",
+    "icon": "ShieldCheck",
+    "description": "Sous-catégorie Gels & Solutions Hydroalcooliques — Protection & Hygiène.",
+    "count": 5
+  },
+  {
+    "slug": "pansements",
+    "name": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
+    "icon": "Bandage",
+    "description": "Sous-catégorie Pansements & Compresses — Pansements & Soins.",
+    "count": 19
+  },
+  {
+    "slug": "sparadraps",
+    "name": "Sparadraps",
+    "specialtySlug": "pansements-soins",
+    "icon": "Bandage",
+    "description": "Sous-catégorie Sparadraps — Pansements & Soins.",
+    "count": 5
+  },
+  {
+    "slug": "coton-hydrophile",
+    "name": "Coton Hydrophile",
+    "specialtySlug": "pansements-soins",
+    "icon": "Bandage",
+    "description": "Sous-catégorie Coton Hydrophile — Pansements & Soins.",
+    "count": 3
+  },
+  {
+    "slug": "gaines-sterilisation",
+    "name": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "icon": "Sparkles",
+    "description": "Sous-catégorie Gaines de Stérilisation — Stérilisation.",
+    "count": 6
+  },
+  {
+    "slug": "indicateurs-sterilisation",
+    "name": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
+    "icon": "Sparkles",
+    "description": "Sous-catégorie Indicateurs & Tests — Stérilisation.",
+    "count": 7
+  },
+  {
+    "slug": "aspirateurs",
+    "name": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
+    "icon": "Package",
+    "description": "Sous-catégorie Aspirateurs Mobiles — Divers & Consommables.",
+    "count": 8
+  },
+  {
+    "slug": "housses",
+    "name": "Housses Caméra & Microscope",
+    "specialtySlug": "divers",
+    "icon": "Package",
+    "description": "Sous-catégorie Housses Caméra & Microscope — Divers & Consommables.",
+    "count": 3
+  },
+  {
+    "slug": "papiers-ecg",
+    "name": "Papiers ECG & Monitoring",
+    "specialtySlug": "divers",
+    "icon": "Package",
+    "description": "Sous-catégorie Papiers ECG & Monitoring — Divers & Consommables.",
+    "count": 1
+  },
+  {
+    "slug": "divers-consommables",
+    "name": "Autres Consommables",
+    "specialtySlug": "divers",
+    "icon": "Package",
+    "description": "Sous-catégorie Autres Consommables — Divers & Consommables.",
+    "count": 60
   }
 ];
 
@@ -96,761 +937,913 @@ export const PRODUCTS: Product[] = [
     "slug": "joint-pour-trocart-10-pcs",
     "name": "Joint Pour Trocart 10 Pcs",
     "rawName": "JOINT POUR TROCART 10 PCS",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/IMG_8515.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/joint-pour-trocart-10-pcs/",
-    "price": ""
+    "price": "",
+    "description": "Joint Pour Trocart 10 Pcs — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "peak-flow-a-billes",
     "name": "Peak Flow A Billes",
     "rawName": "PEAK FLOW A BILLES",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/58-185B-20150721153910.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/peak-flow-a-billes/",
-    "price": ""
+    "price": "",
+    "description": "Peak Flow A Billes — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chambre-dinhalation",
     "name": "Chambre Dinhalation",
     "rawName": "CHAMBRE DINHALATION",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60024A-NOUVEQU-NE-20150721154809.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chambre-dinhalation/",
-    "price": ""
+    "price": "",
+    "description": "Chambre Dinhalation — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "concentrateur-doxygene",
     "name": "Concentrateur Doxygene",
     "rawName": "CONCENTRATEUR DOXYGENE",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/8F-5AW-20180914124047.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/concentrateur-doxygene/",
-    "price": "9 540,00"
+    "price": "9 540,00",
+    "description": "Concentrateur Doxygene — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aspirateur-manuel-chirurgical",
     "name": "Aspirateur Manuel Chirurgical",
     "rawName": "ASPIRATEUR MANUEL CHIRURGICAL",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "instruments-divers",
+    "category": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/000007B-01-20150721152814.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aspirateur-manuel-chirurgical/",
-    "price": ""
+    "price": "",
+    "description": "Aspirateur Manuel Chirurgical — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Autres Instruments. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "peak-flow-a-curseur",
     "name": "Peak Flow A Curseur",
     "rawName": "PEAK FLOW A CURSEUR",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60011-C-01-20150721154206.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/peak-flow-a-curseur/",
-    "price": ""
+    "price": "",
+    "description": "Peak Flow A Curseur — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "concentrateurs-doxygene",
     "name": "Concentrateurs Doxygene",
     "rawName": "CONCENTRATEURS DOXYGENE",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/9F-3AW-1-20180912140756.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/concentrateurs-doxygene/",
-    "price": ""
+    "price": "",
+    "description": "Concentrateurs Doxygene — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "humidificateur-universel",
     "name": "Humidificateur Universel",
     "rawName": "HUMIDIFICATEUR UNIVERSEL",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/71Y50A-N-20211006104324.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/humidificateur-universel/",
-    "price": ""
+    "price": "",
+    "description": "Humidificateur Universel — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "nebuliseur-electrique",
     "name": "Nebuliseur Electrique",
     "rawName": "NEBULISEUR ELECTRIQUE",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YU-405A-1-20180914192346.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/nebuliseur-electrique/",
-    "price": ""
+    "price": "",
+    "description": "Nebuliseur Electrique — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-nasal-ventilateur",
     "name": "Masque Nasal Ventilateur",
     "rawName": "MASQUE NASAL VENTILATEUR",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "oxygenotherapie",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HC-407U-1-20180327134947.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-nasal-ventilateur/",
-    "price": ""
+    "price": "",
+    "description": "Masque Nasal Ventilateur — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ventilateur-apap-automatique",
     "name": "Ventilateur Apap Automatique",
     "rawName": "VENTILATEUR APAP AUTOMATIQUE",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YH-360-20170410115448.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ventilateur-apap-automatique/",
-    "price": ""
+    "price": "",
+    "description": "Ventilateur Apap Automatique — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "barboteur-debimetre-do2-mural",
     "name": "Barboteur Debimetre Do2 Mural",
     "rawName": "BARBOTEUR DEBIMETRE DO2 MURAL",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-H906C-F-N-20201022154010.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/barboteur-debimetre-do2-mural/",
-    "price": ""
+    "price": "",
+    "description": "Barboteur Debimetre Do2 Mural — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "regulateur-de-vide-mural",
     "name": "Regulateur De Vide Mural",
     "rawName": "REGULATEUR DE VIDE MURAL",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-50VR-20150721162217.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/regulateur-de-vide-mural/",
-    "price": ""
+    "price": "",
+    "description": "Regulateur De Vide Mural — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ventouse-obstetricale-electrique-mobile-a-pedale",
     "name": "Ventouse Obstetricale Electrique Mobile A Pedale",
     "rawName": "VENTOUSE OBSTETRICALE ELECTRIQUE MOBILE A PEDALE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SUCT-7C-20160714165033.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ventouse-obstetricale-electrique-mobile-a-pedale/",
-    "price": ""
+    "price": "",
+    "description": "Ventouse Obstetricale Electrique Mobile A Pedale — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "nebuliseur-electrique-2",
     "name": "Nebuliseur Electrique 2",
     "rawName": "NEBULISEUR ELECTRIQUE 2",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/N402-A1-20150721153301.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/nebuliseur-electrique-2/",
-    "price": ""
+    "price": "",
+    "description": "Nebuliseur Electrique 2 — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "debitmetre-dox2-mural",
     "name": "Debitmetre Dox2 Mural",
     "rawName": "DEBITMETRE DOX2 MURAL",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/S906C-F-20150721162051.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/debitmetre-dox2-mural/",
-    "price": ""
+    "price": "",
+    "description": "Debitmetre Dox2 Mural — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "barboteur-manodtendeur-bouteille-o2",
     "name": "Barboteur Manodtendeur Bouteille O2",
     "rawName": "BARBOTEUR MANODTENDEUR BOUTEILLE O2",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-H60023-3-N-20201022161925.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/barboteur-manodtendeur-bouteille-o2/",
-    "price": ""
+    "price": "",
+    "description": "Barboteur Manodtendeur Bouteille O2 — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "spirometre-electronique",
     "name": "Spirometre Electronique",
     "rawName": "SPIROMETRE ELECTRONIQUE",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SP10-W-20170511141739.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/spirometre-electronique/",
-    "price": ""
+    "price": "",
+    "description": "Spirometre Electronique — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lunette-a-oxygene-en-pvc",
     "name": "Lunette A Oxygene En Pvc",
     "rawName": "LUNETTE A OXYGENE EN PVC",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "lunettes-oxygene",
+    "category": "Lunettes à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60012-A-20150727161447.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lunette-a-oxygene-en-pvc/",
-    "price": ""
+    "price": "",
+    "description": "Lunette A Oxygene En Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Lunettes à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "manodetendeur-barboteur-ox2-complet-pour-bouteille-ox2",
     "name": "Manodetendeur Barboteur Ox2 Complet Pour Bouteille Ox2",
     "rawName": "MANODETENDEUR BARBOTEUR OX2 COMPLET POUR BOUTEILLE OX2",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60023-3-20150721161702.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/manodetendeur-barboteur-ox2-complet-pour-bouteille-ox2/",
-    "price": ""
+    "price": "",
+    "description": "Manodetendeur Barboteur Ox2 Complet Pour Bouteille Ox2 — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lame-laryngoscope",
     "name": "Lame Laryngoscope",
     "rawName": "LAME LARYNGOSCOPE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/72110-00-20190125174425.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lame-laryngoscope/",
-    "price": ""
+    "price": "",
+    "description": "Lame Laryngoscope — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "guide-sonde-dintubation-n6",
     "name": "Guide Sonde Dintubation N6",
     "rawName": "GUIDE SONDE DINTUBATION N6",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60020-6-20150710130354.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/guide-sonde-dintubation-n6/",
-    "price": ""
+    "price": "",
+    "description": "Guide Sonde Dintubation N6 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : N6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-dintubation-pvc",
     "name": "Sonde Dintubation Pvc",
     "rawName": "SONDE DINTUBATION PVC",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/6015-BL-20150727151201.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-dintubation-pvc/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Dintubation Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ambu-reanimateur-silicone",
     "name": "Ambu Reanimateur Silicone",
     "rawName": "AMBU REANIMATEUR SILICONE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/70-555-20150707173913.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ambu-reanimateur-silicone/",
-    "price": ""
+    "price": "",
+    "description": "Ambu Reanimateur Silicone — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-vesicale-droite-pvc-homme-ch-12-blanche",
     "name": "Sonde Vesicale Droite Pvc Homme Ch 12 Blanche",
     "rawName": "SONDE VESICALE DROITE PVC HOMME CH 12 BLANCHE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SONDE-VESICAL-HOMME-BLANCHE-20151210165422.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-vesicale-droite-pvc-homme-ch-12-blanche/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Vesicale Droite Pvc Homme Ch 12 Blanche — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-larynge-pvc-n2",
     "name": "Masque Larynge Pvc N2",
     "rawName": "MASQUE LARYNGE PVC N2",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "masques-larynges",
+    "category": "Masques Laryngés",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60022.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-larynge-pvc-n2/",
-    "price": ""
+    "price": "",
+    "description": "Masque Larynge Pvc N2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Laryngés. Spécification : N2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "systeme-de-drainage",
     "name": "Systeme De Drainage",
     "rawName": "SYSTEME DE DRAINAGE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/80013.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/systeme-de-drainage/",
-    "price": ""
+    "price": "",
+    "description": "Systeme De Drainage — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-d-anesthesie-cc-n-3",
     "name": "Masque D Anesthesie Cc N 3",
     "rawName": "MASQUE D ANESTHESIE CC N 3",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/70560-20150707154013.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-d-anesthesie-cc-n-3/",
-    "price": ""
+    "price": "",
+    "description": "Masque D Anesthesie Cc N 3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : N 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-tracheotomie",
     "name": "Canule Tracheotomie",
     "rawName": "CANULE TRACHEOTOMIE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60015.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-tracheotomie/",
-    "price": ""
+    "price": "",
+    "description": "Canule Tracheotomie — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-gastrique-silicone",
     "name": "Sonde Gastrique Silicone",
     "rawName": "SONDE GASTRIQUE SILICONE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SONDE-GASTRIQUE-SILICONE-STERILE-20190311110101.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-gastrique-silicone/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Gastrique Silicone — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "laryngoscope-miller-asp",
     "name": "Laryngoscope Miller Asp",
     "rawName": "LARYNGOSCOPE MILLER ASP",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/22-200-31-20190125114254.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/laryngoscope-miller-asp/",
-    "price": ""
+    "price": "",
+    "description": "Laryngoscope Miller Asp — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "drain-de-redon-pvc-ch-08",
     "name": "Drain De Redon Pvc Ch 08",
     "rawName": "DRAIN DE REDON PVC CH 08",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/58275.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/drain-de-redon-pvc-ch-08/",
-    "price": ""
+    "price": "",
+    "description": "Drain De Redon Pvc Ch 08 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : CH 08. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-gastrique-pvc-ch-06",
     "name": "Sonde Gastrique Pvc Ch 06",
     "rawName": "SONDE GASTRIQUE PVC CH 06",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SONDE-GASTRIQUE-VERT-CLAIR-20151210135858.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-gastrique-pvc-ch-06/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Gastrique Pvc Ch 06 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 06. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ventilateur-cpap",
     "name": "Ventilateur Cpap",
     "rawName": "VENTILATEUR CPAP",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YH-360-20170214170606.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ventilateur-cpap/",
-    "price": ""
+    "price": "",
+    "description": "Ventilateur Cpap — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bocal-daspiration",
     "name": "Bocal Daspiration",
     "rawName": "BOCAL DASPIRATION",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/BOCAL-D-ASPIRATION-VENTOUSE-20170926104407.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bocal-daspiration/",
-    "price": ""
+    "price": "",
+    "description": "Bocal Daspiration — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-salem-de-nutrition-pvc-ch-12",
     "name": "Sonde Salem De Nutrition Pvc Ch 12",
     "rawName": "SONDE SALEM DE NUTRITION PVC CH 12",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DS615-bleu-20160125170551.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-salem-de-nutrition-pvc-ch-12/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Salem De Nutrition Pvc Ch 12 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "surgidraps-steri-draps-3l-dimension30x30",
     "name": "Surgidraps Steri Draps 3l Dimension30x30",
     "rawName": "SURGIDRAPS STERI DRAPS 3L DIMENSION30X30",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SP.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/surgidraps-steri-draps-3l-dimension30x30/",
-    "price": ""
+    "price": "",
+    "description": "Surgidraps Steri Draps 3l Dimension30x30 — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Spécification : N30. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cupule-ventouse-inox",
     "name": "Cupule Ventouse Inox",
     "rawName": "CUPULE VENTOUSE INOX",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CUPUL-20151104115219.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cupule-ventouse-inox/",
-    "price": ""
+    "price": "",
+    "description": "Cupule Ventouse Inox — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "valve-rubben-03-coloris",
     "name": "Valve Rubben 03 Coloris",
     "rawName": "VALVE RUBBEN 03 COLORIS",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-RUB-20150708122629.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/valve-rubben-03-coloris/",
-    "price": ""
+    "price": "",
+    "description": "Valve Rubben 03 Coloris — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : N 03. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-tracheotomie-argent",
     "name": "Canule Tracheotomie Argent",
     "rawName": "CANULE TRACHEOTOMIE ARGENT",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CTA3.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-tracheotomie-argent/",
-    "price": ""
+    "price": "",
+    "description": "Canule Tracheotomie Argent — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "valve-ambu-p-reanimateur",
     "name": "Valve Ambu P Reanimateur",
     "rawName": "VALVE AMBU P REANIMATEUR",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/BIG-20150708122145.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/valve-ambu-p-reanimateur/",
-    "price": ""
+    "price": "",
+    "description": "Valve Ambu P Reanimateur — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "catheter-veineux-central-triple-lumiere",
     "name": "Catheter Veineux Central Triple Lumiere",
     "rawName": "CATHETER VEINEUX CENTRAL TRIPLE LUMIERE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/UL0206-16-N-20210830164610.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/catheter-veineux-central-triple-lumiere/",
-    "price": ""
+    "price": "",
+    "description": "Catheter Veineux Central Triple Lumiere — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "serre-tete",
     "name": "Serre Tete",
     "rawName": "SERRE TETE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
-    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HBS-AMS-20181025134833.jpg",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fcdn.goodq.top/caches/261c3fe2a996c86ebe81c8007e3f91fe/aHR0cHM6Ly9mci5ib2VubWVkaWNhbC5jb20vcWZ5LWNvbnRlbnQvdXBsb2Fkcy8yMDIzLzA4LzAyZTczNTU0YmQxNDA5NWU0OTQ1MWU4OGM1ZTAxZWYyLTYwMHg2MDAtMTAwLndlYnA_p_p100_p_3D.webp",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/serre-tete/",
-    "price": ""
+    "price": "",
+    "description": "Serre Tete — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lamelle-delbet-25x2-5cm",
     "name": "Lamelle Delbet 25x2 5cm",
     "rawName": "LAMELLE DELBET 25X2 5CM",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/LD25X25-20150723101049.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lamelle-delbet-25x2-5cm/",
-    "price": ""
+    "price": "",
+    "description": "Lamelle Delbet 25x2 5cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : 5CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-foley-02-voies-latex-adulte-ch-12",
     "name": "Sonde Foley 02 Voies Latex Adulte Ch 12",
     "rawName": "SONDE FOLEY 02 VOIES LATEX ADULTE CH 12",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/6001.A.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-foley-02-voies-latex-adulte-ch-12/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Foley 02 Voies Latex Adulte Ch 12 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aiguille-spinale-ponction-lombaire-g18-90mm",
     "name": "Aiguille Spinale Ponction Lombaire G18 90mm",
     "rawName": "AIGUILLE SPINALE PONCTION LOMBAIRE G18 90MM",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AIGUILLE-SPINALE-PONCTION-LOMBAIRE-G18-ROSE-20151210175719.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aiguille-spinale-ponction-lombaire-g18-90mm/",
-    "price": ""
+    "price": "",
+    "description": "Aiguille Spinale Ponction Lombaire G18 90mm — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "laryngoscope-fibre-optique-asp-4-lames",
     "name": "Laryngoscope Fibre Optique Asp 4 Lames",
     "rawName": "LARYNGOSCOPE FIBRE OPTIQUE ASP 4 LAMES",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/21-200-41-N-20210407171844.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/laryngoscope-fibre-optique-asp-4-lames/",
-    "price": ""
+    "price": "",
+    "description": "Laryngoscope Fibre Optique Asp 4 Lames — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "drain-thoracique-arme",
     "name": "Drain Thoracique Arme",
     "rawName": "DRAIN THORACIQUE ARME",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/22010.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/drain-thoracique-arme/",
-    "price": ""
+    "price": "",
+    "description": "Drain Thoracique Arme — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "drain-de-kheir-latex-ch-10",
     "name": "Drain De Kheir Latex Ch 10",
     "rawName": "DRAIN DE KHEIR LATEX CH 10",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/600135.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/drain-de-kheir-latex-ch-10/",
-    "price": ""
+    "price": "",
+    "description": "Drain De Kheir Latex Ch 10 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : CH 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lame-laryngoscope-2",
     "name": "Lame Laryngoscope 2",
     "rawName": "LAME LARYNGOSCOPE 2",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/72105-0-20190125175000.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lame-laryngoscope-2/",
-    "price": ""
+    "price": "",
+    "description": "Lame Laryngoscope 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-aspiration-yankaeur",
     "name": "Canule Aspiration Yankaeur",
     "rawName": "CANULE ASPIRATION YANKAEUR",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/600162B-20150710132918.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-aspiration-yankaeur/",
-    "price": ""
+    "price": "",
+    "description": "Canule Aspiration Yankaeur — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-aspiration-pvc-s-valve",
     "name": "Sonde Aspiration Pvc S Valve",
     "rawName": "SONDE ASPIRATION PVC S VALVE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SONDE-D-ASPIRATION-VERT-CLAIR-20151204165844.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-aspiration-pvc-s-valve/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Aspiration Pvc S Valve — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "prolongateur-pvc-robinet",
     "name": "Prolongateur Pvc Robinet",
     "rawName": "PROLONGATEUR PVC ROBINET",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/3WS.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/prolongateur-pvc-robinet/",
-    "price": ""
+    "price": "",
+    "description": "Prolongateur Pvc Robinet — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-nebuliseur-adulte",
     "name": "Masque Nebuliseur Adulte",
     "rawName": "MASQUE NEBULISEUR ADULTE",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
-    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60113BAjpg-20150707152518.jpg",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
+    "image": "https://www.realme.fr/13644-product_large/nebuliseur-micromist-avec-masque-adulte.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-nebuliseur-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Masque Nebuliseur Adulte — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-foley-02-voies-siliconne",
     "name": "Sonde Foley 02 Voies Siliconne",
     "rawName": "SONDE FOLEY 02 VOIES SILICONNE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60014A-20150710135729.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-foley-02-voies-siliconne/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Foley 02 Voies Siliconne — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-dintubation-armee",
     "name": "Sonde Dintubation Armee",
     "rawName": "SONDE DINTUBATION ARMEE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/600-20150708121810.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-dintubation-armee/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Dintubation Armee — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-a-oxygene-pvc-adulte",
     "name": "Masque A Oxygene Pvc Adulte",
     "rawName": "MASQUE A OXYGENE PVC ADULTE",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "masques-oxygene",
+    "category": "Masques à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/MASQUE-A-OXYGENE-20151130173733.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-a-oxygene-pvc-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Masque A Oxygene Pvc Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "robinet-a-3-voies",
     "name": "Robinet A 3 Voies",
     "rawName": "ROBINET A 3 VOIES",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60009A3.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/robinet-a-3-voies/",
-    "price": ""
+    "price": "",
+    "description": "Robinet A 3 Voies — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "prolongateur-pvc-0-15-m",
     "name": "Prolongateur Pvc 0 15 M",
     "rawName": "PROLONGATEUR PVC 0 15 M",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60009.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/prolongateur-pvc-0-15-m/",
-    "price": ""
+    "price": "",
+    "description": "Prolongateur Pvc 0 15 M — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cupule-dextraction",
     "name": "Cupule Dextraction",
     "rawName": "CUPULE DEXTRACTION",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/7330-20150710143107.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cupule-dextraction/",
-    "price": ""
+    "price": "",
+    "description": "Cupule Dextraction — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-anesthesie-silicone-autoclavable-crochet-n0",
     "name": "Masque Anesthesie Silicone Autoclavable Crochet N0",
     "rawName": "MASQUE ANESTHESIE SILICONE AUTOCLAVABLE CROCHET N0",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/silicon-mask-with-hook-detachable-tpye-20171226133238.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-anesthesie-silicone-autoclavable-crochet-n0/",
-    "price": ""
+    "price": "",
+    "description": "Masque Anesthesie Silicone Autoclavable Crochet N0 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : N0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-foley-02-voies-latex-pediatrique-ch-06",
     "name": "Sonde Foley 02 Voies Latex Pediatrique Ch 06",
     "rawName": "SONDE FOLEY 02 VOIES LATEX PEDIATRIQUE CH 06",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/6001.P.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-foley-02-voies-latex-pediatrique-ch-06/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Foley 02 Voies Latex Pediatrique Ch 06 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 06. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "incifilm-adhesif-14cmx10cm",
     "name": "Incifilm Adhesif 14cmx10cm",
     "rawName": "INCIFILM ADHESIF 14CMX10CM",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PHARMA-INCIFILM-20160601102557.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/incifilm-adhesif-14cmx10cm/",
-    "price": ""
+    "price": "",
+    "description": "Incifilm Adhesif 14cmx10cm — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Spécification : 14CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-bouche-a-bouche",
     "name": "Masque Bouche A Bouche",
     "rawName": "MASQUE BOUCHE A BOUCHE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-bouche-a-bouche/",
-    "price": ""
+    "price": "",
+    "description": "Masque Bouche A Bouche — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-prostatique-dufour-silicone-3-voies-16",
     "name": "Sonde Prostatique Dufour Silicone 3 Voies 16",
     "rawName": "SONDE PROSTATIQUE DUFOUR SILICONE 3 VOIES 16",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/UL0206-N-20210831111329.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-prostatique-dufour-silicone-3-voies-16/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Prostatique Dufour Silicone 3 Voies 16 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "laryngoscope-mcintosh-asp",
     "name": "Laryngoscope Mcintosh Asp",
     "rawName": "LARYNGOSCOPE MCINTOSH ASP",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AK-200-31-20190125110558.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/laryngoscope-mcintosh-asp/",
-    "price": ""
+    "price": "",
+    "description": "Laryngoscope Mcintosh Asp — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "laryngoscope-mcintosh-asp-2",
     "name": "Laryngoscope Mcintosh Asp 2",
     "rawName": "LARYNGOSCOPE MCINTOSH ASP 2",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AK-200-41-F-N-20210401132332.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/laryngoscope-mcintosh-asp-2/",
-    "price": ""
+    "price": "",
+    "description": "Laryngoscope Mcintosh Asp 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "catheter-de-mount-a-tete-rotative",
     "name": "Catheter De Mount A Tete Rotative",
     "rawName": "CATHETER DE MOUNT A TETE ROTATIVE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AR1101-S-N-20210824184545.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/catheter-de-mount-a-tete-rotative/",
-    "price": ""
+    "price": "",
+    "description": "Catheter De Mount A Tete Rotative — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-de-guedel-n-00",
     "name": "Canule De Guedel N 00",
     "rawName": "CANULE DE GUEDEL N 00",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "canules-guedel",
+    "category": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/canuel-de-guedel-00-BLEU-20151210161542.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-de-guedel-n-00/",
-    "price": ""
+    "price": "",
+    "description": "Canule De Guedel N 00 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Canules de Guedel. Spécification : N 00. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "nebuliseur-electrique-3",
     "name": "Nebuliseur Electrique 3",
     "rawName": "NEBULISEUR ELECTRIQUE 3",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/000403T-1-20160720163944.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/nebuliseur-electrique-3/",
-    "price": ""
+    "price": "",
+    "description": "Nebuliseur Electrique 3 — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "prolongateur-doxygene",
     "name": "Prolongateur Doxygene",
     "rawName": "PROLONGATEUR DOXYGENE",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/prolongateur-ox2-5m-20171227160013.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/prolongateur-doxygene/",
-    "price": ""
+    "price": "",
+    "description": "Prolongateur Doxygene — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "nebuliseur-mesh",
     "name": "Nebuliseur Mesh",
     "rawName": "NEBULISEUR MESH",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/NE-M01-N-20200727185153.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/nebuliseur-mesh/",
-    "price": ""
+    "price": "",
+    "description": "Nebuliseur Mesh — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "peak-flow-a-curseur-2",
     "name": "Peak Flow A Curseur 2",
     "rawName": "PEAK FLOW A CURSEUR 2",
     "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM60011-20150806154956.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/peak-flow-a-curseur-2/",
-    "price": ""
+    "price": "",
+    "description": "Peak Flow A Curseur 2 — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "oxymetre-de-doigt-adulte-bleu",
     "name": "Oxymetre De Doigt Adulte Bleu",
     "rawName": "OXYMETRE DE DOIGT ADULTE BLEU",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "diagnostic",
+    "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/50d-20180705130107.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/oxymetre-de-doigt-adulte-bleu/",
-    "price": ""
+    "price": "",
+    "description": "Oxymetre De Doigt Adulte Bleu — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "oxymetre-de-pouls-au-poignet",
     "name": "Oxymetre De Pouls Au Poignet",
     "rawName": "OXYMETRE DE POULS AU POIGNET",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "diagnostic",
+    "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS50F-N-20210531114513.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/oxymetre-de-pouls-au-poignet/",
-    "price": ""
+    "price": "",
+    "description": "Oxymetre De Pouls Au Poignet — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bocal-daspiration-en-verre",
     "name": "Bocal Daspiration En Verre",
     "rawName": "BOCAL DASPIRATION EN VERRE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/B7A-23B-N-20210929181935.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bocal-daspiration-en-verre/",
-    "price": ""
+    "price": "",
+    "description": "Bocal Daspiration En Verre — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "vessie-tensiometre-en-cc",
@@ -858,9 +1851,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "VESSIE TENSIOMETRE EN CC",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/1-121122-20150715172844.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/vessie-tensiometre-en-cc/",
-    "price": ""
+    "price": "",
+    "description": "Vessie Tensiometre En Cc — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-digital-sucette",
@@ -868,9 +1863,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE DIGITAL SUCETTE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/NT-01-D-20150720225504.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-digital-sucette/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Digital Sucette — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "holter-rythmique-12-pistes",
@@ -878,9 +1875,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "HOLTER RYTHMIQUE 12 PISTES",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/TLC5000-20170511153222.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/holter-rythmique-12-pistes/",
-    "price": ""
+    "price": "",
+    "description": "Holter Rythmique 12 Pistes — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-infra-frontal-pistolet",
@@ -888,9 +1887,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE INFRA FRONTAL PISTOLET",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/TP500-N-20210531150148.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-infra-frontal-pistolet/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Infra Frontal Pistolet — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-digital",
@@ -898,9 +1899,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE DIGITAL",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS-M-20170511140505.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-digital/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Digital — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "moniteur-de-surveillance",
@@ -908,9 +1911,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "MONITEUR DE SURVEILLANCE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/BD-6000-N-20210609114512.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/moniteur-de-surveillance/",
-    "price": ""
+    "price": "",
+    "description": "Moniteur De Surveillance — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-digital-pen",
@@ -918,9 +1923,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE DIGITAL PEN",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/56a044b21d466-20180326181936.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-digital-pen/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Digital Pen — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-fixation-dinamap-sur-supports",
@@ -928,9 +1935,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUPPORT FIXATION DINAMAP SUR SUPPORTS",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SUPPORT-N-20200710155658.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-fixation-dinamap-sur-supports/",
-    "price": ""
+    "price": "",
+    "description": "Support Fixation Dinamap Sur Supports — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-aneroid-monopoire",
@@ -938,9 +1947,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE ANEROID MONOPOIRE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HSGF-301.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-aneroid-monopoire/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Aneroid Monopoire — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ecg-avec-interpretation",
@@ -948,9 +1959,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ECG AVEC INTERPRETATION",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/EC1106G-N-20210706173230.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ecg-avec-interpretation/",
-    "price": ""
+    "price": "",
+    "description": "Ecg Avec Interpretation — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "moniteur-de-diagnostic-mural",
@@ -958,19 +1971,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "MONITEUR DE DIAGNOSTIC MURAL",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SET-DE-DIAGNOSTIC-2G-20180905173956.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/moniteur-de-diagnostic-mural/",
-    "price": ""
+    "price": "",
+    "description": "Moniteur De Diagnostic Mural — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "goniometre-pvc-large",
     "name": "Goniometre Pvc Large",
     "rawName": "GONIOMETRE PVC LARGE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/GPVC-LG-20150721105738.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/goniometre-pvc-large/",
-    "price": ""
+    "price": "",
+    "description": "Goniometre Pvc Large — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-capnographe",
@@ -978,9 +1995,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CABLE CAPNOGRAPHE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CO2MO2-m-20190705101622.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-capnographe/",
-    "price": ""
+    "price": "",
+    "description": "Cable Capnographe — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "set-de-diagnostic-mural-multiparametres",
@@ -988,19 +2007,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "SET DE DIAGNOSTIC MURAL MULTIPARAMETRES",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SET-DE-DIAGNOSTIC-20180705172456.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/set-de-diagnostic-mural-multiparametres/",
-    "price": ""
+    "price": "",
+    "description": "Set De Diagnostic Mural Multiparametres — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-spo2-enfant",
     "name": "Cable Spo2 Enfant",
     "rawName": "CABLE SPO2 ENFANT",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS-SPO2-N-N-20210806120839.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-spo2-enfant/",
-    "price": ""
+    "price": "",
+    "description": "Cable Spo2 Enfant — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-dual",
@@ -1008,9 +2031,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE DUAL",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-30BD.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-dual/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Dual — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-single",
@@ -1018,9 +2043,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE SINGLE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-30AS.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-single/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Single — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-mural-a-cadran-rond",
@@ -1028,9 +2055,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE MURAL A CADRAN ROND",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-060D.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-mural-a-cadran-rond/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Mural A Cadran Rond — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-double-pavillons",
@@ -1038,9 +2067,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE DOUBLE PAVILLONS",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YM-SDL-B-N-20210319152505.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-double-pavillons/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Double Pavillons — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "torche-de-poche-penlight",
@@ -1048,9 +2079,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TORCHE DE POCHE PENLIGHT",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-401F-20150721105619.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/torche-de-poche-penlight/",
-    "price": ""
+    "price": "",
+    "description": "Torche De Poche Penlight — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bracelets-pinces-ecg",
@@ -1058,19 +2091,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "BRACELETS PINCES ECG",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ECG-PL4-20150717160211.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bracelets-pinces-ecg/",
-    "price": ""
+    "price": "",
+    "description": "Bracelets Pinces Ecg — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-spo2-neonatal",
     "name": "Cable Spo2 Neonatal",
     "rawName": "CABLE SPO2 NEONATAL",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS-SPO2-1-N-NO-20210806114854.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-spo2-neonatal/",
-    "price": ""
+    "price": "",
+    "description": "Cable Spo2 Neonatal — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "holter-tensionnel-portable",
@@ -1078,9 +2115,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "HOLTER TENSIONNEL PORTABLE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ABPM50-N-20210609154634.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/holter-tensionnel-portable/",
-    "price": ""
+    "price": "",
+    "description": "Holter Tensionnel Portable — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ampoule-ophtalmoscope",
@@ -1088,9 +2127,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "AMPOULE OPHTALMOSCOPE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/A-GOS-9-20150721144120.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ampoule-ophtalmoscope/",
-    "price": ""
+    "price": "",
+    "description": "Ampoule Ophtalmoscope — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "trousse-de-diagnostic-universelle-a-piles",
@@ -1098,39 +2139,47 @@ export const PRODUCTS: Product[] = [
     "rawName": "TROUSSE DE DIAGNOSTIC UNIVERSELLE A PILES",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/G80035H.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/trousse-de-diagnostic-universelle-a-piles/",
-    "price": ""
+    "price": "",
+    "description": "Trousse De Diagnostic Universelle A Piles — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pompe-a-perfusion",
     "name": "Pompe A Perfusion",
     "rawName": "POMPE A PERFUSION",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "perfuseurs",
+    "category": "Perfuseurs",
+    "specialtySlug": "perfusion-transfusion",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SP-750-N2-20210622163413.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pompe-a-perfusion/",
-    "price": ""
+    "price": "",
+    "description": "Pompe A Perfusion — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Perfuseurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pompe-pousse-seringue-automatique-2-voies",
     "name": "Pompe Pousse Seringue Automatique 2 Voies",
     "rawName": "POMPE POUSSE SERINGUE AUTOMATIQUE 2 VOIES",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Z-1800D-FN-20210303171623.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pompe-pousse-seringue-automatique-2-voies/",
-    "price": ""
+    "price": "",
+    "description": "Pompe Pousse Seringue Automatique 2 Voies — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pompe-pousse-seringue",
     "name": "Pompe Pousse Seringue",
     "rawName": "POMPE POUSSE SERINGUE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CTN-W100-N1-20210303165937.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pompe-pousse-seringue/",
-    "price": ""
+    "price": "",
+    "description": "Pompe Pousse Seringue — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-artery",
@@ -1138,9 +2187,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE ARTERY",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SHS-20E.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-artery/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Artery — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tocographe-digital-cardio-surveillance-foetale",
@@ -1148,9 +2199,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TOCOGRAPHE DIGITAL CARDIO SURVEILLANCE FOETALE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS800G1-N-20210609160411.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tocographe-digital-cardio-surveillance-foetale/",
-    "price": ""
+    "price": "",
+    "description": "Tocographe Digital Cardio Surveillance Foetale — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-digital-pen-2",
@@ -1158,9 +2211,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE DIGITAL PEN 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DT-001A-20150717174033.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-digital-pen-2/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Digital Pen 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Spécification : N 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "papier-echo-110s-sony",
@@ -1168,9 +2223,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "PAPIER ECHO 110S SONY",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PES-110.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/papier-echo-110s-sony/",
-    "price": ""
+    "price": "",
+    "description": "Papier Echo 110s Sony — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "echographe-mobile",
@@ -1178,9 +2235,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ECHOGRAPHE MOBILE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ECOGRAPHE-CONTEC-20170328134627-20190327112841.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/echographe-mobile/",
-    "price": ""
+    "price": "",
+    "description": "Echographe Mobile — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-spengler-nano",
@@ -1188,19 +2247,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE SPENGLER NANO",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/T516012.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-spengler-nano/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Spengler Nano — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "otoscope-asp-manche-inox",
     "name": "Otoscope Asp Manche Inox",
     "rawName": "OTOSCOPE ASP MANCHE INOX",
-    "categorySlug": "diagnostic",
-    "category": "Diagnostic & Monitoring",
+    "categorySlug": "bistouris-manches",
+    "category": "Bistouris & Manches",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AK-200-04-20190319103706.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/otoscope-asp-manche-inox/",
-    "price": ""
+    "price": "",
+    "description": "Otoscope Asp Manche Inox — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Bistouris & Manches. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rouleau-papier-ecg-20m-x-8cm",
@@ -1208,19 +2271,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "ROULEAU PAPIER ECG 20M X 8CM",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PAPIER-ECG-N-20210208111939.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rouleau-papier-ecg-20m-x-8cm/",
-    "price": ""
+    "price": "",
+    "description": "Rouleau Papier Ecg 20m X 8cm — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Spécification : G 20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-tocographe-digital",
     "name": "Sonde Tocographe Digital",
     "rawName": "SONDE TOCOGRAPHE DIGITAL",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SD-800G1-20190405131943.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-tocographe-digital/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Tocographe Digital — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "brassard-moniteur-dinamaps",
@@ -1228,9 +2295,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "BRASSARD MONITEUR DINAMAPS",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CUF-CMS-XL-20180327111232.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/brassard-moniteur-dinamaps/",
-    "price": ""
+    "price": "",
+    "description": "Brassard Moniteur Dinamaps — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-single-2",
@@ -1238,9 +2307,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE SINGLE 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YM-SSG-01-N-20210319152750.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-single-2/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Single 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-digital-poignet",
@@ -1248,9 +2319,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE DIGITAL POIGNET",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YE8300B-20160720161654.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-digital-poignet/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Digital Poignet — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ampoule-ophtalmoscope-zumax",
@@ -1258,9 +2331,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "AMPOULE OPHTALMOSCOPE ZUMAX",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ZX-DM6D-20150721143514.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ampoule-ophtalmoscope-zumax/",
-    "price": ""
+    "price": "",
+    "description": "Ampoule Ophtalmoscope Zumax — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "micro-toise-murale-enrouleur",
@@ -1268,9 +2343,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "MICRO TOISE MURALE ENROULEUR",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-2AMT-20150717170628.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/micro-toise-murale-enrouleur/",
-    "price": ""
+    "price": "",
+    "description": "Micro Toise Murale Enrouleur — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-digital-flexible",
@@ -1278,9 +2355,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE DIGITAL FLEXIBLE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DT-0101-20150717174536.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-digital-flexible/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Digital Flexible — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-digital-brassard-yuwell",
@@ -1288,9 +2367,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE DIGITAL BRASSARD YUWELL",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YE660B-20180815155952.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-digital-brassard-yuwell/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Digital Brassard Yuwell — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "holter-rythmique-3-pistes",
@@ -1298,9 +2379,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "HOLTER RYTHMIQUE 3 PISTES",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/TLC9803-20170511152858.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/holter-rythmique-3-pistes/",
-    "price": ""
+    "price": "",
+    "description": "Holter Rythmique 3 Pistes — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-infra-frontal",
@@ -1308,19 +2391,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE INFRA FRONTAL",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YT-1-F-N-20200624175515.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-infra-frontal/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Infra Frontal — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "speculums-de-rechange",
     "name": "Speculums De Rechange",
     "rawName": "SPECULUMS DE RECHANGE",
-    "categorySlug": "diagnostic",
-    "category": "Diagnostic & Monitoring",
+    "categorySlug": "speculums",
+    "category": "Spéculums Vaginaux",
+    "specialtySlug": "gynecologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/S-ET100-20150717175743.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/speculums-de-rechange/",
-    "price": ""
+    "price": "",
+    "description": "Speculums De Rechange — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Spéculums Vaginaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "dinamap",
@@ -1328,9 +2415,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "DINAMAP",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS5100-3-FN-20210602104346.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/dinamap/",
-    "price": ""
+    "price": "",
+    "description": "Dinamap — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tableau-lumineux-mural-differents-objets-5m",
@@ -1338,9 +2427,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TABLEAU LUMINEUX MURAL DIFFERENTS OBJETS 5M",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-FG5O-20150721112245.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tableau-lumineux-mural-differents-objets-5m/",
-    "price": ""
+    "price": "",
+    "description": "Tableau Lumineux Mural Differents Objets 5m — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-pediatrique",
@@ -1348,9 +2439,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE PEDIATRIQUE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM10067.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-pediatrique/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Pediatrique — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-e-c-g",
@@ -1358,9 +2451,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CABLE E C G",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CAB-ECG-20180706161335.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-e-c-g/",
-    "price": ""
+    "price": "",
+    "description": "Cable E C G — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ecg-avec-interpretation-2",
@@ -1368,9 +2463,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ECG AVEC INTERPRETATION 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/EC1103G-N-20210706172912.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ecg-avec-interpretation-2/",
-    "price": ""
+    "price": "",
+    "description": "Ecg Avec Interpretation 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Spécification : N 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermometre-infra-auriculaire",
@@ -1378,9 +2475,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "THERMOMETRE INFRA AURICULAIRE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YHT101-S-20200206122124.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermometre-infra-auriculaire/",
-    "price": ""
+    "price": "",
+    "description": "Thermometre Infra Auriculaire — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "trousse-de-diagnostic-universelle-asp",
@@ -1388,9 +2487,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TROUSSE DE DIAGNOSTIC UNIVERSELLE ASP",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AK-2000-04-N-20210401125956.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/trousse-de-diagnostic-universelle-asp/",
-    "price": ""
+    "price": "",
+    "description": "Trousse De Diagnostic Universelle Asp — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tableau-lumineux-mural",
@@ -1398,9 +2499,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TABLEAU LUMINEUX MURAL",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-FG5E-20150721112508.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tableau-lumineux-mural/",
-    "price": ""
+    "price": "",
+    "description": "Tableau Lumineux Mural — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "toise-telescopique",
@@ -1408,9 +2511,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TOISE TELESCOPIQUE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/MSZ-300-20150717170949.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/toise-telescopique/",
-    "price": ""
+    "price": "",
+    "description": "Toise Telescopique — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ecg-avec-interpretation-3",
@@ -1418,9 +2523,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ECG AVEC INTERPRETATION 3",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/EC1112G-N-20210706173633.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ecg-avec-interpretation-3/",
-    "price": ""
+    "price": "",
+    "description": "Ecg Avec Interpretation 3 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Spécification : N 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ampoule-otoscope",
@@ -1428,9 +2535,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "AMPOULE OTOSCOPE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/A-GOS-9-20150717133446.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ampoule-otoscope/",
-    "price": ""
+    "price": "",
+    "description": "Ampoule Otoscope — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "doppler-foetal-ultra-sonic",
@@ -1438,9 +2547,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "DOPPLER FOETAL ULTRA SONIC",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Sonoline-c-20180709140643.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/doppler-foetal-ultra-sonic/",
-    "price": ""
+    "price": "",
+    "description": "Doppler Foetal Ultra Sonic — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "e-c-g-portable-1-piste",
@@ -1448,9 +2559,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "E C G PORTABLE 1 PISTE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ECG-Portable-1-piste-20180725110108.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/e-c-g-portable-1-piste/",
-    "price": ""
+    "price": "",
+    "description": "E C G Portable 1 Piste — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "papier-tocographe-foetal-cms800g1",
@@ -1458,9 +2571,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "PAPIER TOCOGRAPHE FOETAL CMS800G1",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/P-CMS800G1-20180327105520.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/papier-tocographe-foetal-cms800g1/",
-    "price": ""
+    "price": "",
+    "description": "Papier Tocographe Foetal Cms800g1 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Spécification : G1. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-aneroid-stetho-1-pav",
@@ -1468,9 +2583,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE ANEROID STETHO 1 PAV",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM20003.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-aneroid-stetho-1-pav/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Aneroid Stetho 1 Pav — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-aneroid-a-velcro-adulte",
@@ -1478,9 +2595,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE ANEROID A VELCRO ADULTE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-2000.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-aneroid-a-velcro-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Aneroid A Velcro Adulte — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-noir-heuer",
@@ -1488,9 +2607,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE NOIR HEUER",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/STGST1R-NOIR-20151202135633.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-noir-heuer/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Noir Heuer — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-temperature-moniteurs",
@@ -1498,9 +2619,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CABLE TEMPERATURE MONITEURS",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS-TEMP-N-20210806162600.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-temperature-moniteurs/",
-    "price": ""
+    "price": "",
+    "description": "Cable Temperature Moniteurs — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "toise-telescopique-2",
@@ -1508,9 +2631,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TOISE TELESCOPIQUE 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/MSZ-200-20150717171431.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/toise-telescopique-2/",
-    "price": ""
+    "price": "",
+    "description": "Toise Telescopique 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-aneroid",
@@ -1518,9 +2643,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE ANEROID",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Aneriod-20190704130530.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-aneroid/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Aneroid — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-digital-brassard",
@@ -1528,9 +2655,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE DIGITAL BRASSARD",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/LD-1-SA-N-20210407155321.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-digital-brassard/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Digital Brassard — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "moniteur-de-surveillance-2",
@@ -1538,9 +2667,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "MONITEUR DE SURVEILLANCE 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/BD-9000-N-20210211172850.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/moniteur-de-surveillance-2/",
-    "price": ""
+    "price": "",
+    "description": "Moniteur De Surveillance 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "otoscope-bow",
@@ -1548,9 +2679,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "OTOSCOPE BOW",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/OTOSCOPE-BOW-1-20151126151333.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/otoscope-bow/",
-    "price": ""
+    "price": "",
+    "description": "Otoscope Bow — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-digital-brassard-yuwell-prima",
@@ -1558,19 +2691,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE DIGITAL BRASSARD YUWELL PRIMA",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YE690D-20180815155549.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-digital-brassard-yuwell-prima/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Digital Brassard Yuwell Prima — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pompe-pousse-seringue-automatique-01-voie",
     "name": "Pompe Pousse Seringue Automatique 01 Voie",
     "rawName": "POMPE POUSSE SERINGUE AUTOMATIQUE 01 VOIE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SP-500-20181112175116.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pompe-pousse-seringue-automatique-01-voie/",
-    "price": ""
+    "price": "",
+    "description": "Pompe Pousse Seringue Automatique 01 Voie — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "otoscope-fibre-optique-asp",
@@ -1578,9 +2715,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "OTOSCOPE FIBRE OPTIQUE ASP",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AK-300-04-20190125153657.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/otoscope-fibre-optique-asp/",
-    "price": ""
+    "price": "",
+    "description": "Otoscope Fibre Optique Asp — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "dinamap-2",
@@ -1588,19 +2727,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "DINAMAP 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CMS5100-20190522164849.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/dinamap-2/",
-    "price": ""
+    "price": "",
+    "description": "Dinamap 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-tocographe-jumeaux",
     "name": "Sonde Tocographe Jumeaux",
     "rawName": "SONDE TOCOGRAPHE JUMEAUX",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/TW-800G1-20190405133151.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-tocographe-jumeaux/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Tocographe Jumeaux — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tableau-lumineux-mural-2",
@@ -1608,9 +2751,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TABLEAU LUMINEUX MURAL 2",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-FG2E-20150721112410.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tableau-lumineux-mural-2/",
-    "price": ""
+    "price": "",
+    "description": "Tableau Lumineux Mural 2 — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-roulant-a-cadran-carre",
@@ -1618,9 +2763,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE ROULANT A CADRAN CARRE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-070S-20170421184131.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-roulant-a-cadran-carre/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Roulant A Cadran Carre — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-a-velcro-multicolore",
@@ -1628,19 +2775,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE A VELCRO MULTICOLORE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HS-020C.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-a-velcro-multicolore/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre A Velcro Multicolore — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-spo2-adulte",
     "name": "Cable Spo2 Adulte",
     "rawName": "CABLE SPO2 ADULTE",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CDB6000N-N-20210806113955.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-spo2-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Cable Spo2 Adulte — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensiometre-digital-brassard-yuwell-captiva",
@@ -1648,9 +2799,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TENSIOMETRE DIGITAL BRASSARD YUWELL CAPTIVA",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/YE660F-20180815154616.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensiometre-digital-brassard-yuwell-captiva/",
-    "price": ""
+    "price": "",
+    "description": "Tensiometre Digital Brassard Yuwell Captiva — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "embout-metal-pour-brassard-moniteur",
@@ -1658,9 +2811,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "EMBOUT METAL POUR BRASSARD MONITEUR",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/EM-CUFF-N-20210806105453.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/embout-metal-pour-brassard-moniteur/",
-    "price": ""
+    "price": "",
+    "description": "Embout Metal Pour Brassard Moniteur — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "stethoscope-littman-double-pav-classic-iii",
@@ -1668,89 +2823,107 @@ export const PRODUCTS: Product[] = [
     "rawName": "STETHOSCOPE LITTMAN DOUBLE PAV CLASSIC III",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/classic_iii_se_5_.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/stethoscope-littman-double-pav-classic-iii/",
-    "price": ""
+    "price": "",
+    "description": "Stethoscope Littman Double Pav Classic Iii — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "capteur-spo2-adulte-pour-op-60f",
     "name": "Capteur Spo2 Adulte Pour Op 60f",
     "rawName": "CAPTEUR SPO2 ADULTE POUR OP 60F",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/capteur_spo2.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/capteur-spo2-adulte-pour-op-60f/",
-    "price": ""
+    "price": "",
+    "description": "Capteur Spo2 Adulte Pour Op 60f — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "capteur-spo2-enfant-pour-op-60f",
     "name": "Capteur Spo2 Enfant Pour Op 60f",
     "rawName": "CAPTEUR SPO2 ENFANT POUR OP 60F",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/capteur_enfant.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/capteur-spo2-enfant-pour-op-60f/",
-    "price": ""
+    "price": "",
+    "description": "Capteur Spo2 Enfant Pour Op 60f — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canules-pour-bock-a-lavement-avec-tuyau",
     "name": "Canules Pour Bock A Lavement Avec Tuyau",
     "rawName": "CANULES POUR BOCK A LAVEMENT AVEC TUYAU",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/7051102-20181123152252.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canules-pour-bock-a-lavement-avec-tuyau/",
-    "price": ""
+    "price": "",
+    "description": "Canules Pour Bock A Lavement Avec Tuyau — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aiguille-a-usage-unique",
     "name": "Aiguille A Usage Unique",
     "rawName": "AIGUILLE A USAGE UNIQUE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AIGUIL-20150715152540.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aiguille-a-usage-unique/",
-    "price": ""
+    "price": "",
+    "description": "Aiguille A Usage Unique — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bock-a-lavement-plastique",
     "name": "Bock A Lavement Plastique",
     "rawName": "BOCK A LAVEMENT PLASTIQUE",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/30-338P-CLAMP-20190301152745.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bock-a-lavement-plastique/",
-    "price": ""
+    "price": "",
+    "description": "Bock A Lavement Plastique — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tuyau-pour-bock-a-lavement",
     "name": "Tuyau Pour Bock A Lavement",
     "rawName": "TUYAU POUR BOCK A LAVEMENT",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/7051015-20150715145858.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tuyau-pour-bock-a-lavement/",
-    "price": ""
+    "price": "",
+    "description": "Tuyau Pour Bock A Lavement — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-pour-bock",
     "name": "Canule Pour Bock",
     "rawName": "CANULE POUR BOCK",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/7051101-20150715145810.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-pour-bock/",
-    "price": ""
+    "price": "",
+    "description": "Canule Pour Bock — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "intranule-avec-valve-boite-de-100",
     "name": "Intranule Avec Valve Boite De 100",
     "rawName": "INTRANULE AVEC VALVE BOITE DE 100",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/INTRANULE-ORANGE-20151130172526.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/intranule-avec-valve-boite-de-100/",
-    "price": ""
+    "price": "",
+    "description": "Intranule Avec Valve Boite De 100 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-abdominale-elastique",
@@ -1758,9 +2931,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE ABDOMINALE ELASTIQUE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/841102M-N-20200727184523.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-abdominale-elastique/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture Abdominale Elastique — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "corset-lombaire-aluminium-knight",
@@ -1768,9 +2943,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CORSET LOMBAIRE ALUMINIUM KNIGHT",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/0842003-20150723143702.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/corset-lombaire-aluminium-knight/",
-    "price": ""
+    "price": "",
+    "description": "Corset Lombaire Aluminium Knight — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "collier-cervical-mousse-renforce-small",
@@ -1778,9 +2955,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "COLLIER CERVICAL MOUSSE RENFORCE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-122-1-20180517170551.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/collier-cervical-mousse-renforce-small/",
-    "price": ""
+    "price": "",
+    "description": "Collier Cervical Mousse Renforce Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "collier-cervical-rigide",
@@ -1788,9 +2967,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "COLLIER CERVICAL RIGIDE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/810101-3-20150723140941.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/collier-cervical-rigide/",
-    "price": ""
+    "price": "",
+    "description": "Collier Cervical Rigide — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "collier-cervical-rigide-small",
@@ -1798,9 +2979,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "COLLIER CERVICAL RIGIDE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-122-20180517170512.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/collier-cervical-rigide-small/",
-    "price": ""
+    "price": "",
+    "description": "Collier Cervical Rigide Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-dorso-lombaire-taylor-medium",
@@ -1808,9 +2991,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE DORSO LOMBAIRE TAYLOR MEDIUM",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/taylor-s-brace-copy-20150723162316.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-dorso-lombaire-taylor-medium/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture Dorso Lombaire Taylor Medium — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "coussin-en-gel",
@@ -1818,9 +3003,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "COUSSIN EN GEL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM80032C-N-20191206160837.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/coussin-en-gel/",
-    "price": ""
+    "price": "",
+    "description": "Coussin En Gel — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "genouillere-neoprene-small",
@@ -1828,9 +3015,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "GENOUILLERE NEOPRENE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/940701-4-OPENED-20150723154622.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/genouillere-neoprene-small/",
-    "price": ""
+    "price": "",
+    "description": "Genouillere Neoprene Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "attelle-fold-over",
@@ -1838,9 +3027,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ATTELLE FOLD OVER",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/870501SC-S-N-20200728103053.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/attelle-fold-over/",
-    "price": ""
+    "price": "",
+    "description": "Attelle Fold Over — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-de-bras-complet",
@@ -1848,9 +3039,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUPPORT DE BRAS COMPLET",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/820300-N-20211020121003.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-de-bras-complet/",
-    "price": ""
+    "price": "",
+    "description": "Support De Bras Complet — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-de-pouce",
@@ -1858,9 +3051,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE DE POUCE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-7580-20150722145711.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-de-pouce/",
-    "price": ""
+    "price": "",
+    "description": "Orthese De Pouce — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "hallux-valgus",
@@ -1868,9 +3063,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "HALLUX VALGUS",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/7580-20150714135907.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/hallux-valgus/",
-    "price": ""
+    "price": "",
+    "description": "Hallux Valgus — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bas-cuisse-ouvert-classe-1-medium",
@@ -1878,9 +3075,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "BAS CUISSE OUVERT CLASSE 1 MEDIUM",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-A-061-20180329184812.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bas-cuisse-ouvert-classe-1-medium/",
-    "price": ""
+    "price": "",
+    "description": "Bas Cuisse Ouvert Classe 1 Medium — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "genouillere-elastique-small",
@@ -1888,9 +3087,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "GENOUILLERE ELASTIQUE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/890701-4-copy-20150723154801.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/genouillere-elastique-small/",
-    "price": ""
+    "price": "",
+    "description": "Genouillere Elastique Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bas-cuisse-ouvert-classe-2-medium",
@@ -1898,9 +3099,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "BAS CUISSE OUVERT CLASSE 2 MEDIUM",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-A-061-20180329185322.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bas-cuisse-ouvert-classe-2-medium/",
-    "price": ""
+    "price": "",
+    "description": "Bas Cuisse Ouvert Classe 2 Medium — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-bras-confort",
@@ -1908,9 +3111,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUPPORT BRAS CONFORT",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/820700-20150723151335.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-bras-confort/",
-    "price": ""
+    "price": "",
+    "description": "Support Bras Confort — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-de-poignet",
@@ -1918,9 +3123,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE DE POIGNET",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/biVg-20150723144930.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-de-poignet/",
-    "price": ""
+    "price": "",
+    "description": "Orthese De Poignet — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poignet-gant-elastique",
@@ -1928,9 +3135,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "POIGNET GANT ELASTIQUE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/891100-20150723144530.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poignet-gant-elastique/",
-    "price": ""
+    "price": "",
+    "description": "Poignet Gant Elastique — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "attelle-de-genou-zimmer",
@@ -1938,9 +3147,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ATTELLE DE GENOU ZIMMER",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/800024-ZIMMER-N-20200703134536.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/attelle-de-genou-zimmer/",
-    "price": ""
+    "price": "",
+    "description": "Attelle De Genou Zimmer — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "protege-talon-neoprene",
@@ -1948,9 +3159,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "PROTEGE TALON NEOPRENE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-7004-20150722130135.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/protege-talon-neoprene/",
-    "price": ""
+    "price": "",
+    "description": "Protege Talon Neoprene — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "attelle-de-stack-plastique",
@@ -1958,9 +3171,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ATTELLE DE STACK PLASTIQUE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/087080-20150723160647.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/attelle-de-stack-plastique/",
-    "price": ""
+    "price": "",
+    "description": "Attelle De Stack Plastique — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-immobilisation",
@@ -1968,9 +3183,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUPPORT IMMOBILISATION",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/82720-20180330114443.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-immobilisation/",
-    "price": ""
+    "price": "",
+    "description": "Support Immobilisation — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-abdominale-20cm",
@@ -1978,9 +3195,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE ABDOMINALE 20CM",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/950900-20150723144212.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-abdominale-20cm/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture Abdominale 20cm — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Spécification : 20CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaussure-a-platre",
@@ -1988,9 +3207,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CHAUSSURE A PLATRE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/91020.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaussure-a-platre/",
-    "price": ""
+    "price": "",
+    "description": "Chaussure A Platre — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bas-varice-cuisse-progressive",
@@ -1998,9 +3219,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "BAS VARICE CUISSE PROGRESSIVE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/I15-40S-N-20200709102458.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bas-varice-cuisse-progressive/",
-    "price": ""
+    "price": "",
+    "description": "Bas Varice Cuisse Progressive — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "correcteur-d-orteil-jour",
@@ -2008,9 +3231,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CORRECTEUR D ORTEIL JOUR",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-7850-20150723165343.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/correcteur-d-orteil-jour/",
-    "price": ""
+    "price": "",
+    "description": "Correcteur D Orteil Jour — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-cheville-en-mousse",
@@ -2018,9 +3243,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE CHEVILLE EN MOUSSE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/900630-N-20210202171306.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-cheville-en-mousse/",
-    "price": ""
+    "price": "",
+    "description": "Orthese Cheville En Mousse — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "collier-cervical-mousse",
@@ -2028,9 +3255,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "COLLIER CERVICAL MOUSSE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/810201-5-20150723141305.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/collier-cervical-mousse/",
-    "price": ""
+    "price": "",
+    "description": "Collier Cervical Mousse — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "attelles-de-doigt-droites",
@@ -2038,9 +3267,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ATTELLES DE DOIGT DROITES",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/images-1-copy-20150723160439.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/attelles-de-doigt-droites/",
-    "price": ""
+    "price": "",
+    "description": "Attelles De Doigt Droites — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "suspension-bras-mousse",
@@ -2048,9 +3279,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUSPENSION BRAS MOUSSE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/support-suspension-bras-mousse-copy-20150723174826.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/suspension-bras-mousse/",
-    "price": ""
+    "price": "",
+    "description": "Suspension Bras Mousse — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-pouce-fixe",
@@ -2058,9 +3291,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE POUCE FIXE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/8620-20180817164105.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-pouce-fixe/",
-    "price": ""
+    "price": "",
+    "description": "Orthese Pouce Fixe — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-a-hernie-inguinale-2-cotes-xlarge",
@@ -2068,9 +3303,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE A HERNIE INGUINALE 2 COTES XLARGE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-B-130-20180328130510.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-a-hernie-inguinale-2-cotes-xlarge/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture A Hernie Inguinale 2 Cotes Xlarge — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "protege-pied-neoprene",
@@ -2078,9 +3315,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "PROTEGE PIED NEOPRENE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-7005-20150723165108.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/protege-pied-neoprene/",
-    "price": ""
+    "price": "",
+    "description": "Protege Pied Neoprene — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "suspensoir-avec-ceinture",
@@ -2088,9 +3327,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUSPENSOIR AVEC CEINTURE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/big-20150723161800.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/suspensoir-avec-ceinture/",
-    "price": ""
+    "price": "",
+    "description": "Suspensoir Avec Ceinture — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "talonnettes-silicone-large",
@@ -2098,9 +3339,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "TALONNETTES SILICONE LARGE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/070510-20150714133350.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/talonnettes-silicone-large/",
-    "price": ""
+    "price": "",
+    "description": "Talonnettes Silicone Large — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "immobilisateur-deluxe-bras-epaule",
@@ -2108,9 +3351,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "IMMOBILISATEUR DELUXE BRAS EPAULE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/826700-20180330114052.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/immobilisateur-deluxe-bras-epaule/",
-    "price": ""
+    "price": "",
+    "description": "Immobilisateur Deluxe Bras Epaule — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-pro-controle",
@@ -2118,9 +3363,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE PRO CONTROLE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/806300A-20150723155227.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-pro-controle/",
-    "price": ""
+    "price": "",
+    "description": "Orthese Pro Controle — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "genouillere-rotul-ligament-renforcee",
@@ -2128,9 +3375,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "GENOUILLERE ROTUL LIGAMENT RENFORCEE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/960100-N-20200124120654.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/genouillere-rotul-ligament-renforcee/",
-    "price": ""
+    "price": "",
+    "description": "Genouillere Rotul Ligament Renforcee — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chevillere-elastique-small",
@@ -2138,9 +3387,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CHEVILLERE ELASTIQUE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/3-bota-40-enkel-ab-300x300-20150723152308.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chevillere-elastique-small/",
-    "price": ""
+    "price": "",
+    "description": "Chevillere Elastique Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-sacro-lombax",
@@ -2148,19 +3399,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE SACRO LOMBAX",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-7480-20150722175154.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-sacro-lombax/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture Sacro Lombax — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "brassard-uni-tennis-elbow",
     "name": "Brassard Uni Tennis Elbow",
     "rawName": "BRASSARD UNI TENNIS ELBOW",
-    "categorySlug": "diagnostic",
-    "category": "Diagnostic & Monitoring",
+    "categorySlug": "orthopedie",
+    "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-21-20150722160425.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/brassard-uni-tennis-elbow/",
-    "price": ""
+    "price": "",
+    "description": "Brassard Uni Tennis Elbow — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-abdominale",
@@ -2168,9 +3423,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE ABDOMINALE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/841210-copy-20150723144103.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-abdominale/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture Abdominale — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "minerve-avec-mentonniere",
@@ -2178,9 +3435,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "MINERVE AVEC MENTONNIERE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/810601-N-20200703160712.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/minerve-avec-mentonniere/",
-    "price": ""
+    "price": "",
+    "description": "Minerve Avec Mentonniere — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-poignet-4-sang",
@@ -2188,9 +3447,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE POIGNET 4 SANG",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/860802-01-N-20200727183847.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-poignet-4-sang/",
-    "price": ""
+    "price": "",
+    "description": "Orthese Poignet 4 Sang — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-genou-articulee-renforcee-small",
@@ -2198,9 +3459,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE GENOU ARTICULEE RENFORCEE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-K014-1-20160725135225.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-genou-articulee-renforcee-small/",
-    "price": ""
+    "price": "",
+    "description": "Orthese Genou Articulee Renforcee Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lombostat-compact-21cm",
@@ -2208,9 +3471,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "LOMBOSTAT COMPACT 21CM",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/B008-N-20200721185848.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lombostat-compact-21cm/",
-    "price": ""
+    "price": "",
+    "description": "Lombostat Compact 21cm — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Spécification : 21CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bande-preventive-lombaire",
@@ -2218,9 +3483,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "BANDE PREVENTIVE LOMBAIRE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-7718-20150722174639.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bande-preventive-lombaire/",
-    "price": ""
+    "price": "",
+    "description": "Bande Preventive Lombaire — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaussure-a-platre-2",
@@ -2228,9 +3495,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CHAUSSURE A PLATRE 2",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DR-PC-107-20180330104759.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaussure-a-platre-2/",
-    "price": ""
+    "price": "",
+    "description": "Chaussure A Platre 2 — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "genouillere-renforcee",
@@ -2238,19 +3507,23 @@ export const PRODUCTS: Product[] = [
     "rawName": "GENOUILLERE RENFORCEE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Untitled-6019962742-copy-20150723154958.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/genouillere-renforcee/",
-    "price": ""
+    "price": "",
+    "description": "Genouillere Renforcee — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "brassard-elastique-anti-epicondilyte",
     "name": "Brassard Elastique Anti Epicondilyte",
     "rawName": "BRASSARD ELASTIQUE ANTI EPICONDILYTE",
-    "categorySlug": "diagnostic",
-    "category": "Diagnostic & Monitoring",
+    "categorySlug": "orthopedie",
+    "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JC-905U-N-20200722124851.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/brassard-elastique-anti-epicondilyte/",
-    "price": ""
+    "price": "",
+    "description": "Brassard Elastique Anti Epicondilyte — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ecarteur-orteil-silicone",
@@ -2258,9 +3531,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ECARTEUR ORTEIL SILICONE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/71100-N-20200703145955.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ecarteur-orteil-silicone/",
-    "price": ""
+    "price": "",
+    "description": "Ecarteur Orteil Silicone — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chevillere-elastique-a-sang",
@@ -2268,9 +3543,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CHEVILLERE ELASTIQUE A SANG",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/90050-N-20200124115948.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chevillere-elastique-a-sang/",
-    "price": ""
+    "price": "",
+    "description": "Chevillere Elastique A Sang — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lombostat-arme-metal-beige",
@@ -2278,9 +3555,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "LOMBOSTAT ARME METAL BEIGE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/841501-4-20150723143419.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lombostat-arme-metal-beige/",
-    "price": ""
+    "price": "",
+    "description": "Lombostat Arme Metal Beige — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "semelles-silicone-small",
@@ -2288,9 +3567,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "SEMELLES SILICONE SMALL",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/71700A.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/semelles-silicone-small/",
-    "price": ""
+    "price": "",
+    "description": "Semelles Silicone Small — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "orthese-de-cheville-en-gel-stabilisatrice",
@@ -2298,9 +3579,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "ORTHESE DE CHEVILLE EN GEL STABILISATRICE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/901400-N-20210202171220.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/orthese-de-cheville-en-gel-stabilisatrice/",
-    "price": ""
+    "price": "",
+    "description": "Orthese De Cheville En Gel Stabilisatrice — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ceinture-maternite",
@@ -2308,9 +3591,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "CEINTURE MATERNITE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CEINTURE-MATERNITE-SUPPORT-VENTRAL-20150723143219.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ceinture-maternite/",
-    "price": ""
+    "price": "",
+    "description": "Ceinture Maternite — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "couvre-orteil-large",
@@ -2318,9 +3603,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "COUVRE ORTEIL LARGE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/71000-20151103140013.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/couvre-orteil-large/",
-    "price": ""
+    "price": "",
+    "description": "Couvre Orteil Large — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "redresse-dos-arme-mesh",
@@ -2328,9 +3615,11 @@ export const PRODUCTS: Product[] = [
     "rawName": "REDRESSE DOS ARME MESH",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/830502M-N-20200727184808.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/redresse-dos-arme-mesh/",
-    "price": ""
+    "price": "",
+    "description": "Redresse Dos Arme Mesh — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-de-bras-en-voile",
@@ -2338,279 +3627,335 @@ export const PRODUCTS: Product[] = [
     "rawName": "SUPPORT DE BRAS EN VOILE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/820401-4-copy-20150723150835.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-de-bras-en-voile/",
-    "price": ""
+    "price": "",
+    "description": "Support De Bras En Voile — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "surlunettes-pvc-de-protection",
     "name": "Surlunettes Pvc De Protection",
     "rawName": "SURLUNETTES PVC DE PROTECTION",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM-YSA2-N-20210531150315.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/surlunettes-pvc-de-protection/",
-    "price": ""
+    "price": "",
+    "description": "Surlunettes Pvc De Protection — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "alese-de-lit-impermeable",
     "name": "Alese De Lit Impermeable",
     "rawName": "ALESE DE LIT IMPERMEABLE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/2520100-20150714164504.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/alese-de-lit-impermeable/",
-    "price": ""
+    "price": "",
+    "description": "Alese De Lit Impermeable — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-dexamen-latex",
     "name": "Gant Dexamen Latex",
     "rawName": "GANT DEXAMEN LATEX",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/NON-POUDREE-20150720104658.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-dexamen-latex/",
-    "price": ""
+    "price": "",
+    "description": "Gant Dexamen Latex — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "alese-matelas-jetable-arokleen",
     "name": "Alese Matelas Jetable Arokleen",
     "rawName": "ALESE MATELAS JETABLE AROKLEEN",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ALESE-MATELAS-20180330124543.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/alese-matelas-jetable-arokleen/",
-    "price": ""
+    "price": "",
+    "description": "Alese Matelas Jetable Arokleen — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-latex-sterile",
     "name": "Gant Latex Sterile",
     "rawName": "GANT LATEX STERILE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/GANT-LATEX-STERILE-ELITE-20181102095301.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-latex-sterile/",
-    "price": ""
+    "price": "",
+    "description": "Gant Latex Sterile — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-latex-sterile-non-poudre",
     "name": "Gant Latex Sterile Non Poudre",
     "rawName": "GANT LATEX STERILE NON POUDRE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/GANT-LATEX-STERILE-ELITE-NP-N-20210120145433.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-latex-sterile-non-poudre/",
-    "price": ""
+    "price": "",
+    "description": "Gant Latex Sterile Non Poudre — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-dexamen-latex-poudre-xsmall",
     "name": "Gant Dexamen Latex Poudre Xsmall",
     "rawName": "GANT DEXAMEN LATEX POUDRE XSMALL",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FNT-00-20181025142417.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-dexamen-latex-poudre-xsmall/",
-    "price": ""
+    "price": "",
+    "description": "Gant Dexamen Latex Poudre Xsmall — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tablier-de-protection-plastique",
     "name": "Tablier De Protection Plastique",
     "rawName": "TABLIER DE PROTECTION PLASTIQUE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM50004-20150715131351.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tablier-de-protection-plastique/",
-    "price": ""
+    "price": "",
+    "description": "Tablier De Protection Plastique — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-dexamen-vinyle",
     "name": "Gant Dexamen Vinyle",
     "rawName": "GANT DEXAMEN VINYLE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/GANT-VINYL-20160613152700.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-dexamen-vinyle/",
-    "price": ""
+    "price": "",
+    "description": "Gant Dexamen Vinyle — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-dexamen-nitrile",
     "name": "Gant Dexamen Nitrile",
     "rawName": "GANT DEXAMEN NITRILE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/NITRILLE-20150720104849.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-dexamen-nitrile/",
-    "price": ""
+    "price": "",
+    "description": "Gant Dexamen Nitrile — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-5-doigts-en-plastique-large",
     "name": "Gant 5 Doigts En Plastique Large",
     "rawName": "GANT 5 DOIGTS EN PLASTIQUE LARGE",
-    "categorySlug": "orthopedie",
-    "category": "Orthopédie & Maintien",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/70029-5-20150720110105.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-5-doigts-en-plastique-large/",
-    "price": ""
+    "price": "",
+    "description": "Gant 5 Doigts En Plastique Large — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "protege-gonade-anti-x",
     "name": "Protege Gonade Anti X",
     "rawName": "PROTEGE GONADE ANTI X",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PB07-50.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/protege-gonade-anti-x/",
-    "price": ""
+    "price": "",
+    "description": "Protege Gonade Anti X — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tablier-anti-x-a-2-faces",
     "name": "Tablier Anti X A 2 Faces",
     "rawName": "TABLIER ANTI X A 2 FACES",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PC-04-N-20200727183333.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tablier-anti-x-a-2-faces/",
-    "price": ""
+    "price": "",
+    "description": "Tablier Anti X A 2 Faces — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-roulant-portant",
     "name": "Support Roulant Portant",
     "rawName": "SUPPORT ROULANT PORTANT",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FB-01-20171222161122.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-roulant-portant/",
-    "price": ""
+    "price": "",
+    "description": "Support Roulant Portant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "visiere-masque-acrylique",
     "name": "Visiere Masque Acrylique",
     "rawName": "VISIERE MASQUE ACRYLIQUE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PD11-20171220120457.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/visiere-masque-acrylique/",
-    "price": ""
+    "price": "",
+    "description": "Visiere Masque Acrylique — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tablier-anti-x-a-1-face",
     "name": "Tablier Anti X A 1 Face",
     "rawName": "TABLIER ANTI X A 1 FACE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/XR-1X35-20180816182024.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tablier-anti-x-a-1-face/",
-    "price": ""
+    "price": "",
+    "description": "Tablier Anti X A 1 Face — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "protege-thyroide-anti-x",
     "name": "Protege Thyroide Anti X",
     "rawName": "PROTEGE THYROIDE ANTI X",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/protege-thyroide-radioprotection-type-b-12cm-050pb-20180515165536.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/protege-thyroide-anti-x/",
-    "price": ""
+    "price": "",
+    "description": "Protege Thyroide Anti X — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sur-lunettes-anti-x",
     "name": "Sur Lunettes Anti X",
     "rawName": "SUR LUNETTES ANTI X",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PC13-20180326184436.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sur-lunettes-anti-x/",
-    "price": ""
+    "price": "",
+    "description": "Sur Lunettes Anti X — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tablier-anti-x-a-1-face-2",
     "name": "Tablier Anti X A 1 Face 2",
     "rawName": "TABLIER ANTI X A 1 FACE 2",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/XR-1X35-20180816182433.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tablier-anti-x-a-1-face-2/",
-    "price": ""
+    "price": "",
+    "description": "Tablier Anti X A 1 Face 2 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "support-roulant-portant-2",
     "name": "Support Roulant Portant 2",
     "rawName": "SUPPORT ROULANT PORTANT 2",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FB-03-20180817184540.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/support-roulant-portant-2/",
-    "price": ""
+    "price": "",
+    "description": "Support Roulant Portant 2 — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-anti-x",
     "name": "Gant Anti X",
     "rawName": "GANT ANTI X",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PC12-20171220113915.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-anti-x/",
-    "price": ""
+    "price": "",
+    "description": "Gant Anti X — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gants-anti-x",
     "name": "Gants Anti X",
     "rawName": "GANTS ANTI X",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PA13-20171220113139.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gants-anti-x/",
-    "price": ""
+    "price": "",
+    "description": "Gants Anti X — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gant-anti-x-2",
     "name": "Gant Anti X 2",
     "rawName": "GANT ANTI X 2",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PA14-20171220114458.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gant-anti-x-2/",
-    "price": ""
+    "price": "",
+    "description": "Gant Anti X 2 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sur-lunettes-anti-x-2",
     "name": "Sur Lunettes Anti X 2",
     "rawName": "SUR LUNETTES ANTI X 2",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PA16-20171220115720.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sur-lunettes-anti-x-2/",
-    "price": ""
+    "price": "",
+    "description": "Sur Lunettes Anti X 2 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lunettes-chambre-noire",
     "name": "Lunettes Chambre Noire",
     "rawName": "LUNETTES CHAMBRE NOIRE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PA17-20171220120156.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lunettes-chambre-noire/",
-    "price": ""
+    "price": "",
+    "description": "Lunettes Chambre Noire — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "semi-visiere-masque-acrylique",
     "name": "Semi Visiere Masque Acrylique",
     "rawName": "SEMI VISIERE MASQUE ACRYLIQUE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PD11-2-20171220120808.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/semi-visiere-masque-acrylique/",
-    "price": ""
+    "price": "",
+    "description": "Semi Visiere Masque Acrylique — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "protection-tete-cagoule-anti-x",
     "name": "Protection Tete Cagoule Anti X",
     "rawName": "PROTECTION TETE CAGOULE ANTI X",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CAGOULE-20180326183722.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/protection-tete-cagoule-anti-x/",
-    "price": ""
+    "price": "",
+    "description": "Protection Tete Cagoule Anti X — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "doigtiers-2-doigts-polyethylene",
@@ -2618,809 +3963,971 @@ export const PRODUCTS: Product[] = [
     "rawName": "DOIGTIERS 2 DOIGTS POLYETHYLENE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/70029-2.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/doigtiers-2-doigts-polyethylene/",
-    "price": ""
+    "price": "",
+    "description": "Doigtiers 2 Doigts Polyethylene — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "urinal-plastique-homme-vert",
     "name": "Urinal Plastique Homme Vert",
     "rawName": "URINAL PLASTIQUE HOMME VERT",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/UHPB-20150715133001.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/urinal-plastique-homme-vert/",
-    "price": ""
+    "price": "",
+    "description": "Urinal Plastique Homme Vert — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bassin-de-lit",
     "name": "Bassin De Lit",
     "rawName": "BASSIN DE LIT",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
-    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/LNDS-03-20150721142112.jpg",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "https://www.novetal.com/19668-large_default/bassin-de-lit.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bassin-de-lit/",
-    "price": ""
+    "price": "",
+    "description": "Bassin De Lit — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "couche-adulte-arokleen-prima-large",
     "name": "Couche Adulte Arokleen Prima Large",
     "rawName": "COUCHE ADULTE AROKLEEN PRIMA LARGE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/COUCHE-20181108131434.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/couche-adulte-arokleen-prima-large/",
-    "price": ""
+    "price": "",
+    "description": "Couche Adulte Arokleen Prima Large — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "gaze-hydrophile-chinoise",
     "name": "Gaze Hydrophile Chinoise",
     "rawName": "GAZE HYDROPHILE CHINOISE",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/G-10X20-20150723164132.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/gaze-hydrophile-chinoise/",
-    "price": ""
+    "price": "",
+    "description": "Gaze Hydrophile Chinoise — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tulle-gras-paraffinee",
     "name": "Tulle Gras Paraffinee",
     "rawName": "TULLE GRAS PARAFFINEE",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/GV10X10-20190118154157.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tulle-gras-paraffinee/",
-    "price": ""
+    "price": "",
+    "description": "Tulle Gras Paraffinee — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "velpeau-avec-attache",
     "name": "Velpeau Avec Attache",
     "rawName": "VELPEAU AVEC ATTACHE",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/50013-20150716144706.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/velpeau-avec-attache/",
-    "price": ""
+    "price": "",
+    "description": "Velpeau Avec Attache — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "lame-pour-scie-a-platre",
     "name": "Lame Pour Scie A Platre",
     "rawName": "LAME POUR SCIE A PLATRE",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "instruments-divers",
+    "category": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/30-310S-20150716134509.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/lame-pour-scie-a-platre/",
-    "price": ""
+    "price": "",
+    "description": "Lame Pour Scie A Platre — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Autres Instruments. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "resine-en-fibre-de-glasse",
     "name": "Resine En Fibre De Glasse",
     "rawName": "RESINE EN FIBRE DE GLASSE",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/50009A.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/resine-en-fibre-de-glasse/",
-    "price": ""
+    "price": "",
+    "description": "Resine En Fibre De Glasse — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pharmastrips",
     "name": "Pharmastrips",
     "rawName": "PHARMASTRIPS",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PHARMA-STRIP-20151023102338.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pharmastrips/",
-    "price": ""
+    "price": "",
+    "description": "Pharmastrips — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "compresses-hydrophiles-steriles",
     "name": "Compresses Hydrophiles Steriles",
     "rawName": "COMPRESSES HYDROPHILES STERILES",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CP-20150716155021.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/compresses-hydrophiles-steriles/",
-    "price": ""
+    "price": "",
+    "description": "Compresses Hydrophiles Steriles — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pansements-cure-aid-classic",
     "name": "Pansements Cure Aid Classic",
     "rawName": "PANSEMENTS CURE AID CLASSIC",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PANSEMENTS-CURE-AID-CLASSIC-EMBALLAGE-20180417130353.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pansements-cure-aid-classic/",
-    "price": ""
+    "price": "",
+    "description": "Pansements Cure Aid Classic — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "coton-hydrophile-kg",
     "name": "Coton Hydrophile Kg",
     "rawName": "COTON HYDROPHILE KG",
-    "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "categorySlug": "coton-hydrophile",
+    "category": "Coton Hydrophile",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/0050020-20150716152639.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/coton-hydrophile-kg/",
-    "price": ""
+    "price": "",
+    "description": "Coton Hydrophile Kg — produit professionnel de la gamme Pansements & Soins, sous-catégorie Coton Hydrophile. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "elastic-plaster",
     "name": "Elastic Plaster",
     "rawName": "ELASTIC PLASTER",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Elastic-Plaster-20181024122816.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/elastic-plaster/",
-    "price": ""
+    "price": "",
+    "description": "Elastic Plaster — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ouate-undercast",
     "name": "Ouate Undercast",
     "rawName": "OUATE UNDERCAST",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/pharma-undercast-big-pic-20181023173420.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ouate-undercast/",
-    "price": ""
+    "price": "",
+    "description": "Ouate Undercast — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "jersey-tubulaire",
     "name": "Jersey Tubulaire",
     "rawName": "JERSEY TUBULAIRE",
-    "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "categorySlug": "jersey",
+    "category": "Jersey",
+    "specialtySlug": "traumatologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JR04X-20150717112111.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/jersey-tubulaire/",
-    "price": ""
+    "price": "",
+    "description": "Jersey Tubulaire — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Jersey. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "scie-a-platre-electrique",
     "name": "Scie A Platre Electrique",
     "rawName": "SCIE A PLATRE ELECTRIQUE",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "instruments-divers",
+    "category": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/500191C.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/scie-a-platre-electrique/",
-    "price": ""
+    "price": "",
+    "description": "Scie A Platre Electrique — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Autres Instruments. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "biplatrix-3m-x-10cm",
     "name": "Biplatrix 3m X 10cm",
     "rawName": "BIPLATRIX 3M X 10CM",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/biplatrix0-20181023172429.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/biplatrix-3m-x-10cm/",
-    "price": ""
+    "price": "",
+    "description": "Biplatrix 3m X 10cm — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Spécification : 10CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cavidagel-30gm",
     "name": "Cavidagel 30gm",
     "rawName": "CAVIDAGEL 30GM",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CAVIDAGEL-20180417110740.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cavidagel-30gm/",
-    "price": ""
+    "price": "",
+    "description": "Cavidagel 30gm — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "neoplast",
     "name": "Neoplast",
     "rawName": "NEOPLAST",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/NEOPLAST-CHAIR-20151110150025.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/neoplast/",
-    "price": ""
+    "price": "",
+    "description": "Neoplast — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "vendapress-coheban",
     "name": "Vendapress Coheban",
     "rawName": "VENDAPRESS COHEBAN",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/VENDAPRESS-COHEBAN-20181023170156.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/vendapress-coheban/",
-    "price": ""
+    "price": "",
+    "description": "Vendapress Coheban — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bande-platree",
     "name": "Bande Platree",
     "rawName": "BANDE PLATREE",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "instruments-divers",
+    "category": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/500190-20181023181904.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bande-platree/",
-    "price": ""
+    "price": "",
+    "description": "Bande Platree — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Autres Instruments. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tensoplast-2-5cmx6cm",
     "name": "Tensoplast 2 5cmx6cm",
     "rawName": "TENSOPLAST 2 5CMX6CM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "tensoplast",
+    "category": "Tensoplast",
+    "specialtySlug": "traumatologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/6CM-20180102110256.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tensoplast-2-5cmx6cm/",
-    "price": ""
+    "price": "",
+    "description": "Tensoplast 2 5cmx6cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Tensoplast. Spécification : 5CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bande-de-gaze-hydrophile",
     "name": "Bande De Gaze Hydrophile",
     "rawName": "BANDE DE GAZE HYDROPHILE",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/BG.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bande-de-gaze-hydrophile/",
-    "price": ""
+    "price": "",
+    "description": "Bande De Gaze Hydrophile — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pharmatull",
     "name": "Pharmatull",
     "rawName": "PHARMATULL",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Pharma-TULL-20180417111408.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pharmatull/",
-    "price": ""
+    "price": "",
+    "description": "Pharmatull — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "calot-chirurgien-a-lacet",
     "name": "Calot Chirurgien A Lacet",
     "rawName": "CALOT CHIRURGIEN A LACET",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/40076EL-20150714173734.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/calot-chirurgien-a-lacet/",
-    "price": ""
+    "price": "",
+    "description": "Calot Chirurgien A Lacet — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "surchaussure-en-plastique",
     "name": "Surchaussure En Plastique",
     "rawName": "SURCHAUSSURE EN PLASTIQUE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SM500027-20150715130810.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/surchaussure-en-plastique/",
-    "price": ""
+    "price": "",
+    "description": "Surchaussure En Plastique — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sabot-bois-et-cuir-perfore",
     "name": "Sabot Bois Et Cuir Perfore",
     "rawName": "SABOT BOIS ET CUIR PERFORE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/2381-NOIR-20181126164005.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sabot-bois-et-cuir-perfore/",
-    "price": ""
+    "price": "",
+    "description": "Sabot Bois Et Cuir Perfore — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pyjama-de-bloc-2-pieces",
     "name": "Pyjama De Bloc 2 Pieces",
     "rawName": "PYJAMA DE BLOC 2 PIECES",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/90008B2-20150714173207.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pyjama-de-bloc-2-pieces/",
-    "price": ""
+    "price": "",
+    "description": "Pyjama De Bloc 2 Pieces — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "casaque-chirurgien-sterile",
     "name": "Casaque Chirurgien Sterile",
     "rawName": "CASAQUE CHIRURGIEN STERILE",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "instruments-divers",
+    "category": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/040016S-20150714170712.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/casaque-chirurgien-sterile/",
-    "price": ""
+    "price": "",
+    "description": "Casaque Chirurgien Sterile — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Autres Instruments. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "surchaussure-plate-bleue",
     "name": "Surchaussure Plate Bleue",
     "rawName": "SURCHAUSSURE PLATE BLEUE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/S50029B-20150715114312.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/surchaussure-plate-bleue/",
-    "price": ""
+    "price": "",
+    "description": "Surchaussure Plate Bleue — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "charlotte-infirmiere",
     "name": "Charlotte Infirmiere",
     "rawName": "CHARLOTTE INFIRMIERE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/40001-SM50025-BLANC-20160125103157.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/charlotte-infirmiere/",
-    "price": ""
+    "price": "",
+    "description": "Charlotte Infirmiere — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "charlotte-infirmiere-2",
     "name": "Charlotte Infirmiere 2",
     "rawName": "CHARLOTTE INFIRMIERE 2",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/40001-SM50025-blanc-20160125134544.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/charlotte-infirmiere-2/",
-    "price": ""
+    "price": "",
+    "description": "Charlotte Infirmiere 2 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cagoule-chirurgien",
     "name": "Cagoule Chirurgien",
     "rawName": "CAGOULE CHIRURGIEN",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/S500241-20150714174130.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cagoule-chirurgien/",
-    "price": ""
+    "price": "",
+    "description": "Cagoule Chirurgien — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "casaque-chirurgien-bleu-ciel",
     "name": "Casaque Chirurgien Bleu Ciel",
     "rawName": "CASAQUE CHIRURGIEN BLEU CIEL",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "instruments-divers",
+    "category": "Autres Instruments",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/040016H-20150714172143.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/casaque-chirurgien-bleu-ciel/",
-    "price": ""
+    "price": "",
+    "description": "Casaque Chirurgien Bleu Ciel — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Autres Instruments. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sabot-professionnel",
     "name": "Sabot Professionnel",
     "rawName": "SABOT PROFESSIONNEL",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/2414W-20181126172230.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sabot-professionnel/",
-    "price": ""
+    "price": "",
+    "description": "Sabot Professionnel — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sabot-bois-et-cuir-perfore-2",
     "name": "Sabot Bois Et Cuir Perfore 2",
     "rawName": "SABOT BOIS ET CUIR PERFORE 2",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/2381-BLANC-20151125172440.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sabot-bois-et-cuir-perfore-2/",
-    "price": ""
+    "price": "",
+    "description": "Sabot Bois Et Cuir Perfore 2 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "clamp-ombilical-blanc",
     "name": "Clamp Ombilical Blanc",
     "rawName": "CLAMP OMBILICAL BLANC",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CLAMP-BLANC-20160613153757.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/clamp-ombilical-blanc/",
-    "price": ""
+    "price": "",
+    "description": "Clamp Ombilical Blanc — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "drap-dexamen-en-papier",
     "name": "Drap Dexamen En Papier",
     "rawName": "DRAP DEXAMEN EN PAPIER",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/DB40X50-20150714165453.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/drap-dexamen-en-papier/",
-    "price": ""
+    "price": "",
+    "description": "Drap Dexamen En Papier — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "conteneur-de-dechets",
     "name": "Conteneur De Dechets",
     "rawName": "CONTENEUR DE DECHETS",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/09-AA30-20150725113508.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/conteneur-de-dechets/",
-    "price": ""
+    "price": "",
+    "description": "Conteneur De Dechets — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poche-a-urine-adulte-sterile-2lt",
     "name": "Poche A Urine Adulte Sterile 2lt",
     "rawName": "POCHE A URINE ADULTE STERILE 2LT",
-    "categorySlug": "sterilisation",
-    "category": "Stérilisation",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/80012DB-20151125180847.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poche-a-urine-adulte-sterile-2lt/",
-    "price": ""
+    "price": "",
+    "description": "Poche A Urine Adulte Sterile 2lt — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Spécification : 2LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "urinal-plastique-mixte",
     "name": "Urinal Plastique Mixte",
     "rawName": "URINAL PLASTIQUE MIXTE",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FS-664B-20181126172909.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/urinal-plastique-mixte/",
-    "price": ""
+    "price": "",
+    "description": "Urinal Plastique Mixte — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poche-a-urine-bebe-sterile",
     "name": "Poche A Urine Bebe Sterile",
     "rawName": "POCHE A URINE BEBE STERILE",
-    "categorySlug": "sterilisation",
-    "category": "Stérilisation",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/0080012-20150720111635.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poche-a-urine-bebe-sterile/",
-    "price": ""
+    "price": "",
+    "description": "Poche A Urine Bebe Sterile — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "seringue-a-usage-unique",
     "name": "Seringue A Usage Unique",
     "rawName": "SERINGUE A USAGE UNIQUE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/SERINGUE-1-20181123162300.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/seringue-a-usage-unique/",
-    "price": ""
+    "price": "",
+    "description": "Seringue A Usage Unique — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bracelet-identification",
     "name": "Bracelet Identification",
     "rawName": "BRACELET IDENTIFICATION",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/bracelet-bleu-20160122155017.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bracelet-identification/",
-    "price": ""
+    "price": "",
+    "description": "Bracelet Identification — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "abaisse-langue-en-bois",
     "name": "Abaisse Langue En Bois",
     "rawName": "ABAISSE LANGUE EN BOIS",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ABAISSE-LANGUE-20150720121149.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/abaisse-langue-en-bois/",
-    "price": ""
+    "price": "",
+    "description": "Abaisse Langue En Bois — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "haricot-en-plastique-bleu",
     "name": "Haricot En Plastique Bleu",
     "rawName": "HARICOT EN PLASTIQUE BLEU",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/303-P5-20150721140323.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/haricot-en-plastique-bleu/",
-    "price": ""
+    "price": "",
+    "description": "Haricot En Plastique Bleu — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poche-colostomie",
     "name": "Poche Colostomie",
     "rawName": "POCHE COLOSTOMIE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/POLY-V1-20150720111132.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poche-colostomie/",
-    "price": ""
+    "price": "",
+    "description": "Poche Colostomie — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poche-colostomie-vidable",
     "name": "Poche Colostomie Vidable",
     "rawName": "POCHE COLOSTOMIE VIDABLE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/POLY-VS-20150720110947.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poche-colostomie-vidable/",
-    "price": ""
+    "price": "",
+    "description": "Poche Colostomie Vidable — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pissette-en-plastique-150-ml",
     "name": "Pissette En Plastique 150 Ml",
     "rawName": "PISSETTE EN PLASTIQUE 150 ML",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FV-P100-20150715125634.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pissette-en-plastique-150-ml/",
-    "price": ""
+    "price": "",
+    "description": "Pissette En Plastique 150 Ml — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Spécification : 150 ML. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaise-chromee-fixe-avec-bassin",
     "name": "Chaise Chromee Fixe Avec Bassin",
     "rawName": "CHAISE CHROMEE FIXE AVEC BASSIN",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JX-020A-N-20220517103216.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaise-chromee-fixe-avec-bassin/",
-    "price": ""
+    "price": "",
+    "description": "Chaise Chromee Fixe Avec Bassin — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rehausse-wc-rehosoft",
     "name": "Rehausse Wc Rehosoft",
     "rawName": "REHAUSSE WC REHOSOFT",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/097300-20150722102301.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rehausse-wc-rehosoft/",
-    "price": ""
+    "price": "",
+    "description": "Rehausse Wc Rehosoft — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canne-seat-en-aluminium-pliable",
     "name": "Canne Seat En Aluminium Pliable",
     "rawName": "CANNE SEAT EN ALUMINIUM PLIABLE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HY-7310-20150706150003.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canne-seat-en-aluminium-pliable/",
-    "price": ""
+    "price": "",
+    "description": "Canne Seat En Aluminium Pliable — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "embouts-de-rechange-renforces-deambulateur-gris",
     "name": "Embouts De Rechange Renforces Deambulateur Gris",
     "rawName": "EMBOUTS DE RECHANGE RENFORCES DEAMBULATEUR GRIS",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ECCG-28-20150706174422.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/embouts-de-rechange-renforces-deambulateur-gris/",
-    "price": ""
+    "price": "",
+    "description": "Embouts De Rechange Renforces Deambulateur Gris — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "quadripode-en-aluminium",
     "name": "Quadripode En Aluminium",
     "rawName": "QUADRIPODE EN ALUMINIUM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA-8431-20150706145351.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/quadripode-en-aluminium/",
-    "price": ""
+    "price": "",
+    "description": "Quadripode En Aluminium — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-adulte",
     "name": "Fauteuil Roulant Adulte",
     "rawName": "FAUTEUIL ROULANT ADULTE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/F954LGC-20150623122744.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Adulte — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaise-roulante-epoxy",
     "name": "Chaise Roulante Epoxy",
     "rawName": "CHAISE ROULANTE EPOXY",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA-0611-20150722101411.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaise-roulante-epoxy/",
-    "price": ""
+    "price": "",
+    "description": "Chaise Roulante Epoxy — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rolateur-en-epoxy",
     "name": "Rolateur En Epoxy",
     "rawName": "ROLATEUR EN EPOXY",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA-892G-20150706175409.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rolateur-en-epoxy/",
-    "price": ""
+    "price": "",
+    "description": "Rolateur En Epoxy — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant",
     "name": "Fauteuil Roulant",
     "rawName": "FAUTEUIL ROULANT",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/210ABE-61-N-20220517110927.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "batterie-rechargeable-fauteuil-electrique-12v-28amp-paire",
     "name": "Batterie Rechargeable Fauteuil Electrique 12v 28amp Paire",
     "rawName": "BATTERIE RECHARGEABLE FAUTEUIL ELECTRIQUE 12V 28AMP PAIRE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/RB-111A-medium-20190729155716.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/batterie-rechargeable-fauteuil-electrique-12v-28amp-paire/",
-    "price": ""
+    "price": "",
+    "description": "Batterie Rechargeable Fauteuil Electrique 12v 28amp Paire — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "embouts-de-rechange",
     "name": "Embouts De Rechange",
     "rawName": "EMBOUTS DE RECHANGE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ECCG-16-20150706153742.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/embouts-de-rechange/",
-    "price": ""
+    "price": "",
+    "description": "Embouts De Rechange — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "embouts-de-rechange-renforces-cannes-anglaise",
     "name": "Embouts De Rechange Renforces Cannes Anglaise",
     "rawName": "EMBOUTS DE RECHANGE RENFORCES CANNES ANGLAISE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/ECCG-18-20150706151524.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/embouts-de-rechange-renforces-cannes-anglaise/",
-    "price": ""
+    "price": "",
+    "description": "Embouts De Rechange Renforces Cannes Anglaise — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-electrique-magic",
     "name": "Fauteuil Roulant Electrique Magic",
     "rawName": "FAUTEUIL ROULANT ELECTRIQUE MAGIC",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FS-0129-20150626113819.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-electrique-magic/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Electrique Magic — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaise-roulante-aluminium-avec-bassin",
     "name": "Chaise Roulante Aluminium Avec Bassin",
     "rawName": "CHAISE ROULANTE ALUMINIUM AVEC BASSIN",
-    "categorySlug": "protection",
-    "category": "Protection & Hygiène",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA-615L-20150722101303.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaise-roulante-aluminium-avec-bassin/",
-    "price": ""
+    "price": "",
+    "description": "Chaise Roulante Aluminium Avec Bassin — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "deambulateur-en-aluminium-articule-enfant",
     "name": "Deambulateur En Aluminium Articule Enfant",
     "rawName": "DEAMBULATEUR EN ALUMINIUM ARTICULE ENFANT",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA821LS-20150706174754.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/deambulateur-en-aluminium-articule-enfant/",
-    "price": ""
+    "price": "",
+    "description": "Deambulateur En Aluminium Articule Enfant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canne-stick-non-voyant",
     "name": "Canne Stick Non Voyant",
     "rawName": "CANNE STICK NON VOYANT",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JX-8461L-IMAGE-N-20220601113856.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canne-stick-non-voyant/",
-    "price": ""
+    "price": "",
+    "description": "Canne Stick Non Voyant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sous-aisselles-bequilles",
     "name": "Sous Aisselles Bequilles",
     "rawName": "SOUS AISSELLES BEQUILLES",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CC-7001-20150706164955.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sous-aisselles-bequilles/",
-    "price": ""
+    "price": "",
+    "description": "Sous Aisselles Bequilles — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "deambulateur-en-aluminium-a-2-roues-adulte",
     "name": "Deambulateur En Aluminium A 2 Roues Adulte",
     "rawName": "DEAMBULATEUR EN ALUMINIUM A 2 ROUES ADULTE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/811LG-5.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/deambulateur-en-aluminium-a-2-roues-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Deambulateur En Aluminium A 2 Roues Adulte — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poignet-bequille",
     "name": "Poignet Bequille",
     "rawName": "POIGNET BEQUILLE",
-    "categorySlug": "orthopedie",
-    "category": "Orthopédie & Maintien",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA13-PJJ-N-20210121095356.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poignet-bequille/",
-    "price": ""
+    "price": "",
+    "description": "Poignet Bequille — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "harnais-pour-fauteuil-roulant",
     "name": "Harnais Pour Fauteuil Roulant",
     "rawName": "HARNAIS POUR FAUTEUIL ROULANT",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/71775.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/harnais-pour-fauteuil-roulant/",
-    "price": ""
+    "price": "",
+    "description": "Harnais Pour Fauteuil Roulant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "roue-metalique-pneu-arriere-fauteuil-standard",
     "name": "Roue Metalique Pneu Arriere Fauteuil Standard",
     "rawName": "ROUE METALIQUE PNEU ARRIERE FAUTEUIL STANDARD",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA-0034-20150626132630.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/roue-metalique-pneu-arriere-fauteuil-standard/",
-    "price": ""
+    "price": "",
+    "description": "Roue Metalique Pneu Arriere Fauteuil Standard — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-adulte-2",
     "name": "Fauteuil Roulant Adulte 2",
     "rawName": "FAUTEUIL ROULANT ADULTE 2",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HY-9100.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-adulte-2/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Adulte 2 — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cannes-anglaises-en-aluminium",
     "name": "Cannes Anglaises En Aluminium",
     "rawName": "CANNES ANGLAISES EN ALUMINIUM",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FS-0923-20150629144834.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cannes-anglaises-en-aluminium/",
-    "price": ""
+    "price": "",
+    "description": "Cannes Anglaises En Aluminium — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "roue-devant-fauteuil-roulant-forge-tubless-large",
     "name": "Roue Devant Fauteuil Roulant Forge Tubless Large",
     "rawName": "ROUE DEVANT FAUTEUIL ROULANT FORGE TUBLESS LARGE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/RDF-T20-20150626125551.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/roue-devant-fauteuil-roulant-forge-tubless-large/",
-    "price": ""
+    "price": "",
+    "description": "Roue Devant Fauteuil Roulant Forge Tubless Large — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-electrique-cadre-pliable",
     "name": "Fauteuil Roulant Electrique Cadre Pliable",
     "rawName": "FAUTEUIL ROULANT ELECTRIQUE CADRE PLIABLE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FS-111A-20150626113327.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-electrique-cadre-pliable/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Electrique Cadre Pliable — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-electrique-imc-adulte",
     "name": "Fauteuil Roulant Electrique Imc Adulte",
     "rawName": "FAUTEUIL ROULANT ELECTRIQUE IMC ADULTE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/123GC43-20150623125245.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-electrique-imc-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Electrique Imc Adulte — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canne-en-aluminium-reglable",
     "name": "Canne En Aluminium Reglable",
     "rawName": "CANNE EN ALUMINIUM REGLABLE",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA833L5-20150706140131.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canne-en-aluminium-reglable/",
-    "price": ""
+    "price": "",
+    "description": "Canne En Aluminium Reglable — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "roue-devant-fauteuil-roulant-forge-tubless",
     "name": "Roue Devant Fauteuil Roulant Forge Tubless",
     "rawName": "ROUE DEVANT FAUTEUIL ROULANT FORGE TUBLESS",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/RP21015-20150626125027.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/roue-devant-fauteuil-roulant-forge-tubless/",
-    "price": ""
+    "price": "",
+    "description": "Roue Devant Fauteuil Roulant Forge Tubless — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-enfant",
     "name": "Fauteuil Roulant Enfant",
     "rawName": "FAUTEUIL ROULANT ENFANT",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/C905-35.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-enfant/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Enfant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rehausse-wc-rehotec",
     "name": "Rehausse Wc Rehotec",
     "rawName": "REHAUSSE WC REHOTEC",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/9-7207C-20180906171510.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rehausse-wc-rehotec/",
-    "price": ""
+    "price": "",
+    "description": "Rehausse Wc Rehotec — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canne-fixe-en-bois",
     "name": "Canne Fixe En Bois",
     "rawName": "CANNE FIXE EN BOIS",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/FS-9106-20150706143145.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canne-fixe-en-bois/",
-    "price": ""
+    "price": "",
+    "description": "Canne Fixe En Bois — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poussette-orthopedique-en-aluminium-imc-adulte",
@@ -3428,99 +4935,119 @@ export const PRODUCTS: Product[] = [
     "rawName": "POUSSETTE ORTHOPEDIQUE EN ALUMINIUM IMC ADULTE",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/958LBHP-L-20220517101752.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poussette-orthopedique-en-aluminium-imc-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Poussette Orthopedique En Aluminium Imc Adulte — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cannes-anglaises-en-aluminium-2",
     "name": "Cannes Anglaises En Aluminium 2",
     "rawName": "CANNES ANGLAISES EN ALUMINIUM 2",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HY7612B-20150629152550.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cannes-anglaises-en-aluminium-2/",
-    "price": ""
+    "price": "",
+    "description": "Cannes Anglaises En Aluminium 2 — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-roulant-adulte-3",
     "name": "Fauteuil Roulant Adulte 3",
     "rawName": "FAUTEUIL ROULANT ADULTE 3",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HY-9900-N-20220601120548.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-roulant-adulte-3/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil Roulant Adulte 3 — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "toilette-portable-en-pvc",
     "name": "Toilette Portable En Pvc",
     "rawName": "TOILETTE PORTABLE EN PVC",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PT-PVCC-N-20200220134829.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/toilette-portable-en-pvc/",
-    "price": ""
+    "price": "",
+    "description": "Toilette Portable En Pvc — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rolateur-en-epoxy-2",
     "name": "Rolateur En Epoxy 2",
     "rawName": "ROLATEUR EN EPOXY 2",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JX-824L-L-20220517104619.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rolateur-en-epoxy-2/",
-    "price": ""
+    "price": "",
+    "description": "Rolateur En Epoxy 2 — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canne-en-aluminium",
     "name": "Canne En Aluminium",
     "rawName": "CANNE EN ALUMINIUM",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA835L2-20150706132651.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canne-en-aluminium/",
-    "price": ""
+    "price": "",
+    "description": "Canne En Aluminium — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaise-transport-malade",
     "name": "Chaise Transport Malade",
     "rawName": "CHAISE TRANSPORT MALADE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/976LAB-L-20220517102648.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaise-transport-malade/",
-    "price": ""
+    "price": "",
+    "description": "Chaise Transport Malade — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bequilles-en-aluminium-paire-enfant",
     "name": "Bequilles En Aluminium Paire Enfant",
     "rawName": "BEQUILLES EN ALUMINIUM PAIRE ENFANT",
     "categorySlug": "mobilite",
-    "category": "Mobilité & Aide au Déplacement",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/CA801LM-20150706154549.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bequilles-en-aluminium-paire-enfant/",
-    "price": ""
+    "price": "",
+    "description": "Bequilles En Aluminium Paire Enfant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "deambulateur-en-aluminium-articule-adulte",
     "name": "Deambulateur En Aluminium Articule Adulte",
     "rawName": "DEAMBULATEUR EN ALUMINIUM ARTICULE ADULTE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HY8120L.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/deambulateur-en-aluminium-articule-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Deambulateur En Aluminium Articule Adulte — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rolateur-en-epoxy-a-4-roues",
     "name": "Rolateur En Epoxy A 4 Roues",
     "rawName": "ROLATEUR EN EPOXY A 4 ROUES",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JX-875LH-N-20220531130524.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rolateur-en-epoxy-a-4-roues/",
-    "price": ""
+    "price": "",
+    "description": "Rolateur En Epoxy A 4 Roues — produit professionnel de la gamme Oxygénothérapie & Respiratoire, sous-catégorie Oxygénothérapie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "poussette-orthopedique-a-coloris-imc-enfant",
@@ -3528,349 +5055,419 @@ export const PRODUCTS: Product[] = [
     "rawName": "POUSSETTE ORTHOPEDIQUE A COLORIS IMC ENFANT",
     "categorySlug": "orthopedie",
     "category": "Orthopédie & Maintien",
+    "specialtySlug": "orthopedie-maintien",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/0985LBJ-20150626123930.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/poussette-orthopedique-a-coloris-imc-enfant/",
-    "price": ""
+    "price": "",
+    "description": "Poussette Orthopedique A Coloris Imc Enfant — produit professionnel de la gamme Orthopédie & Maintien, sous-catégorie Orthopédie & Maintien. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tripode-en-aluminium",
     "name": "Tripode En Aluminium",
     "rawName": "TRIPODE EN ALUMINIUM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HY7300L-20150706145015.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tripode-en-aluminium/",
-    "price": ""
+    "price": "",
+    "description": "Tripode En Aluminium — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "fauteuil-en-epoxy-yuwell",
     "name": "Fauteuil En Epoxy Yuwell",
     "rawName": "FAUTEUIL EN EPOXY YUWELL",
-    "categorySlug": "oxygenotherapie",
-    "category": "Oxygénothérapie & Respiratoire",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/H007-1-20190704135844.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/fauteuil-en-epoxy-yuwell/",
-    "price": ""
+    "price": "",
+    "description": "Fauteuil En Epoxy Yuwell — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "chaise-pot-pliable-noire",
     "name": "Chaise Pot Pliable Noire",
     "rawName": "CHAISE POT PLIABLE NOIRE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JX-709-L-20220517103546.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/chaise-pot-pliable-noire/",
-    "price": ""
+    "price": "",
+    "description": "Chaise Pot Pliable Noire — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "deambulateur-en-aluminium-a-2-roues-enfant",
     "name": "Deambulateur En Aluminium A 2 Roues Enfant",
     "rawName": "DEAMBULATEUR EN ALUMINIUM A 2 ROUES ENFANT",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "mobilite",
+    "category": "Mobilité",
+    "specialtySlug": "mobilite",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/811LG-5-20180907173708.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/deambulateur-en-aluminium-a-2-roues-enfant/",
-    "price": ""
+    "price": "",
+    "description": "Deambulateur En Aluminium A 2 Roues Enfant — produit professionnel de la gamme Mobilité & Aide au Déplacement, sous-catégorie Mobilité. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "roue-complete-avec-pneu-gonflable",
     "name": "Roue Complete Avec Pneu Gonflable",
     "rawName": "ROUE COMPLETE AVEC PNEU GONFLABLE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/RP-9203A-N-20210121104533.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/roue-complete-avec-pneu-gonflable/",
-    "price": ""
+    "price": "",
+    "description": "Roue Complete Avec Pneu Gonflable — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aspirateur-electrique-portable-phlegm",
     "name": "Aspirateur Electrique Portable Phlegm",
     "rawName": "ASPIRATEUR ELECTRIQUE PORTABLE PHLEGM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Aspirateur-mobile.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aspirateur-electrique-portable-phlegm/",
-    "price": ""
+    "price": "",
+    "description": "Aspirateur Electrique Portable Phlegm — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aspirateur-electrique-portable-ambulance",
     "name": "Aspirateur Electrique Portable Ambulance",
     "rawName": "ASPIRATEUR ELECTRIQUE PORTABLE AMBULANCE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Aspirateur-mobile.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aspirateur-electrique-portable-ambulance/",
-    "price": ""
+    "price": "",
+    "description": "Aspirateur Electrique Portable Ambulance — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ciseaux-droit-diam-5",
     "name": "Ciseaux Droit Diam 5",
     "rawName": "CISEAUX DROIT DIAM 5",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "ciseaux",
+    "category": "Ciseaux Chirurgicaux",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/5mm-laparoscopic-scissors-double-action15548546446.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ciseaux-droit-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Ciseaux Droit Diam 5 — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Ciseaux Chirurgicaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ciseaux-courbe-diam-5",
     "name": "Ciseaux Courbe Diam 5",
     "rawName": "CISEAUX COURBE DIAM 5",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "ciseaux",
+    "category": "Ciseaux Chirurgicaux",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/images-2.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ciseaux-courbe-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Ciseaux Courbe Diam 5 — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Ciseaux Chirurgicaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aiguille-de-ponction",
     "name": "Aiguille De Ponction",
     "rawName": "AIGUILLE DE PONCTION",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/WA51205A_OLYMPUS.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aiguille-de-ponction/",
-    "price": ""
+    "price": "",
+    "description": "Aiguille De Ponction — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "joint-pour-trocart-10-pcs-2",
     "name": "Joint Pour Trocart 10 Pcs 2",
     "rawName": "JOINT POUR TROCART 10 PCS 2",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/IMG_8515-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/joint-pour-trocart-10-pcs-2/",
-    "price": ""
+    "price": "",
+    "description": "Joint Pour Trocart 10 Pcs 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "trocar-double-manderin-diam-5",
     "name": "Trocar Double Manderin Diam 5",
     "rawName": "TROCAR DOUBLE MANDERIN DIAM 5",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/IMG_8508.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/trocar-double-manderin-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Trocar Double Manderin Diam 5 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "trocar-double-manderin-diam-10",
     "name": "Trocar Double Manderin Diam 10",
     "rawName": "TROCAR DOUBLE MANDERIN DIAM 10",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/IMG_8508.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/trocar-double-manderin-diam-10/",
-    "price": ""
+    "price": "",
+    "description": "Trocar Double Manderin Diam 10 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "aiguille-de-veress",
     "name": "Aiguille De Veress",
     "rawName": "AIGUILLE DE VERESS",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Aiguille.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/aiguille-de-veress/",
-    "price": ""
+    "price": "",
+    "description": "Aiguille De Veress — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "porte-aiguille-droit-diam-5",
     "name": "Porte Aiguille Droit Diam 5",
     "rawName": "PORTE AIGUILLE DROIT DIAM 5",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/91_75_20.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/porte-aiguille-droit-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Porte Aiguille Droit Diam 5 — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "porte-aiguille-courbe-diam-5",
     "name": "Porte Aiguille Courbe Diam 5",
     "rawName": "PORTE AIGUILLE COURBE DIAM 5",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/412BLV4y-hML._AC_SX466_.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/porte-aiguille-courbe-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Porte Aiguille Courbe Diam 5 — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-daspiration-diam-5-diam-10",
     "name": "Canule Daspiration Diam 5 Diam 10",
     "rawName": "CANULE DASPIRATION DIAM 5 DIAM 10",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/canule-d-aspiration-et-d-irrigation-5-mm.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-daspiration-diam-5-diam-10/",
-    "price": ""
+    "price": "",
+    "description": "Canule Daspiration Diam 5 Diam 10 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-a-clips-en-titane-diam-10",
     "name": "Pince A Clips En Titane Diam 10",
     "rawName": "PINCE A CLIPS EN TITANE DIAM 10",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/titanium_clip_hf2001.1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-a-clips-en-titane-diam-10/",
-    "price": ""
+    "price": "",
+    "description": "Pince A Clips En Titane Diam 10 — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-a-clips-mauve-diam-10",
     "name": "Pince A Clips Mauve Diam 10",
     "rawName": "PINCE A CLIPS MAUVE DIAM 10",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/122434-13235799.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-a-clips-mauve-diam-10/",
-    "price": ""
+    "price": "",
+    "description": "Pince A Clips Mauve Diam 10 — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-a-clips-dore-diam-10",
     "name": "Pince A Clips Dore Diam 10",
     "rawName": "PINCE A CLIPS DORE DIAM 10",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/122434-13235760.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-a-clips-dore-diam-10/",
-    "price": ""
+    "price": "",
+    "description": "Pince A Clips Dore Diam 10 — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "reducteur",
     "name": "Reducteur",
     "rawName": "REDUCTEUR",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/reducteur-de-gaine-de-10mm-a-5mm-f3105.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/reducteur/",
-    "price": ""
+    "price": "",
+    "description": "Reducteur — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "canule-daspiration-diam-5-diam-10-2",
     "name": "Canule Daspiration Diam 5 Diam 10 2",
     "rawName": "CANULE DASPIRATION DIAM 5 DIAM 10 2",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/91_18_21.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/canule-daspiration-diam-5-diam-10-2/",
-    "price": ""
+    "price": "",
+    "description": "Canule Daspiration Diam 5 Diam 10 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "boite-de-clips-en-titane-m-l-vert",
     "name": "Boite De Clips En Titane M L Vert",
     "rawName": "BOITE DE CLIPS EN TITANE M L VERT",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/clips-coelioscopie.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/boite-de-clips-en-titane-m-l-vert/",
-    "price": ""
+    "price": "",
+    "description": "Boite De Clips En Titane M L Vert — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "boite-de-clips-hemolok-l-mauve",
     "name": "Boite De Clips Hemolok L Mauve",
     "rawName": "BOITE DE CLIPS HEMOLOK L MAUVE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/images-5.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/boite-de-clips-hemolok-l-mauve/",
-    "price": ""
+    "price": "",
+    "description": "Boite De Clips Hemolok L Mauve — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "boite-de-clips-hemolok-xl-doree",
     "name": "Boite De Clips Hemolok Xl Doree",
     "rawName": "BOITE DE CLIPS HEMOLOK XL DOREE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/D_NQ_NP_759490-MLV46722648503_072021-O-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/boite-de-clips-hemolok-xl-doree/",
-    "price": ""
+    "price": "",
+    "description": "Boite De Clips Hemolok Xl Doree — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-pozzi",
     "name": "Pince Pozzi",
     "rawName": "PINCE POZZI",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/images-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-pozzi/",
-    "price": ""
+    "price": "",
+    "description": "Pince Pozzi — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-fenetree-intestinal-5330mm",
     "name": "Pince Fenetree Intestinal 5330mm",
     "rawName": "PINCE FENETREE INTESTINAL 5330MM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Pincepropre.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-fenetree-intestinal-5330mm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Fenetree Intestinal 5330mm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 5330MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-fenetree-5330mm",
     "name": "Pince Fenetree 5330mm",
     "rawName": "PINCE FENETREE 5330MM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PB109822.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-fenetree-5330mm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Fenetree 5330mm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 5330MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "dissecteur-maryland-5330mm",
     "name": "Dissecteur Maryland 5330mm",
     "rawName": "DISSECTEUR MARYLAND 5330MM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/PhotoRoom_20200706_103928dd.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/dissecteur-maryland-5330mm/",
-    "price": ""
+    "price": "",
+    "description": "Dissecteur Maryland 5330mm — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Spécification : 5330MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pousse-noeud-5330-mm",
     "name": "Pousse Noeud 5330 Mm",
     "rawName": "POUSSE NOEUD 5330 MM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
-    "image": "",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pousse-noeud-5330-mm/",
-    "price": ""
+    "price": "",
+    "description": "Pousse Noeud 5330 Mm — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Spécification : 5330 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-cobra-5330mm",
     "name": "Pince Cobra 5330mm",
     "rawName": "PINCE COBRA 5330MM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/laparoscopic-cobra-500x500-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-cobra-5330mm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Cobra 5330mm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 5330MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-cobra-1033mm",
     "name": "Pince Cobra 1033mm",
     "rawName": "PINCE COBRA 1033MM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/laparoscopic-cobra-500x500-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-cobra-1033mm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Cobra 1033mm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 1033MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "crochet-42-cm-diam-5",
     "name": "Crochet 42 Cm Diam 5",
     "rawName": "CROCHET 42 CM DIAM 5",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/crochet-mono-extremite-905mm330mm.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/crochet-42-cm-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Crochet 42 Cm Diam 5 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Spécification : 42 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "crochet-33-cm-diam-5",
     "name": "Crochet 33 Cm Diam 5",
     "rawName": "CROCHET 33 CM DIAM 5",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/crochet-mono-extremite-905mm330mm.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/crochet-33-cm-diam-5/",
-    "price": ""
+    "price": "",
+    "description": "Crochet 33 Cm Diam 5 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Spécification : 33 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "cable-source-de-lumiere-3m-adaptable",
@@ -3878,49 +5475,59 @@ export const PRODUCTS: Product[] = [
     "rawName": "CABLE SOURCE DE LUMIERE 3M ADAPTABLE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/b_36372.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/cable-source-de-lumiere-3m-adaptable/",
-    "price": ""
+    "price": "",
+    "description": "Cable Source De Lumiere 3m Adaptable — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-bipolaire-dissecteur-33-cm",
     "name": "Pince Bipolaire Dissecteur 33 Cm",
     "rawName": "PINCE BIPOLAIRE DISSECTEUR 33 CM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HLB1mzV5TAPoK1RjSZKbq6x1IXXag.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-bipolaire-dissecteur-33-cm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Bipolaire Dissecteur 33 Cm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 33 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-bipolaire-dissecteur-42-cm",
     "name": "Pince Bipolaire Dissecteur 42 Cm",
     "rawName": "PINCE BIPOLAIRE DISSECTEUR 42 CM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HLB1mzV5TAPoK1RjSZKbq6x1IXXag.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-bipolaire-dissecteur-42-cm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Bipolaire Dissecteur 42 Cm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 42 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-bipolaire-fenetree-42-cm",
     "name": "Pince Bipolaire Fenetree 42 Cm",
     "rawName": "PINCE BIPOLAIRE FENETREE 42 CM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HLB1mzV5TAPoK1RjSZKbq6x1IXXag.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-bipolaire-fenetree-42-cm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Bipolaire Fenetree 42 Cm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 42 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-bipolaire-fenetree-33-cm",
     "name": "Pince Bipolaire Fenetree 33 Cm",
     "rawName": "PINCE BIPOLAIRE FENETREE 33 CM",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/HLB1mzV5TAPoK1RjSZKbq6x1IXXag.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-bipolaire-fenetree-33-cm/",
-    "price": ""
+    "price": "",
+    "description": "Pince Bipolaire Fenetree 33 Cm — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Spécification : 33 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "trousse-dissection-etui-vinyl-complete",
@@ -3928,69 +5535,83 @@ export const PRODUCTS: Product[] = [
     "rawName": "TROUSSE DISSECTION ETUI VINYL COMPLETE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Trousse-dissection-etui-vinyl-complete.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/trousse-dissection-etui-vinyl-complete/",
-    "price": ""
+    "price": "",
+    "description": "Trousse Dissection Etui Vinyl Complete — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "boite-de-pansement-complete-7-instruments",
     "name": "Boite De Pansement Complete 7 Instruments",
     "rawName": "BOITE DE PANSEMENT COMPLETE 7 INSTRUMENTS",
     "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Boite-de-pansement-complete.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/boite-de-pansement-complete-7-instruments/",
-    "price": ""
+    "price": "",
+    "description": "Boite De Pansement Complete 7 Instruments — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "boite-de-petite-chirurgie-11-instruments",
     "name": "Boite De Petite Chirurgie 11 Instruments",
     "rawName": "BOITE DE PETITE CHIRURGIE 11 INSTRUMENTS",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "boites-chirurgie",
+    "category": "Boîtes de Chirurgie",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Petite-chirurgie.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/boite-de-petite-chirurgie-11-instruments/",
-    "price": ""
+    "price": "",
+    "description": "Boite De Petite Chirurgie 11 Instruments — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Boîtes de Chirurgie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ciseaux-mayo-droit",
     "name": "Ciseaux Mayo Droit",
     "rawName": "CISEAUX MAYO DROIT",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "ciseaux",
+    "category": "Ciseaux Chirurgicaux",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Ciseaux-mayo-droits-600x600-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ciseaux-mayo-droit/",
-    "price": ""
+    "price": "",
+    "description": "Ciseaux Mayo Droit — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Ciseaux Chirurgicaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ciseaux-mayo-courbe",
     "name": "Ciseaux Mayo Courbe",
     "rawName": "CISEAUX MAYO COURBE",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "ciseaux",
+    "category": "Ciseaux Chirurgicaux",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Ciseaux-Mayo-courbes.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ciseaux-mayo-courbe/",
-    "price": ""
+    "price": "",
+    "description": "Ciseaux Mayo Courbe — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Ciseaux Chirurgicaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-a-champs-backhauss",
     "name": "Pince A Champs Backhauss",
     "rawName": "PINCE A CHAMPS BACKHAUSS",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/sefr_100aca100_01_std.lang_.all_.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-a-champs-backhauss/",
-    "price": ""
+    "price": "",
+    "description": "Pince A Champs Backhauss — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "speculum-vaginal",
     "name": "Speculum Vaginal",
     "rawName": "SPECULUM VAGINAL",
-    "categorySlug": "diagnostic",
-    "category": "Diagnostic & Monitoring",
+    "categorySlug": "speculums",
+    "category": "Spéculums Vaginaux",
+    "specialtySlug": "gynecologie",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/Speculum-vaginal.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/speculum-vaginal/",
-    "price": ""
+    "price": "",
+    "description": "Speculum Vaginal — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Spéculums Vaginaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "trousse-de-secours-complete",
@@ -3998,225 +5619,5399 @@ export const PRODUCTS: Product[] = [
     "rawName": "TROUSSE DE SECOURS COMPLETE",
     "categorySlug": "diagnostic",
     "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/image5-35.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/trousse-de-secours-complete/",
-    "price": ""
+    "price": "",
+    "description": "Trousse De Secours Complete — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "bouillotte-en-caoutchouc",
     "name": "Bouillotte En Caoutchouc",
     "rawName": "BOUILLOTTE EN CAOUTCHOUC",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/70-501C-20150715142451.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/bouillotte-en-caoutchouc/",
-    "price": ""
+    "price": "",
+    "description": "Bouillotte En Caoutchouc — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tampons-de-povidone-iodee-equiv-betadine",
     "name": "Tampons De Povidone Iodee Equiv Betadine",
     "rawName": "TAMPONS DE POVIDONE IODEE EQUIV BETADINE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/povidone-iodine-1.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tampons-de-povidone-iodee-equiv-betadine/",
-    "price": ""
+    "price": "",
+    "description": "Tampons De Povidone Iodee Equiv Betadine — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "sonde-daspiration",
     "name": "Sonde Daspiration",
     "rawName": "SONDE DASPIRATION",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/larg_20181121140826i-grande-28793-_net.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/sonde-daspiration/",
-    "price": ""
+    "price": "",
+    "description": "Sonde Daspiration — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "prolongateur-moyenne-pression-150",
     "name": "Prolongateur Moyenne Pression 150",
     "rawName": "PROLONGATEUR MOYENNE PRESSION 150",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/Prolongateur-moyenne-pression-serie-DH.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/prolongateur-moyenne-pression-150/",
-    "price": ""
+    "price": "",
+    "description": "Prolongateur Moyenne Pression 150 — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Spécification : N 150. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "masque-vni-bucco-nasal",
     "name": "Masque Vni Bucco Nasal",
     "rawName": "MASQUE VNI BUCCO NASAL",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/MASQUE-VNI-BUCCO-NASAL.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/masque-vni-bucco-nasal/",
-    "price": ""
+    "price": "",
+    "description": "Masque Vni Bucco Nasal — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "degrafeuse-sterile-a-usage-unique",
     "name": "Degrafeuse Sterile A Usage Unique",
     "rawName": "DEGRAFEUSE STERILE A USAGE UNIQUE",
-    "categorySlug": "sterilisation",
-    "category": "Stérilisation",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/telechargement.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/degrafeuse-sterile-a-usage-unique/",
-    "price": ""
+    "price": "",
+    "description": "Degrafeuse Sterile A Usage Unique — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "circuit-danesthesie-a-2-pieges-a-eau-adulte",
     "name": "Circuit Danesthesie A 2 Pieges A Eau Adulte",
     "rawName": "CIRCUIT DANESTHESIE A 2 PIEGES A EAU ADULTE",
-    "categorySlug": "anesthesie",
-    "category": "Anesthésie & Réanimation",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/1.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/circuit-danesthesie-a-2-pieges-a-eau-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Circuit Danesthesie A 2 Pieges A Eau Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rouleaux-de-sterilisation",
     "name": "Rouleaux De Sterilisation",
     "rawName": "ROULEAUX DE STERILISATION",
-    "categorySlug": "sterilisation",
-    "category": "Stérilisation",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/Design-sans-titre-1.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rouleaux-de-sterilisation/",
-    "price": ""
+    "price": "",
+    "description": "Rouleaux De Sterilisation — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "papier-crepe",
     "name": "Papier Crepe",
     "rawName": "PAPIER CREPE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/papier-crepee-120x120-150-feuilles.jpg-11.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/papier-crepe/",
-    "price": ""
+    "price": "",
+    "description": "Papier Crepe — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "nettoyeur-ultrasons-standard",
     "name": "Nettoyeur Ultrasons Standard",
     "rawName": "NETTOYEUR ULTRASONS STANDARD",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/1-1.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/nettoyeur-ultrasons-standard/",
-    "price": ""
+    "price": "",
+    "description": "Nettoyeur Ultrasons Standard — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "rouleau-de-sterilisation-tyvek",
     "name": "Rouleau De Sterilisation Tyvek",
     "rawName": "ROULEAU DE STERILISATION TYVEK",
-    "categorySlug": "sterilisation",
-    "category": "Stérilisation",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/5.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/rouleau-de-sterilisation-tyvek/",
-    "price": ""
+    "price": "",
+    "description": "Rouleau De Sterilisation Tyvek — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "indegrateur-type5-classe5",
     "name": "Indegrateur Type5 Classe5",
     "rawName": "INDEGRATEUR TYPE5 CLASSE5",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/4.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/indegrateur-type5-classe5/",
-    "price": ""
+    "price": "",
+    "description": "Indegrateur Type5 Classe5 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "indicateur-emulateur-type-6-classe-6",
     "name": "Indicateur Emulateur Type 6 Classe 6",
     "rawName": "INDICATEUR EMULATEUR TYPE 6 CLASSE 6",
-    "categorySlug": "sterilisation",
-    "category": "Stérilisation",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/3.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/indicateur-emulateur-type-6-classe-6/",
-    "price": ""
+    "price": "",
+    "description": "Indicateur Emulateur Type 6 Classe 6 — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "thermosoudeuse",
     "name": "Thermosoudeuse",
     "rawName": "THERMOSOUDEUSE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/2-1.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/thermosoudeuse/",
-    "price": ""
+    "price": "",
+    "description": "Thermosoudeuse — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "ruban-adhesif-indicateur",
     "name": "Ruban Adhesif Indicateur",
     "rawName": "RUBAN ADHESIF INDICATEUR",
-    "categorySlug": "pansements",
-    "category": "Pansements & Soins",
+    "categorySlug": "sparadraps",
+    "category": "Sparadraps",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/1-2.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/ruban-adhesif-indicateur/",
-    "price": ""
+    "price": "",
+    "description": "Ruban Adhesif Indicateur — produit professionnel de la gamme Pansements & Soins, sous-catégorie Sparadraps. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "filtre-de-conteneur",
     "name": "Filtre De Conteneur",
     "rawName": "FILTRE DE CONTENEUR",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/FILTRE-PAPIER.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/filtre-de-conteneur/",
-    "price": ""
+    "price": "",
+    "description": "Filtre De Conteneur — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "transfuseur-avec-prise-dair",
     "name": "Transfuseur Avec Prise Dair",
     "rawName": "TRANSFUSEUR AVEC PRISE DAIR",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
-    "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/transfuseur-avec-prise-dair.png-11.png",
+    "categorySlug": "transfuseurs",
+    "category": "Transfuseurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://medical.sn/wp-content/uploads/2022/06/transfuseur-medical-2.jpg",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/transfuseur-avec-prise-dair/",
-    "price": ""
+    "price": "",
+    "description": "Transfuseur Avec Prise Dair — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Transfuseurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "plaque-de-masse-jetable-double-zone-adulte",
     "name": "Plaque De Masse Jetable Double Zone Adulte",
     "rawName": "PLAQUE DE MASSE JETABLE DOUBLE ZONE ADULTE",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
     "image": "https://r2rmedical.ma/wp-content/uploads/2023/10/PLAQUE-DE-MASSE-JETABLE-1.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/plaque-de-masse-jetable-double-zone-adulte/",
-    "price": ""
+    "price": "",
+    "description": "Plaque De Masse Jetable Double Zone Adulte — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "tegaderm-film",
     "name": "Tegaderm Film",
     "rawName": "TEGADERM FILM",
-    "categorySlug": "consommables",
-    "category": "Dispositifs Médicaux & Consommables",
+    "categorySlug": "sparadraps",
+    "category": "Sparadraps",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2024/05/Design-sans-titre.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/tegaderm-film/",
-    "price": ""
+    "price": "",
+    "description": "Tegaderm Film — produit professionnel de la gamme Pansements & Soins, sous-catégorie Sparadraps. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "pince-a-biopsie-bard",
     "name": "Pince A Biopsie Bard",
     "rawName": "PINCE A BIOPSIE BARD",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "pinces",
+    "category": "Pinces Chirurgicales",
+    "specialtySlug": "instruments-chirurgicaux",
     "image": "https://r2rmedical.ma/wp-content/uploads/2024/05/PINCE-A-BIOPSIE-BARD.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/pince-a-biopsie-bard/",
-    "price": ""
+    "price": "",
+    "description": "Pince A Biopsie Bard — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Pinces Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   },
   {
     "slug": "steri-strip-sutures-cutanees-adhesives-steriles-support-microporeux-6-mm-x-100-mm-50-box-4-box-case",
     "name": "Steri Strip Sutures Cutanees Adhesives Steriles Support Microporeux 6 Mm X 100 Mm 50 Box 4 Box Case",
     "rawName": "STERI STRIP SUTURES CUTANEES ADHESIVES STERILES SUPPORT MICROPOREUX 6 MM X 100 MM 50 BOX 4 BOX CASE",
-    "categorySlug": "instruments",
-    "category": "Instruments Chirurgicaux",
+    "categorySlug": "sparadraps",
+    "category": "Sparadraps",
+    "specialtySlug": "pansements-soins",
     "image": "https://r2rmedical.ma/wp-content/uploads/2024/05/steri-strip-3M.png",
     "sourceUrl": "https://r2rmedical.ma/index.php/produit/steri-strip-sutures-cutanees-adhesives-steriles-support-microporeux-6-mm-x-100-mm-50-box-4-box-case/",
-    "price": ""
+    "price": "",
+    "description": "Steri Strip Sutures Cutanees Adhesives Steriles Support Microporeux 6 Mm X 100 Mm 50 Box 4 Box Case — produit professionnel de la gamme Pansements & Soins, sous-catégorie Sparadraps. Spécification : 6 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "anesthesiereanimation",
+    "name": "Anesthesiereanimation",
+    "rawName": "ANESTHESIEREANIMATION",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Anesthesiereanimation — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "kit-peridural",
+    "name": "Kit Peridural",
+    "rawName": "KIT PERIDURAL",
+    "categorySlug": "kit-peridural",
+    "category": "Kits Péridurale",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://img.medicalexpo.com/pt/images_me/photo-mg/67482-17972713.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Kit Peridural — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Kits Péridurale. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-de-rachis",
+    "name": "Aiguille De Rachis",
+    "rawName": "AIGUILLE DE RACHIS",
+    "categorySlug": "aiguilles-rachis",
+    "category": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/6001A2-20150710150339.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille De Rachis — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Aiguilles de Rachianesthésie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-rachi-anesthesie-pointe-crayon-g25-90mm",
+    "name": "Aiguille Rachi Anesthesie Pointe Crayon G25/ 90mm",
+    "rawName": "AIGUILLE RACHI ANESTHESIE POINTE CRAYON G25/ 90MM",
+    "categorySlug": "aiguilles-rachis",
+    "category": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/6001A2-20150710150339.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Rachi Anesthesie Pointe Crayon G25/ 90mm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Aiguilles de Rachianesthésie. Spécification : G25. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-rachi-anesthesie-pointe-crayon-g26-90mm",
+    "name": "Aiguille Rachi/ Anesthesie Pointe Crayon G26 / 90mm",
+    "rawName": "AIGUILLE RACHI/ ANESTHESIE POINTE CRAYON G26 / 90MM",
+    "categorySlug": "aiguilles-rachis",
+    "category": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/601A27P-N-20250519181933.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Rachi/ Anesthesie Pointe Crayon G26 / 90mm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Aiguilles de Rachianesthésie. Spécification : G26. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-rachi-anesthesie-pointe-crayon-g27-90mm",
+    "name": "Aiguille Rachi Anesthesie Pointe Crayon G27 / 90mm",
+    "rawName": "AIGUILLE RACHI ANESTHESIE POINTE CRAYON G27 / 90MM",
+    "categorySlug": "aiguilles-rachis",
+    "category": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/601A27P-N-20230810182116.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Rachi Anesthesie Pointe Crayon G27 / 90mm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Aiguilles de Rachianesthésie. Spécification : G27. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-rachi-pointe-crayon-g25-120mm",
+    "name": "Aiguille Rachi Pointe Crayon G25 /120mm",
+    "rawName": "AIGUILLE RACHI POINTE CRAYON G25 /120MM",
+    "categorySlug": "aiguilles-rachis",
+    "category": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://clarimed.ma/wp-content/uploads/2021/06/Auiguiles-rachi-1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Rachi Pointe Crayon G25 /120mm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Aiguilles de Rachianesthésie. Spécification : G25. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-rachi-anesthesie-pointe-biseau-g25",
+    "name": "Aiguille Rachi / Anesthesie Pointe Biseau G25",
+    "rawName": "AIGUILLE RACHI / ANESTHESIE POINTE BISEAU G25",
+    "categorySlug": "aiguilles-rachis",
+    "category": "Aiguilles de Rachianesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/6001A2-20150710150339.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Rachi / Anesthesie Pointe Biseau G25 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Aiguilles de Rachianesthésie. Spécification : G25. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient",
+    "name": "Circuit Patient",
+    "rawName": "CIRCUIT PATIENT",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.duomed.com/sites/default/files/styles/full_screen/public/2022-08/hydraltis-comptet.jpg?itok=VqbENQgS",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-neonatal-uu-avec-chambre-pour-humidificateur",
+    "name": "Circuit Neonatal Uu Avec Chambre Pour Humidificateur",
+    "rawName": "CIRCUIT NEONATAL UU AVEC CHAMBRE POUR HUMIDIFICATEUR",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.duomed.com/sites/default/files/styles/full_screen/public/2022-08/hydraltis-comptet.jpg?itok=VqbENQgS",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Neonatal Uu Avec Chambre Pour Humidificateur — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-neonatal-uu-avec-chambre-pour-humidificateur-modele-babylog",
+    "name": "Circuit Neonatal Uu Avec Chambre Pour Humidificateur Modele Babylog",
+    "rawName": "CIRCUIT NEONATAL UU AVEC CHAMBRE POUR HUMIDIFICATEUR MODELE BABYLOG",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.draeger.com/Media/Content/Products/Default/heated-breating-circuits-D-50801-2015-MP02650-a-4-3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Neonatal Uu Avec Chambre Pour Humidificateur Modele Babylog — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-neonatal-uu-pour-humidificateur-a-fil-chauffant",
+    "name": "Circuit Neonatal Uu Pour Humidificateur A Fil Chauffant",
+    "rawName": "CIRCUIT NEONATAL UU POUR HUMIDIFICATEUR A FIL CHAUFFANT",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.duomed.com/sites/default/files/styles/full_screen/public/2022-08/hydraltis-comptet.jpg?itok=VqbENQgS",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Neonatal Uu Pour Humidificateur A Fil Chauffant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-neonatal-uu-pour-humidificateur-fil-chauffant-modele-babylog",
+    "name": "Circuit Neonatal Uu Pour Humidificateur Fil Chauffant Modele Babylog",
+    "rawName": "CIRCUIT NEONATAL UU POUR HUMIDIFICATEUR FIL CHAUFFANT MODELE BABYLOG",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.draeger.com/Media/Content/Products/Default/heated-breating-circuits-D-50801-2015-MP02650-a-4-3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Neonatal Uu Pour Humidificateur Fil Chauffant Modele Babylog — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-adulte-avec-valve-pour-nebulisation",
+    "name": "Circuit Patient Adulte Avec Valve Pour Nebulisation",
+    "rawName": "CIRCUIT PATIENT ADULTE AVEC VALVE POUR NEBULISATION",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00ZRcqnjbKyVpS/Medical-Adult-Patient-Use-Breathing-Circuit.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Adulte Avec Valve Pour Nebulisation — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-2-pieges-a-eau-adulte",
+    "name": "Circuit Patient Avec 2 Pieges A Eau Adulte",
+    "rawName": "CIRCUIT PATIENT AVEC 2 PIEGES A EAU ADULTE",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec 2 Pieges A Eau Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-2-pieges-a-eau-enfant",
+    "name": "Circuit Patient Avec 2 Pieges A Eau Enfant",
+    "rawName": "CIRCUIT PATIENT AVEC 2 PIEGES A EAU ENFANT",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fzmedic.ma/uploads/produits/f166.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec 2 Pieges A Eau Enfant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-pieges-a-eau-adulte",
+    "name": "Circuit Patient Avec Pieges A Eau Adulte",
+    "rawName": "CIRCUIT PATIENT AVEC PIEGES A EAU ADULTE",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec Pieges A Eau Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-pieges-a-eau-pediatrique",
+    "name": "Circuit Patient Avec Pieges A Eau Pediatrique",
+    "rawName": "CIRCUIT PATIENT AVEC PIEGES A EAU PEDIATRIQUE",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://vmmmedical.com/media/products/912430-201025.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec Pieges A Eau Pediatrique — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-valve-pour-nebulisation",
+    "name": "Circuit Patient Avec Valve Pour Nebulisation",
+    "rawName": "CIRCUIT PATIENT AVEC VALVE POUR NEBULISATION",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.mec.com.au/assets/full/Int2605000.jpg?20250204221350",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec Valve Pour Nebulisation — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "filtre-antibacterien",
+    "name": "Filtre Antibacterien",
+    "rawName": "FILTRE ANTIBACTERIEN",
+    "categorySlug": "filtres-antibacteriens",
+    "category": "Filtres Antibactériens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medisafe.fr/media/cache/resolve/medisafe_product_zoom_thumbnail/product/2010-image-2-filtre-antibacterien-et-antiviral.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Filtre Antibacterien — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Filtres Antibactériens. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "filtre-antibacterien-adulte-et-enfant",
+    "name": "Filtre Antibacterien Adulte Et Enfant",
+    "rawName": "FILTRE ANTIBACTERIEN ADULTE ET ENFANT",
+    "categorySlug": "filtres-antibacteriens",
+    "category": "Filtres Antibactériens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medisafe.fr/media/cache/resolve/medisafe_product_zoom_thumbnail/product/2010-image-2-filtre-antibacterien-et-antiviral.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Filtre Antibacterien Adulte Et Enfant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Filtres Antibactériens. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "filtre-humidificateur-adulte-et-enfant",
+    "name": "Filtre Humidificateur Adulte Et Enfant",
+    "rawName": "FILTRE HUMIDIFICATEUR ADULTE ET ENFANT",
+    "categorySlug": "filtres-antibacteriens",
+    "category": "Filtres Antibactériens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://bestsante.com.tn/wp-content/uploads/2024/07/Systeme-950-pour-enfants.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Filtre Humidificateur Adulte Et Enfant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Filtres Antibactériens. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "filtre-humidificateur-avec-tube-annele-integre",
+    "name": "Filtre Humidificateur Avec Tube Annele Integre",
+    "rawName": "FILTRE HUMIDIFICATEUR AVEC TUBE ANNELE INTEGRE",
+    "categorySlug": "filtres-antibacteriens",
+    "category": "Filtres Antibactériens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://at-medicals.be/wp-content/uploads/2015/09/Filters.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Filtre Humidificateur Avec Tube Annele Integre — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Filtres Antibactériens. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage",
+    "name": "Système De Drainage",
+    "rawName": "SYSTÈME DE DRAINAGE",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00IqRbJudhSvcO/Disposable-500ml-One-Chamber-Urine-Meter-with-Drainage-Bag.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Système De Drainage — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage-500ml-ch12",
+    "name": "Systeme De Drainage 500ml Ch12",
+    "rawName": "SYSTEME DE DRAINAGE 500ML CH12",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://allpromed.de/media/b1/74/8d/1758198103/d09f0b589ccfab448a1ed499bd8ab643.jpg?ts=1765777510",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Systeme De Drainage 500ml Ch12 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Spécification : 500ML. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage-500ml-ch10",
+    "name": "Systeme De Drainage 500ml Ch10",
+    "rawName": "SYSTEME DE DRAINAGE 500ML CH10",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00IqRbJudhSvcO/Disposable-500ml-One-Chamber-Urine-Meter-with-Drainage-Bag.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Systeme De Drainage 500ml Ch10 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Spécification : 500ML. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage-500ml-ch14",
+    "name": "Systeme De Drainage 500ml Ch14",
+    "rawName": "SYSTEME DE DRAINAGE 500ML CH14",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/80013.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Systeme De Drainage 500ml Ch14 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Spécification : 500ML. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage-500ml-ch16",
+    "name": "Systeme De Drainage 500ml Ch16",
+    "rawName": "SYSTEME DE DRAINAGE 500ML CH16",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/80013.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Systeme De Drainage 500ml Ch16 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Spécification : 500ML. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage-500ml-ch18",
+    "name": "Systeme De Drainage 500ml Ch18",
+    "rawName": "SYSTEME DE DRAINAGE 500ML CH18",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicoplast.de/wp-content/uploads/Care-and-More_0029_778-2-1024x521.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Systeme De Drainage 500ml Ch18 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Spécification : 500ML. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sondes-d-aspiration",
+    "name": "Sondes D'aspiration",
+    "rawName": "SONDES D'ASPIRATION",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sondes D'aspiration — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch6",
+    "name": "Sonde D'aspiration Ch6",
+    "rawName": "SONDE D'ASPIRATION CH6",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://hopitaladomicile.com/wp-content/uploads/2022/07/Sonde-daspiration.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch6 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch8",
+    "name": "Sonde D'aspiration Ch8",
+    "rawName": "SONDE D'ASPIRATION CH8",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/SONDE-D-ASPIRATION-AVEC-VALVE-BLEU-20151209143108.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch8 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch10",
+    "name": "Sonde D'aspiration Ch10",
+    "rawName": "SONDE D'ASPIRATION CH10",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://paracentre.tn/wp-content/uploads/2022/01/aspiration2.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch10 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch12",
+    "name": "Sonde D'aspiration Ch12",
+    "rawName": "SONDE D'ASPIRATION CH12",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://eclazon.ma/wp-content/uploads/2025/02/Sonde-dAspiration-CH-12-Avec-Valve-Prix-Maroc.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch12 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch14",
+    "name": "Sonde D'aspiration Ch14",
+    "rawName": "SONDE D'ASPIRATION CH14",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://amal-medical.com/5020-large_default/sonde-d-aspiration-tracheale.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch14 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch16",
+    "name": "Sonde D'aspiration Ch16",
+    "rawName": "SONDE D'ASPIRATION CH16",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://cgn-mig.farmaline.be/images/BE0/085/992/6/BE00859926-p1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch16 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-aspiration-ch18",
+    "name": "Sonde D'aspiration Ch18",
+    "rawName": "SONDE D'ASPIRATION CH18",
+    "categorySlug": "sondes-aspiration",
+    "category": "Sondes d'Aspiration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-D-ASPIRATION-AVEC-VALVE-ROUGE-20151209145613.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'aspiration Ch18 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Aspiration. Spécification : CH18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-nebuliseur",
+    "name": "Masque Nebuliseur",
+    "rawName": "MASQUE NEBULISEUR",
+    "categorySlug": "masques-nebuliseur",
+    "category": "Masques Nébuliseur",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.realme.fr/13644-product_large/nebuliseur-micromist-avec-masque-adulte.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Nebuliseur — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Nébuliseur. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-nebuliseur-neo-natal",
+    "name": "Masque Nebuliseur Neo-natal",
+    "rawName": "MASQUE NEBULISEUR NEO-NATAL",
+    "categorySlug": "masques-nebuliseur",
+    "category": "Masques Nébuliseur",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://img.medicalexpo.com/pt/images_me/photo-g/95151-14864295.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Nebuliseur Neo-natal — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Nébuliseur. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-nebuliseur-enfant",
+    "name": "Masque Nebuliseur Enfant",
+    "rawName": "MASQUE NEBULISEUR ENFANT",
+    "categorySlug": "masques-nebuliseur",
+    "category": "Masques Nébuliseur",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00jRqbBnkcMipN/Medical-Disposable-Latex-Free-PVC-Infant-Pediatric-Adult-Nebulizer-Breathing-Mask-with-2m-Tubing.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Nebuliseur Enfant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Nébuliseur. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-nebuliseur-pediatrque",
+    "name": "Masque Nebuliseur Pediatrque",
+    "rawName": "MASQUE NEBULISEUR PEDIATRQUE",
+    "categorySlug": "masques-nebuliseur",
+    "category": "Masques Nébuliseur",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://media2.kitett.fr/133-thickbox_default/nebuliseur-extraneb-pediatrique-avec-masque-et-embout-buccal-.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Nebuliseur Pediatrque — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Nébuliseur. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-haute-concentration",
+    "name": "Masque Haute Concentration",
+    "rawName": "MASQUE HAUTE CONCENTRATION",
+    "categorySlug": "masques-haute-concentration",
+    "category": "Masques Haute Concentration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.gacd.fr/media/catalog/product/cache/bd77cd0d3cb2110aa8327d0d29a3705c/6/3/63b2b4883f5e01.75939326.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Haute Concentration — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Haute Concentration. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-o2-haute-concentration-pediatrique",
+    "name": "Masque O2 Haute Concentration Pediatrique",
+    "rawName": "MASQUE O2 HAUTE CONCENTRATION PEDIATRIQUE",
+    "categorySlug": "masques-haute-concentration",
+    "category": "Masques Haute Concentration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.gacd.fr/media/catalog/product/cache/bd77cd0d3cb2110aa8327d0d29a3705c/6/3/63b2b4883f5e01.75939326.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque O2 Haute Concentration Pediatrique — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Haute Concentration. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-o2-haute-concentration-adulte",
+    "name": "Masque O2 Haute Concentration Adulte",
+    "rawName": "MASQUE O2 HAUTE CONCENTRATION ADULTE",
+    "categorySlug": "masques-haute-concentration",
+    "category": "Masques Haute Concentration",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://leroymedical.com/103169-thickbox_default/masque-doxygenotherapie-haute-concentration.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque O2 Haute Concentration Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Haute Concentration. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-a-02",
+    "name": "Masque A 02",
+    "rawName": "MASQUE A 02",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque A 02 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-a-oxygene-adulte-enfant-nouveau-ne",
+    "name": "Masque A Oxygene Adulte / Enfant / Nouveau Ne",
+    "rawName": "MASQUE A OXYGENE ADULTE / ENFANT / NOUVEAU NE",
+    "categorySlug": "masques-oxygene",
+    "category": "Masques à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/masque-a-oxygene-pvc-adulte-enfant-masque_oxygen.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque A Oxygene Adulte / Enfant / Nouveau Ne — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "lunettes-a-oxygene",
+    "name": "Lunettes A Oxygene",
+    "rawName": "LUNETTES A OXYGENE",
+    "categorySlug": "lunettes-oxygene",
+    "category": "Lunettes à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60012-A-20150727161447.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Lunettes A Oxygene — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Lunettes à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "lunette-a-oxygene-adulte",
+    "name": "Lunette A Oxygene Adulte",
+    "rawName": "LUNETTE A OXYGENE ADULTE",
+    "categorySlug": "lunettes-oxygene",
+    "category": "Lunettes à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.herlimedical.com/media/catalog/product/cache/2/thumbnail/1000x/129246a25eb2c111236d81eb364eda2b/z/u/zuurstofbril_volwassenen_25st.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Lunette A Oxygene Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Lunettes à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "lunette-a-oxygene-enfant",
+    "name": "Lunette A Oxygene Enfant",
+    "rawName": "LUNETTE A OXYGENE ENFANT",
+    "categorySlug": "lunettes-oxygene",
+    "category": "Lunettes à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://farlamedical.be/9176-large_default/lunettes-a-oxygene-enfants-avec-tuyau-2-metres.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Lunette A Oxygene Enfant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Lunettes à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "lunette-a-oxygene-nouveau-ne",
+    "name": "Lunette A Oxygene Nouveau-ne",
+    "rawName": "LUNETTE A OXYGENE NOUVEAU-NE",
+    "categorySlug": "lunettes-oxygene",
+    "category": "Lunettes à Oxygène",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/nn_224a15bf-3ec0-4d62-b8cf-2e51235fcb00.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Lunette A Oxygene Nouveau-ne — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Lunettes à Oxygène. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-parfume-t-0",
+    "name": "Masque Anesthesie Parfume T.0",
+    "rawName": "MASQUE ANESTHESIE PARFUME T.0",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://drismedical.com/media/products/455231-220124.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Parfume T.0 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-parfume-t-1",
+    "name": "Masque Anesthesie Parfume T.1",
+    "rawName": "MASQUE ANESTHESIE PARFUME T.1",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pmd.ma/175-large_default/masque-d-anesthesie-parfume-taille-1-2-3-4-5-6.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Parfume T.1 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.1. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-parfume-t-2",
+    "name": "Masque Anesthesie Parfume T.2",
+    "rawName": "MASQUE ANESTHESIE PARFUME T.2",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://drismedical.com/media/products/455231-220124.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Parfume T.2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-parfume-t-3",
+    "name": "Masque Anesthesie Parfume T.3",
+    "rawName": "MASQUE ANESTHESIE PARFUME T.3",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pmd.ma/175-large_default/masque-d-anesthesie-parfume-taille-1-2-3-4-5-6.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Parfume T.3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-parfume-t-4",
+    "name": "Masque Anesthesie Parfume T.4",
+    "rawName": "MASQUE ANESTHESIE PARFUME T.4",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://drismedical.com/media/products/455231-220124.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Parfume T.4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-parfume-t-5",
+    "name": "Masque Anesthesie Parfume T.5",
+    "rawName": "MASQUE ANESTHESIE PARFUME T.5",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pmd.ma/175-large_default/masque-d-anesthesie-parfume-taille-1-2-3-4-5-6.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Parfume T.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-silicone-t-0",
+    "name": "Masque Anesthesie Silicone T.0",
+    "rawName": "MASQUE ANESTHESIE SILICONE T.0",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeexportmedical.com/5760-large_default/masque-anesthesie-silicone-sterilisable-n-0-neonat.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Silicone T.0 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-silicone-t-1",
+    "name": "Masque Anesthesie Silicone T.1",
+    "rawName": "MASQUE ANESTHESIE SILICONE T.1",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.leadmeditech.com/uploads/130.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Silicone T.1 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.1. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-silicone-t-2",
+    "name": "Masque Anesthesie Silicone T.2",
+    "rawName": "MASQUE ANESTHESIE SILICONE T.2",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeexportmedical.com/791-large_default/masque-anesthesie-silicone-sterilisable-n-2-enfant.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Silicone T.2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-silicone-t-3",
+    "name": "Masque Anesthesie Silicone T.3",
+    "rawName": "MASQUE ANESTHESIE SILICONE T.3",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeexportmedical.com/792-large_default/masque-anesthesie-silicone-sterilisable-n-3-adulte.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Silicone T.3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-silicone-t-4",
+    "name": "Masque Anesthesie Silicone T.4",
+    "rawName": "MASQUE ANESTHESIE SILICONE T.4",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeexportmedical.com/793-large_default/masque-anesthesie-silicone-sterilisable-n-4-adulte.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Silicone T.4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-silicone-t-5",
+    "name": "Masque Anesthesie Silicone T.5",
+    "rawName": "MASQUE ANESTHESIE SILICONE T.5",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_fc444e5c-a1ba-43d1-8f2f-9c705bc41d81.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Silicone T.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-uu-t-2",
+    "name": "Masque Anesthesie Uu T. 2",
+    "rawName": "MASQUE ANESTHESIE UU T. 2",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://c8.alamy.com/compfr/2e8hh2t/anesthesiologiste-anonyme-de-sexe-masculin-en-uniforme-medical-et-en-tenue-de-cap-anesthesie-masque-sur-le-visage-d-un-patient-meconnaissable-allonge-sur-le-lit-salle-d-operation-2e8hh2t.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Uu T. 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-uu-t-3",
+    "name": "Masque Anesthesie Uu T. 3",
+    "rawName": "MASQUE ANESTHESIE UU T. 3",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.intersurgical.fr/content/images/dynamic/133165/-342740662/Anaesthetic_face_masks_range_news_image.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Uu T. 3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-uu-t-4",
+    "name": "Masque Anesthesie Uu T. 4",
+    "rawName": "MASQUE ANESTHESIE UU T. 4",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.intersurgical.fr/content/images/dynamic/133165/-342740662/Anaesthetic_face_masks_range_news_image.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Uu T. 4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-anesthesie-uu-t-5",
+    "name": "Masque Anesthesie Uu T.5",
+    "rawName": "MASQUE ANESTHESIE UU T.5",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fr.yuxin-medical.com/yuxin-medical/2024/07/26/211-.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Anesthesie Uu T.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : T.5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-d-anesthesie-en-noir-taille-1",
+    "name": "Masque D'anesthesie En Noir Taille 1",
+    "rawName": "MASQUE D'ANESTHESIE EN NOIR TAILLE 1",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fr.yuxin-medical.com/yuxin-medical/2024/07/26/211-.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque D'anesthesie En Noir Taille 1 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : TAILLE 1. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-d-anesthesie-en-noir-taille-2",
+    "name": "Masque D'anesthesie En Noir Taille 2",
+    "rawName": "MASQUE D'ANESTHESIE EN NOIR TAILLE 2",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://c8.alamy.com/compfr/2e8hh2t/anesthesiologiste-anonyme-de-sexe-masculin-en-uniforme-medical-et-en-tenue-de-cap-anesthesie-masque-sur-le-visage-d-un-patient-meconnaissable-allonge-sur-le-lit-salle-d-operation-2e8hh2t.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque D'anesthesie En Noir Taille 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : TAILLE 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-d-anesthesie-en-noir-taille-3",
+    "name": "Masque D'anesthesie En Noir Taille 3",
+    "rawName": "MASQUE D'ANESTHESIE EN NOIR TAILLE 3",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2024/09/MASQUE-DANESTHESIE-EN-CAOUTCHOUC.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque D'anesthesie En Noir Taille 3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : TAILLE 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-d-anesthesie-en-noir-taille-4",
+    "name": "Masque D'anesthesie En Noir Taille 4",
+    "rawName": "MASQUE D'ANESTHESIE EN NOIR TAILLE 4",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2024/09/MASQUE-DANESTHESIE-EN-CAOUTCHOUC.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque D'anesthesie En Noir Taille 4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : TAILLE 4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-d-anesthesie-en-noir-taille-5",
+    "name": "Masque D'anesthesie En Noir Taille 5",
+    "rawName": "MASQUE D'ANESTHESIE EN NOIR TAILLE 5",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://ueeshop.ly200-cdn.com/u_file/UPAP/UPAP842/2204/products/14/7904c0ca05.jpg.500x500.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque D'anesthesie En Noir Taille 5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : TAILLE 5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-d-anesthesie-en-noir-taille-6",
+    "name": "Masque D'anesthesie En Noir Taille 6",
+    "rawName": "MASQUE D'ANESTHESIE EN NOIR TAILLE 6",
+    "categorySlug": "masques-anesthesie",
+    "category": "Masques d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://inovet.eu/product/image/mediumlarge/t002103_-11%3D00000001500011b7_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque D'anesthesie En Noir Taille 6 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques d'Anesthésie. Spécification : TAILLE 6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-larynge-i-gel-t-2",
+    "name": "Masque Larynge I-gel T.2",
+    "rawName": "MASQUE LARYNGE I-GEL T.2",
+    "categorySlug": "masques-larynges",
+    "category": "Masques Laryngés",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/509498542/DU/XX/VK/185269526/i-gel-laryngeal-mask-airway-1000x1000.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Larynge I-gel T.2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Laryngés. Spécification : T.2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-larynge-i-gel-t-3",
+    "name": "Masque Larynge I-gel T.3",
+    "rawName": "MASQUE LARYNGE I-GEL T.3",
+    "categorySlug": "masques-larynges",
+    "category": "Masques Laryngés",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/509498541/WS/SX/EK/185269526/i-gel-laryngeal-mask-airway-1000x1000.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Larynge I-gel T.3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Laryngés. Spécification : T.3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-larynge-i-gel-t-4",
+    "name": "Masque Larynge I-gel T.4",
+    "rawName": "MASQUE LARYNGE I-GEL T.4",
+    "categorySlug": "masques-larynges",
+    "category": "Masques Laryngés",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/509498540/GO/KJ/DH/185269526/i-gel-laryngeal-mask-airway-1000x1000.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Larynge I-gel T.4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Laryngés. Spécification : T.4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-larynge-i-gel-t-5",
+    "name": "Masque Larynge I-gel T.5",
+    "rawName": "MASQUE LARYNGE I-GEL T.5",
+    "categorySlug": "masques-larynges",
+    "category": "Masques Laryngés",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.meier-medizintechnik.de/media/59/69/9c/1687348355/8605-000_i-gel_plus_size_5_iso_cmyk.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Larynge I-gel T.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Masques Laryngés. Spécification : T.5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-6-pvc",
+    "name": "Sonde Gastrique Ch 6 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 6 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pharma-online.be/media/seo/2/product/600x600/6/e/6e223d721fc3558b23f3ed750c74a054_huge.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 6 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-8-pvc",
+    "name": "Sonde Gastrique Ch 8 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 8 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://semiomed.com/wp-content/uploads/2025/06/SONDE-GASTRIQUE-CH8-BLEU-1.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 8 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-10-pvc",
+    "name": "Sonde Gastrique Ch 10 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 10 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-NOIR-20151210140127.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 10 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-12-pvc",
+    "name": "Sonde Gastrique Ch 12 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 12 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-BLANC-20151210140227.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 12 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-14-pvc",
+    "name": "Sonde Gastrique Ch 14 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 14 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-VERT-FONCE-20151210140335.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 14 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-16-pvc",
+    "name": "Sonde Gastrique Ch 16 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 16 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-gastrique-CH-16-%E2%80%93-PVC-sterile-radio-opaque.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 16 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-ch-18-pvc",
+    "name": "Sonde Gastrique Ch 18 Pvc",
+    "rawName": "SONDE GASTRIQUE CH 18 PVC",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.arseus-medical.be/media/89/44/f5/1666840778/6359f8cab2f61-332cb871e0f600ad510bd72579d933c38b0e5e40_1559971__images_packshot__702218520_basic_low_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Ch 18 Pvc — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-08",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 08",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 08",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-SILICONE-STERILE-20190311110101.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 08 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 08. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-10",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 10",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 10",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-SILICONE-STERILE-20190311110101.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 10 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-12",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 12",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 12",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-SILICONE-STERILE-20190311110101.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 12 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-14",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 14",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 14",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-SILICONE-STERILE-20190311110101.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 14 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-16",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 16",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 16",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://para-lik.com/wp-content/uploads/sonde-gastrique-silicone-ch-16.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 16 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-18",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 18",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 18",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://paracentre.tn/wp-content/uploads/2022/01/SONDE20GASTRIQUE-5.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 18 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-gastrique-silicone-a-v-sterile-ch-20",
+    "name": "Sonde Gastrique Silicone A/v Sterile Ch 20",
+    "rawName": "SONDE GASTRIQUE SILICONE A/V STERILE CH 20",
+    "categorySlug": "sondes-gastriques",
+    "category": "Sondes Gastriques",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/SONDE-GASTRIQUE-SILICONE-STERILE-20190311110101.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Gastrique Silicone A/v Sterile Ch 20 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Gastriques. Spécification : CH 20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-salem-ch-10",
+    "name": "Sonde De Salem Ch 10",
+    "rawName": "SONDE DE SALEM CH 10",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pmd.ma/486-large_default/sonde-gastrique-salem-sterile-ch12-ch14-ch16-ch20-bte-50.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Salem Ch 10 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-salem-ch-12",
+    "name": "Sonde De Salem Ch 12",
+    "rawName": "SONDE DE SALEM CH 12",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/DS615-bleu-20160125170551.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Salem Ch 12 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-salem-ch-14",
+    "name": "Sonde De Salem Ch 14",
+    "rawName": "SONDE DE SALEM CH 14",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medicalex.ma/images/produits/big/DS615-vert-20160125170702.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Salem Ch 14 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-salem-ch-16",
+    "name": "Sonde De Salem Ch 16",
+    "rawName": "SONDE DE SALEM CH 16",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://medisupplymaroc.com/wp-content/uploads/2024/02/sleem.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Salem Ch 16 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-salem-ch-18",
+    "name": "Sonde De Salem Ch 18",
+    "rawName": "SONDE DE SALEM CH 18",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/DS615-rouge-20160125171142.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Salem Ch 18 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-salem-ch-20",
+    "name": "Sonde De Salem Ch 20",
+    "rawName": "SONDE DE SALEM CH 20",
+    "categorySlug": "sondes-salem",
+    "category": "Sondes de Salem",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/DS615-jaune-20160125171250.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Salem Ch 20 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Salem. Spécification : CH 20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sondesd-intubation",
+    "name": "Sondesd'intubation",
+    "rawName": "SONDESD'INTUBATION",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sondesd'intubation — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-4",
+    "name": "Sonde D'intubation Armee A/b N°4",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°4",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/SONDE-DINTUBATION-ARMEE-PVC-ABALLONNET-CH-4-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-4-5",
+    "name": "Sonde D'intubation Armee A/b N°4.5",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°4.5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeveterinaire.com/518-large_default/sonde-tracheale-armee-a-ballonnet-4mm-x5.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°4.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-5",
+    "name": "Sonde D'intubation Armee A/b N°5",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/SONDE-DINTUBATION-ARMEE-PVC-ABALLONNET-CH-4-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-5-5",
+    "name": "Sonde D'intubation Armee A/b N°5.5",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°5.5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeveterinaire.com/477-large_default/sonde-tracheale-armee-a-ballonnet-5-5mm-x5.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°5.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-6",
+    "name": "Sonde D'intubation Armee A/b N°6",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°6",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/SONDE-DINTUBATION-ARMEE-PVC-ABALLONNET-CH-4-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°6 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-6-5",
+    "name": "Sonde D'intubation Armee A/b N°6.5",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°6.5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/SONDE-DINTUBATION-ARMEE-PVC-ABALLONNET-CH-4-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°6.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-7",
+    "name": "Sonde D'intubation Armee A/b N°7",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°7",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://med-coast.tn/wp-content/uploads/2026/02/SONDE-DINTUBATION-ARMEE-ECAN.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°7 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-7-5",
+    "name": "Sonde D'intubation Armee A/b N°7.5",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°7.5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://madalysante.com/wp-content/uploads/2023/05/Sonde-dintubation-armee.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°7.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-armee-a-b-n-8",
+    "name": "Sonde D'intubation Armee A/b N°8",
+    "rawName": "SONDE D'INTUBATION ARMEE A/B N°8",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/SONDE-DINTUBATION-ARMEE-PVC-ABALLONNET-CH-4-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Armee A/b N°8 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-2",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 2",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 2",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://marketmedical.ma/wp-content/uploads/2024/01/SONDE-DINTUBATION-PVC-ABALLONNET-CH-2-CH-3-CH-4-CH-4.5-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-2-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 2.5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 2.5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fr.intersurgical.com/content/images/dynamic/109567/-1575030678/IS6_4_InTube_FR_issue_6_f_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 2.5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-3",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 3",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 3",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fr.intersurgical.com/content/images/dynamic/109567/-1575030678/IS6_4_InTube_FR_issue_6_f_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-3-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 3,5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 3,5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-dintubation-CH-3.5-avec-ballonnet-%E2%80%93-PVC-sterile.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 3,5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-4",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 4",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 4",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/06/SONDE-DINTUBATION-ARMEE-PVC-ABALLONNET-CH-4-VOIR-AUTRES-DIMENSIONS.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-4-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 4,5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 4,5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://med-coast.tn/wp-content/uploads/2026/02/SONDE-DINTUBATION-BALLONNET.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 4,5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.doccheckshop.ch/media/ea/b8/88/1746722570/112615-mallinckrodt-einmal-trachealtuben-ballon.jpg?ts=1747255100",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-5-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 5,5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 5,5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.doccheckshop.ch/media/ea/b8/88/1746722570/112615-mallinckrodt-einmal-trachealtuben-ballon.jpg?ts=1747255100",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 5,5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-6",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 6",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 6",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fr.intersurgical.com/content/images/dynamic/109567/-1575030678/IS6_4_InTube_FR_issue_6_f_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 6 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-6-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 6,5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 6,5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.medchariot.ma/wp-content/uploads/2023/03/SONDE-DINTUBATION-ARMEE-600x600.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 6,5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-7",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 7",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 7",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pmd.ma/154-large_default/sonde-d-intubation-ab-7.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 7 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 7. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-7-5",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 7,5",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 7,5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://med-coast.tn/wp-content/uploads/2026/02/SONDE-DINTUBATION-BALLONNET.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 7,5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 7. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-avec-ballonnet-ch-8",
+    "name": "Sonde D'intubation Avec Ballonnet Ch 8",
+    "rawName": "SONDE D'INTUBATION AVEC BALLONNET CH 8",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fr.intersurgical.com/content/images/dynamic/109567/-1575030678/IS6_4_InTube_FR_issue_6_f_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Avec Ballonnet Ch 8 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-sans-ballonnet-ch-2-5",
+    "name": "Sonde D'intubation Sans Ballonnet Ch 2,5",
+    "rawName": "SONDE D'INTUBATION SANS BALLONNET CH 2,5",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-dintubation-CH-2-sans-ballonnet-%E2%80%93-PVC-sterile.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Sans Ballonnet Ch 2,5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-sans-ballonnet-ch-3",
+    "name": "Sonde D'intubation Sans Ballonnet Ch 3",
+    "rawName": "SONDE D'INTUBATION SANS BALLONNET CH 3",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://sinnmedicale.com/wp-content/uploads/2024/12/Sonde-dintubation-simple-Sans-Ballonnet.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Sans Ballonnet Ch 3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-d-intubation-sans-ballonnet-ch-4",
+    "name": "Sonde D'intubation Sans Ballonnet Ch 4",
+    "rawName": "SONDE D'INTUBATION SANS BALLONNET CH 4",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://sinnmedicale.com/wp-content/uploads/2024/12/Sonde-dintubation-simple-Sans-Ballonnet.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde D'intubation Sans Ballonnet Ch 4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : CH 4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "guide-d-intubation",
+    "name": "Guide D' Intubation",
+    "rawName": "GUIDE D' INTUBATION",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/60020-6-20150710130354.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Guide D' Intubation — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "guide-pour-sonde-d-intubation-toutes-les-charrieres",
+    "name": "Guide Pour Sonde D Intubation Toutes Les Charrieres",
+    "rawName": "GUIDE POUR SONDE D INTUBATION TOUTES LES CHARRIERES",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://drismedical.com/media/products/4968-260524.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Guide Pour Sonde D Intubation Toutes Les Charrieres — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tuyau-d-aspiration",
+    "name": "Tuyau D'aspiration",
+    "rawName": "TUYAU D'ASPIRATION",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.ugap.fr/images/media-wp/2023/11/Loupe_rfart_350285_488.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tuyau D'aspiration — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tuyau-d-aspiration-silicone-7-x-13-mm",
+    "name": "Tuyau D'aspiration Silicone 7 X 13 Mm",
+    "rawName": "TUYAU D'ASPIRATION SILICONE 7 X 13 MM",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.plateformeexportmedical.com/6413-large_default/tuyau-aspiration-silicone-7x13-mm-autoclavable-de-25-metres.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tuyau D'aspiration Silicone 7 X 13 Mm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : 13 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tuyau-d-aspiration-silicone-4-x-9-mm",
+    "name": "Tuyau D'aspiration Silicone 4 X 9 Mm",
+    "rawName": "TUYAU D'ASPIRATION SILICONE 4 X 9 MM",
+    "categorySlug": "sondes-intubation",
+    "category": "Sondes d'Intubation",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.ugap.fr/images/media-wp/2023/11/Loupe_rfart_350285_488.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tuyau D'aspiration Silicone 4 X 9 Mm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes d'Intubation. Spécification : 9 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sondes-decarlens",
+    "name": "Sondes Decarlens",
+    "rawName": "SONDES DECARLENS",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.slideserve.com/505152/sonde-de-carlens-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sondes Decarlens — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-selective-de-carlens-ch-32",
+    "name": "Sonde Selective De Carlens Ch 32",
+    "rawName": "SONDE SELECTIVE DE CARLENS CH 32",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.slideserve.com/505152/sonde-de-carlens-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Selective De Carlens Ch 32 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Spécification : CH 32. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-selective-de-carlens-ch-35",
+    "name": "Sonde Selective De Carlens Ch 35",
+    "rawName": "SONDE SELECTIVE DE CARLENS CH 35",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://static.techno-science.net/illustration/Definitions/1200px/c/carlens_fe711f014a2d6afce8508a69c4e8930e.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Selective De Carlens Ch 35 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Spécification : CH 35. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-selective-de-carlens-ch-37",
+    "name": "Sonde Selective De Carlens Ch 37",
+    "rawName": "SONDE SELECTIVE DE CARLENS CH 37",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.slideserve.com/505152/sonde-de-carlens-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Selective De Carlens Ch 37 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Spécification : CH 37. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-selective-de-carlens-ch-39",
+    "name": "Sonde Selective De Carlens Ch 39",
+    "rawName": "SONDE SELECTIVE DE CARLENS CH 39",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.slideserve.com/505152/sonde-de-carlens-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Selective De Carlens Ch 39 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Spécification : CH 39. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-selective-de-carlens-ch-41",
+    "name": "Sonde Selective De Carlens Ch 41",
+    "rawName": "SONDE SELECTIVE DE CARLENS CH 41",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.slideserve.com/505152/sonde-de-carlens-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Selective De Carlens Ch 41 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Spécification : CH 41. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sondefogarty",
+    "name": "Sondefogarty",
+    "rawName": "SONDEFOGARTY",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.biocompany.com.br/wordpress/wp-content/uploads/2020/01/Cat_Embol3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sondefogarty — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-fogarty-d-embolectomie-3-fr-80-cm",
+    "name": "Sonde Fogarty D'embolectomie 3 Fr 80 Cm",
+    "rawName": "SONDE FOGARTY D'EMBOLECTOMIE 3 FR 80 CM",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.biocompany.com.br/wordpress/wp-content/uploads/2020/01/Cat_Embol3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Fogarty D'embolectomie 3 Fr 80 Cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Spécification : 80 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-fogarty-d-embolectomie-4-fr-80-cm",
+    "name": "Sonde Fogarty D'embolectomie 4 Fr 80 Cm",
+    "rawName": "SONDE FOGARTY D'EMBOLECTOMIE 4 FR 80 CM",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.biocompany.com.br/wordpress/wp-content/uploads/2022/07/Cat_Embolectomia_com_mandril.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Fogarty D'embolectomie 4 Fr 80 Cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Spécification : 80 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-fogarty-d-embolectomie-5-fr-80-cm",
+    "name": "Sonde Fogarty D'embolectomie 5 Fr 80 Cm",
+    "rawName": "SONDE FOGARTY D'EMBOLECTOMIE 5 FR 80 CM",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.biocompany.com.br/wordpress/wp-content/uploads/2022/07/Cat_Embolectomia_com_mandril.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Fogarty D'embolectomie 5 Fr 80 Cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Spécification : 80 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-fogarty-d-embolectomie-6-fr-80-cm",
+    "name": "Sonde Fogarty D'embolectomie 6 Fr 80 Cm",
+    "rawName": "SONDE FOGARTY D'EMBOLECTOMIE 6 FR 80 CM",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.biocompany.com.br/wordpress/wp-content/uploads/2020/01/Cat_Embol3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Fogarty D'embolectomie 6 Fr 80 Cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Spécification : 80 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-fogarty-d-embolectomie-7-fr-80-cm",
+    "name": "Sonde Fogarty D'embolectomie 7 Fr 80 Cm",
+    "rawName": "SONDE FOGARTY D'EMBOLECTOMIE 7 FR 80 CM",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image3.slideserve.com/5700742/embolectomie-la-sonde-de-fogarty-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Fogarty D'embolectomie 7 Fr 80 Cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Spécification : 80 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-fogarty-d-embolectomie-8-fr-80-cm",
+    "name": "Sonde Fogarty D'embolectomie 8 Fr 80 Cm",
+    "rawName": "SONDE FOGARTY D'EMBOLECTOMIE 8 FR 80 CM",
+    "categorySlug": "sondes-fogarty",
+    "category": "Sondes Fogarty",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image3.slideserve.com/5700742/embolectomie-la-sonde-de-fogarty-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Fogarty D'embolectomie 8 Fr 80 Cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes Fogarty. Spécification : 80 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "perfuseur-avec-robinet",
+    "name": "Perfuseur Avec Robinet",
+    "rawName": "PERFUSEUR AVEC ROBINET",
+    "categorySlug": "perfuseurs",
+    "category": "Perfuseurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.azulmed.ma/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/p/e/perfuseur_3_voies_avec_robinet_en_y.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Perfuseur Avec Robinet — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Perfuseurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "perfuseur-en-y",
+    "name": "Perfuseur En Y",
+    "rawName": "PERFUSEUR EN Y",
+    "categorySlug": "perfuseurs",
+    "category": "Perfuseurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.azulmed.ma/media/catalog/product/cache/1/image/530x530/f31b0cfd465b5145025020710a9577fb/p/e/perfuseur_3_voies_avec_robinet_en_y.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Perfuseur En Y — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Perfuseurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ballon-d-anesthesie-en-cc-noir-0-5-lt",
+    "name": "Ballon D'anesthesie En Cc Noir 0,5 Lt",
+    "rawName": "BALLON D'ANESTHESIE EN CC NOIR 0,5 LT",
+    "categorySlug": "ballons-anesthesie",
+    "category": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/70-5401-M-20190725160836.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ballon D'anesthesie En Cc Noir 0,5 Lt — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Ballons d'Anesthésie. Spécification : 5 LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ballon-d-anesthesie-en-cc-noir-1-lt",
+    "name": "Ballon D'anesthesie En Cc Noir 1 Lt",
+    "rawName": "BALLON D'ANESTHESIE EN CC NOIR 1 LT",
+    "categorySlug": "ballons-anesthesie",
+    "category": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_5ddbe033-835c-4f6f-a6e7-ffe34a246278.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ballon D'anesthesie En Cc Noir 1 Lt — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Ballons d'Anesthésie. Spécification : 1 LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ballon-d-anesthesie-en-cc-noir-2-lt",
+    "name": "Ballon D'anesthesie En Cc Noir 2 Lt",
+    "rawName": "BALLON D'ANESTHESIE EN CC NOIR 2 LT",
+    "categorySlug": "ballons-anesthesie",
+    "category": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_5ddbe033-835c-4f6f-a6e7-ffe34a246278.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ballon D'anesthesie En Cc Noir 2 Lt — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Ballons d'Anesthésie. Spécification : 2 LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ballon-d-anesthesie-en-cc-noir-3-lt",
+    "name": "Ballon D'anesthesie En Cc Noir 3 Lt",
+    "rawName": "BALLON D'ANESTHESIE EN CC NOIR 3 LT",
+    "categorySlug": "ballons-anesthesie",
+    "category": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_5ddbe033-835c-4f6f-a6e7-ffe34a246278.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ballon D'anesthesie En Cc Noir 3 Lt — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Ballons d'Anesthésie. Spécification : 3 LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ballon-d-anesthesie-en-cc-noir-4-lt",
+    "name": "Ballon D'anesthesie En Cc Noir 4 Lt",
+    "rawName": "BALLON D'ANESTHESIE EN CC NOIR 4 LT",
+    "categorySlug": "ballons-anesthesie",
+    "category": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_5ddbe033-835c-4f6f-a6e7-ffe34a246278.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ballon D'anesthesie En Cc Noir 4 Lt — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Ballons d'Anesthésie. Spécification : 4 LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ballon-d-anesthesie-en-cc-noir-5-lt",
+    "name": "Ballon D'anesthesie En Cc Noir 5 Lt",
+    "rawName": "BALLON D'ANESTHESIE EN CC NOIR 5 LT",
+    "categorySlug": "ballons-anesthesie",
+    "category": "Ballons d'Anesthésie",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_5ddbe033-835c-4f6f-a6e7-ffe34a246278.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ballon D'anesthesie En Cc Noir 5 Lt — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Ballons d'Anesthésie. Spécification : 5 LT. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "prolongateur-pvc-1-m",
+    "name": "Prolongateur Pvc 1 M",
+    "rawName": "PROLONGATEUR PVC 1 M",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.plateformeexportmedical.com/2765-home_default/prolongateur-male-male-1m-x50.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Prolongateur Pvc 1 M — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "prolongateur-pvc-1-5-m",
+    "name": "Prolongateur Pvc 1.5 M",
+    "rawName": "PROLONGATEUR PVC 1.5 M",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.plateformeexportmedical.com/6550-large_default/uniline-prolongateur-pvc-m-f-1-5x3-lg-150-cm-x-100.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Prolongateur Pvc 1.5 M — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "prolongateur-pvc-2-m",
+    "name": "Prolongateur Pvc 2 M",
+    "rawName": "PROLONGATEUR PVC 2 M",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.drexcomedical.fr/14275-large_default/prolongateur-perfusor-pvc-2m-lock-bbraun.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Prolongateur Pvc 2 M — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "canule-de-guedel-n-1",
+    "name": "Canule De Guedel N 1",
+    "rawName": "CANULE DE GUEDEL N 1",
+    "categorySlug": "canules-guedel",
+    "category": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://dabadocmarket.com/uploads/product_image/product_611_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Canule De Guedel N 1 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Canules de Guedel. Spécification : N 1. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "canule-de-guedel-n-2",
+    "name": "Canule De Guedel N 2",
+    "rawName": "CANULE DE GUEDEL N 2",
+    "categorySlug": "canules-guedel",
+    "category": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.lapharmacieverte.com/16641-thickbox_default/canule-de-guedel-verte-taille-2-iso-8.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Canule De Guedel N 2 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Canules de Guedel. Spécification : N 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "canule-de-guedel-n-3",
+    "name": "Canule De Guedel N 3",
+    "rawName": "CANULE DE GUEDEL N 3",
+    "categorySlug": "canules-guedel",
+    "category": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_487eecf8-5043-49eb-9309-ae31ca43ddd3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Canule De Guedel N 3 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Canules de Guedel. Spécification : N 3. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "canule-de-guedel-n-4",
+    "name": "Canule De Guedel N 4",
+    "rawName": "CANULE DE GUEDEL N 4",
+    "categorySlug": "canules-guedel",
+    "category": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://dabadocmarket.com/uploads/product_image/product_619_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Canule De Guedel N 4 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Canules de Guedel. Spécification : N 4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "canule-de-guedel-n-5",
+    "name": "Canule De Guedel N 5",
+    "rawName": "CANULE DE GUEDEL N 5",
+    "categorySlug": "canules-guedel",
+    "category": "Canules de Guedel",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://www.medicalex.ma/images/produits/big/canuel-de-guedel-5-BLEU-CIEL-20151210162723.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Canule De Guedel N 5 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Canules de Guedel. Spécification : N 5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "insuflateur-silicone-adulte",
+    "name": "Insuflateur Silicone Adulte",
+    "rawName": "INSUFLATEUR SILICONE ADULTE",
+    "categorySlug": "insufflateurs",
+    "category": "Insufflateurs",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.realme.fr/9379-product_hd/insufflateur-ambu-oval-silicone-adulte.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Insuflateur Silicone Adulte — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Insufflateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "insuflateur-silicone-enfant",
+    "name": "Insuflateur Silicone Enfant",
+    "rawName": "INSUFLATEUR SILICONE ENFANT",
+    "categorySlug": "insufflateurs",
+    "category": "Insufflateurs",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://mpara.ma/wp-content/uploads/2022/10/Filtre-LR200-pour-machine-a-oxygene-6.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Insuflateur Silicone Enfant — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Insufflateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "insuflateur-silicone-nouveau-ne",
+    "name": "Insuflateur Silicone Nouveau-ne",
+    "rawName": "INSUFLATEUR SILICONE NOUVEAU-NE",
+    "categorySlug": "insufflateurs",
+    "category": "Insufflateurs",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.socimed.com/img/p/5/5/4/0/4/55404-large_default.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Insuflateur Silicone Nouveau-ne — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Insufflateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "set-de-pression-double-connexion-plate",
+    "name": "Set De Pression Double Connexion Plate",
+    "rawName": "SET DE PRESSION DOUBLE CONNEXION PLATE",
+    "categorySlug": "sets-pression",
+    "category": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://assets-us-01.kc-usercontent.com/6239a81e-8f0f-0040-a1df-b4932a10f6ae/c2ad0260-fcbb-4147-91bc-61e76e8b56c1/img_0017.png?w=640&q=100&auto=format",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Set De Pression Double Connexion Plate — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Sets de Pression. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "set-de-pression-simple-connexion-ronde",
+    "name": "Set De Pression Simple Connexion Ronde",
+    "rawName": "SET DE PRESSION SIMPLE CONNEXION RONDE",
+    "categorySlug": "sets-pression",
+    "category": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://mosahil.ma/wp-content/uploads/2023/11/Set-de-Pression.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Set De Pression Simple Connexion Ronde — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Sets de Pression. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "set-de-pression-simple-connexion-plate",
+    "name": "Set De Pression Simple Connexion Plate",
+    "rawName": "SET DE PRESSION SIMPLE CONNEXION PLATE",
+    "categorySlug": "sets-pression",
+    "category": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://mosahil.ma/wp-content/uploads/2023/11/Set-de-Pression.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Set De Pression Simple Connexion Plate — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Sets de Pression. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "set-de-pression-triple-connexion-plate",
+    "name": "Set De Pression Triple Connexion Plate",
+    "rawName": "SET DE PRESSION TRIPLE CONNEXION PLATE",
+    "categorySlug": "sets-pression",
+    "category": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://assets-us-01.kc-usercontent.com/6239a81e-8f0f-0040-a1df-b4932a10f6ae/c2ad0260-fcbb-4147-91bc-61e76e8b56c1/img_0017.png?w=640&q=100&auto=format",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Set De Pression Triple Connexion Plate — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Sets de Pression. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-veni",
+    "name": "Masque Veni",
+    "rawName": "MASQUE VENI",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://cdn.manomano.com/images/images_products/21031964/P/78753378_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Veni — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masque-cpap",
+    "name": "Masque Cpap",
+    "rawName": "MASQUE CPAP",
+    "categorySlug": "oxygenotherapie",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
+    "image": "https://cpapsupplies.com/media/catalog/product/r/e/react_health_siesta_full_face_cpap_mask_side.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masque Cpap — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "stop-vide",
+    "name": "Stop Vide",
+    "rawName": "STOP VIDE",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.santeprendrelatete.com/_media/img/medium/stop-vide.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Stop Vide — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "nez-artificiel-thermocath",
+    "name": "Nez Artificiel Thermocath",
+    "rawName": "NEZ ARTIFICIEL THERMOCATH",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://promamec.com/assets/site/images/produits/3fay7pm8m8.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Nez Artificiel Thermocath — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "nez-artificiel-thermocath-avec-tubulure-a-02",
+    "name": "Nez Artificiel Thermocath Avec Tubulure A 02",
+    "rawName": "NEZ ARTIFICIEL THERMOCATH AVEC TUBULURE A 02",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://promamec.com/assets/site/images/produits/3fay7pm8m8.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Nez Artificiel Thermocath Avec Tubulure A 02 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "drain-de-redon",
+    "name": "Drain De Redon",
+    "rawName": "DRAIN DE REDON",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "http://miama.com.tn/wp-content/uploads/2018/09/drain-de-redon.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Drain De Redon — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "drain-de-kher",
+    "name": "Drain De Kher",
+    "rawName": "DRAIN DE KHER",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.mevag.ma/wp-content/uploads/2022/12/DRAIN-DE-KHER-EN-T_DRAIN_159_1.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Drain De Kher — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "chaux-sodee-ventisorb-5l",
+    "name": "Chaux Sodee Ventisorb 5l",
+    "rawName": "CHAUX SODEE VENTISORB 5L",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.tek-diver-shop.de/media/image/product/12413/md/ventisorb-sofnolime-sodasorb-atemkalk-granulat-im-5-liter-kanister-45-kg.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Chaux Sodee Ventisorb 5l — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tube-annele-catheter-mount",
+    "name": "Tube Annele Catheter Mount",
+    "rawName": "TUBE ANNELE CATHETER MOUNT",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00VPZogbpasIrl/Medical-Catheter-Mount-Expandable-Corrugated-Tube.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tube Annele Catheter Mount — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "poche-de-contrepression-500-ml",
+    "name": "Poche De Contrepression 500 Ml",
+    "rawName": "POCHE DE CONTREPRESSION 500 ML",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pharma-gdd.com/media/cache/resolve/product_show/636f6e6f642d636f6c6c6563746575722d647572696e652d64652d6a616d62652d70726f64756974e312362d.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Poche De Contrepression 500 Ml — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : N 500. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "poche-de-contrepression-1000-ml",
+    "name": "Poche De Contrepression 1000 Ml",
+    "rawName": "POCHE DE CONTREPRESSION 1000 ML",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://i5.walmartimages.com.mx/mg/gm/3pp/asr/da7d976e-cb2f-4053-8fb4-3ba2b6a62d3c.0f43c4cd9fbe98b598dbfcfbd10d3058.jpeg?odnHeight=2000&odnWidth=2000&odnBg=ffffff",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Poche De Contrepression 1000 Ml — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Spécification : N 1000. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "catheter-d-hemodilyse-2l-15f-x23cm-longue-duree",
+    "name": "Catheter D'hemodilyse 2l 15f X23cm Longue Duree",
+    "rawName": "CATHETER D'HEMODILYSE 2L 15F X23CM LONGUE DUREE",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00ArqbdyOjimzt/Able-Hemodialyser-Tubing-Set-Hemodialysis-Catheter-Kit-Kidney-Dialysis-Catheter.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Catheter D'hemodilyse 2l 15f X23cm Longue Duree — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 23CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "catheter-d-hemodilyse-2l-15f-x23cm-courte-duree",
+    "name": "Catheter D'hemodilyse 2l 15f X23cm Courte Duree",
+    "rawName": "CATHETER D'HEMODILYSE 2L 15F X23CM COURTE DUREE",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.made-in-china.com/2f0j00ArqbdyOjimzt/Able-Hemodialyser-Tubing-Set-Hemodialysis-Catheter-Kit-Kidney-Dialysis-Catheter.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Catheter D'hemodilyse 2l 15f X23cm Courte Duree — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 23CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "catheter-voie-centrale-adulte-7fr-20cm-triple-lumiere",
+    "name": "Catheter Voie Centrale Adulte 7fr*20cm Triple Lumiere",
+    "rawName": "CATHETER VOIE CENTRALE ADULTE 7FR*20CM TRIPLE LUMIERE",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://promamec.com/assets/site/images/produits/8kpgkqdwj2.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Catheter Voie Centrale Adulte 7fr*20cm Triple Lumiere — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 20CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "catheter-voie-centrale-adulte-adulte-7fr-20cm-double-lumiere",
+    "name": "Catheter Voie Centrale Adulte Adulte 7fr*20cm Double Lumiere",
+    "rawName": "CATHETER VOIE CENTRALE ADULTE ADULTE 7FR*20CM DOUBLE LUMIERE",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://promamec.com/assets/site/images/produits/8kpgkqdwj2.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Catheter Voie Centrale Adulte Adulte 7fr*20cm Double Lumiere — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 20CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-2f-x-3cm",
+    "name": "Cathe Arteriel Seldicath 2f X 3cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 2F X 3CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.prodimed.com/wp-content/uploads/2020/01/CCD_Seldicath_3871_07_001_2046pix-768x512.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 2f X 3cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 3CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-3f-x-11cm",
+    "name": "Cathe Arteriel Seldicath 3f X 11cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 3F X 11CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/9/543171873/CA/PI/LV/8361568/arterial-catheter-kit-arterial-catheter-kit-exporter-from-india-1000x1000.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 3f X 11cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 11CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-3f-x-4cm",
+    "name": "Cathe Arteriel Seldicath 3f X 4cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 3F X 4CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/9/543171873/CA/PI/LV/8361568/arterial-catheter-kit-arterial-catheter-kit-exporter-from-india-1000x1000.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 3f X 4cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 4CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-3f-x-6cm",
+    "name": "Cathe Arteriel Seldicath 3f X 6cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 3F X 6CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/9/543171873/CA/PI/LV/8361568/arterial-catheter-kit-arterial-catheter-kit-exporter-from-india-1000x1000.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 3f X 6cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 6CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-3f-x-8cm",
+    "name": "Cathe Arteriel Seldicath 3f X 8cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 3F X 8CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/9/543171873/CA/PI/LV/8361568/arterial-catheter-kit-arterial-catheter-kit-exporter-from-india-1000x1000.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 3f X 8cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 8CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-4f-x-11cm",
+    "name": "Cathe Arteriel Seldicath 4f X 11cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 4F X 11CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.gbtechusa.com/wp-content/uploads/2022/11/IMG_8816-scaled-e1667396940954-768x1024.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 4f X 11cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 11CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-arteriel-seldicath-5f-x-11cm",
+    "name": "Cathe Arteriel Seldicath 5f X 11cm",
+    "rawName": "CATHE ARTERIEL SELDICATH 5F X 11CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://sc02.alicdn.com/kf/HTB1iQpiJFXXXXaTXXXXq6xXFXXXM/Transradial-4F-5F-6F-7F-8F-9F.jpg_350x350.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Arteriel Seldicath 5f X 11cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 11CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-ombilical-1l-3-5f-x-30cm",
+    "name": "Cathe Ombilical 1l 3.5f X 30cm",
+    "rawName": "CATHE OMBILICAL 1L 3.5F X 30CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.gbtechusa.com/wp-content/uploads/2024/04/IMG_3642-scaled-e1712764909889.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Ombilical 1l 3.5f X 30cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 30CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-ombilical-1l-5f-x-30cm",
+    "name": "Cathe Ombilical 1l 5f X 30cm",
+    "rawName": "CATHE OMBILICAL 1L 5F X 30CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://fidelishealthcare.in/wp-content/uploads/2024/04/Umbilicial-cathtaer.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Ombilical 1l 5f X 30cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 30CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "cathe-ombilical-1l-7f-x-30cm",
+    "name": "Cathe Ombilical 1l 7f X 30cm",
+    "rawName": "CATHE OMBILICAL 1L 7F X 30CM",
+    "categorySlug": "catheters",
+    "category": "Cathéters Veineux & Artériels",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://5.imimg.com/data5/EJ/BC/GM/SELLER-10520457/umbilical-catheter-500x500.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Cathe Ombilical 1l 7f X 30cm — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Cathéters Veineux & Artériels. Spécification : 30CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sondes-de-foley",
+    "name": "Sondes De Foley",
+    "rawName": "SONDES DE FOLEY",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/6001.A.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sondes De Foley — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch-6",
+    "name": "Sonde De Foley 2 Voies Latex Ch 6",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH 6",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-Foley-Latex-pediatrique-2-voies.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch 6 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch-8",
+    "name": "Sonde De Foley 2 Voies Latex Ch 8",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH 8",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-Foley-Latex-2-voies-2.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch 8 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch-10",
+    "name": "Sonde De Foley 2 Voies Latex Ch 10",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH 10",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://plurisanteservices.com/img/p/3/7/7/5/3775-large_default.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch 10 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch-12",
+    "name": "Sonde De Foley 2 Voies Latex Ch 12",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH 12",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://www.pmd.ma/157-large_default/sonde-de-foley-2-voies-latex-ch12.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch 12 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 12. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch-14",
+    "name": "Sonde De Foley 2 Voies Latex Ch 14",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH 14",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-Foley-2-voies-CH-14-2.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch 14 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH 14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch16",
+    "name": "Sonde De Foley 2 Voies Latex Ch16",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH16",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://www.ultra-medic.ca/wp-content/uploads/2025/01/MEDLDYND11758__Ultramedic-1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch16 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch18",
+    "name": "Sonde De Foley 2 Voies Latex Ch18",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH18",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://plurisanteservices.com/img/p/3/7/7/5/3775-large_default.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch18 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch20",
+    "name": "Sonde De Foley 2 Voies Latex Ch20",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH20",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://plurisanteservices.com/img/p/3/7/7/5/3775-large_default.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch20 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch22",
+    "name": "Sonde De Foley 2 Voies Latex Ch22",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH22",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-Foley-Latex-pediatrique-2-voies.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch22 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH22. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-de-foley-2-voies-latex-ch24",
+    "name": "Sonde De Foley 2 Voies Latex Ch24",
+    "rawName": "SONDE DE FOLEY 2 VOIES LATEX CH24",
+    "categorySlug": "sondes-foley",
+    "category": "Sondes de Foley",
+    "specialtySlug": "urologie",
+    "image": "https://locamed.ma/wp-content/uploads/2025/06/Sonde-Foley-Latex-pediatrique-2-voies.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde De Foley 2 Voies Latex Ch24 — produit professionnel de la gamme Urologie, sous-catégorie Sondes de Foley. Spécification : CH24. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-double-j",
+    "name": "Sonde Double J",
+    "rawName": "SONDE DOUBLE J",
+    "categorySlug": "sondes-jj",
+    "category": "Sondes Double J (JJ)",
+    "specialtySlug": "urologie",
+    "image": "https://ghparis10.aphp.fr/wp-content/blogs.dir/41/files/2022/03/sonde-jj.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Double J — produit professionnel de la gamme Urologie, sous-catégorie Sondes Double J (JJ). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-jj-ch6-l-26-cm-asyn-medical",
+    "name": "Sonde Jj Ch6 L 26 Cm Asyn Medical",
+    "rawName": "SONDE JJ CH6 L 26 CM ASYN MEDICAL",
+    "categorySlug": "sondes-jj",
+    "category": "Sondes Double J (JJ)",
+    "specialtySlug": "urologie",
+    "image": "https://ghparis10.aphp.fr/wp-content/blogs.dir/41/files/2022/03/sonde-jj.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Jj Ch6 L 26 Cm Asyn Medical — produit professionnel de la gamme Urologie, sous-catégorie Sondes Double J (JJ). Spécification : CH6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-jj-ch6-l-28-cm-asyn-medical",
+    "name": "Sonde Jj Ch6 L 28 Cm Asyn Medical",
+    "rawName": "SONDE JJ CH6 L 28 CM ASYN MEDICAL",
+    "categorySlug": "sondes-jj",
+    "category": "Sondes Double J (JJ)",
+    "specialtySlug": "urologie",
+    "image": "https://ghparis10.aphp.fr/wp-content/blogs.dir/41/files/2022/03/sonde-jj.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Jj Ch6 L 28 Cm Asyn Medical — produit professionnel de la gamme Urologie, sous-catégorie Sondes Double J (JJ). Spécification : CH6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-jj-ch7-l-28-cm-asyn-medical",
+    "name": "Sonde Jj Ch7 L 28 Cm Asyn Medical",
+    "rawName": "SONDE JJ CH7 L 28 CM ASYN MEDICAL",
+    "categorySlug": "sondes-jj",
+    "category": "Sondes Double J (JJ)",
+    "specialtySlug": "urologie",
+    "image": "https://ghparis10.aphp.fr/wp-content/blogs.dir/41/files/2022/03/sonde-jj.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Jj Ch7 L 28 Cm Asyn Medical — produit professionnel de la gamme Urologie, sous-catégorie Sondes Double J (JJ). Spécification : CH7. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-jj-ch7-l-26-cm-asyn-medical",
+    "name": "Sonde Jj Ch7 L 26 Cm Asyn Medical",
+    "rawName": "SONDE JJ CH7 L 26 CM ASYN MEDICAL",
+    "categorySlug": "sondes-jj",
+    "category": "Sondes Double J (JJ)",
+    "specialtySlug": "urologie",
+    "image": "https://ghparis10.aphp.fr/wp-content/blogs.dir/41/files/2022/03/sonde-jj.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Jj Ch7 L 26 Cm Asyn Medical — produit professionnel de la gamme Urologie, sous-catégorie Sondes Double J (JJ). Spécification : CH7. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-dufour-prostatique",
+    "name": "Sonde Dufour Prostatique",
+    "rawName": "SONDE DUFOUR PROSTATIQUE",
+    "categorySlug": "sondes-dufour",
+    "category": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "image": "https://www.medicalex.ma/images/produits/big/UL0206-N-20210831111412.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Dufour Prostatique — produit professionnel de la gamme Urologie, sous-catégorie Sondes Dufour Prostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-du-four-en-pvc-transp-ch-18-asyn-medical",
+    "name": "Sonde Du Four En Pvc Transp Ch 18 Asyn Medical",
+    "rawName": "SONDE DU FOUR EN PVC TRANSP CH 18 ASYN MEDICAL",
+    "categorySlug": "sondes-dufour",
+    "category": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "image": "https://4med.gr/wp-content/uploads/2023/04/4M-570918-%CE%9A%CE%91%CE%98%CE%95%CE%A4%CE%97%CE%A1%CE%91%CE%A3-dufour.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Du Four En Pvc Transp Ch 18 Asyn Medical — produit professionnel de la gamme Urologie, sous-catégorie Sondes Dufour Prostatiques. Spécification : CH 18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-du-four-en-pvc-transp-ch-20-asyn-medical",
+    "name": "Sonde Du Four En Pvc Transp Ch 20 Asyn Medical",
+    "rawName": "SONDE DU FOUR EN PVC TRANSP CH 20 ASYN MEDICAL",
+    "categorySlug": "sondes-dufour",
+    "category": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "image": "https://www.hoz24.de/media/image/product/76077/md/norta-tampspuelkathch-20-dufour-sp60ml.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Du Four En Pvc Transp Ch 20 Asyn Medical — produit professionnel de la gamme Urologie, sous-catégorie Sondes Dufour Prostatiques. Spécification : CH 20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-dufour-100-silicone-3-voies-ch-18",
+    "name": "Sonde Dufour 100% Silicone 3 Voies Ch 18",
+    "rawName": "SONDE DUFOUR 100% SILICONE 3 VOIES CH 18",
+    "categorySlug": "sondes-dufour",
+    "category": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "image": "https://www.medicalex.ma/images/produits/big/UL0206-N-20210831111412.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Dufour 100% Silicone 3 Voies Ch 18 — produit professionnel de la gamme Urologie, sous-catégorie Sondes Dufour Prostatiques. Spécification : CH 18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-dufour-100-silicone-3-voies-ch20",
+    "name": "Sonde Dufour 100% Silicone 3 Voies Ch20",
+    "rawName": "SONDE DUFOUR 100% SILICONE 3 VOIES CH20",
+    "categorySlug": "sondes-dufour",
+    "category": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "image": "https://www.unoquip.com/media/cogorjif/postoperative-silicone-foley-catheter-with-dufour-tip-3w-ch20_30-50ml_44102050.png?width=1110&height=850&rnd=133760641214830000&quality=100&mode=crop",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Dufour 100% Silicone 3 Voies Ch20 — produit professionnel de la gamme Urologie, sous-catégorie Sondes Dufour Prostatiques. Spécification : CH20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-dufour-100-silicone-3-voies-ch22",
+    "name": "Sonde Dufour 100 % Silicone 3 Voies Ch22",
+    "rawName": "SONDE DUFOUR 100 % SILICONE 3 VOIES CH22",
+    "categorySlug": "sondes-dufour",
+    "category": "Sondes Dufour Prostatiques",
+    "specialtySlug": "urologie",
+    "image": "https://www.medfirst.care/images/sondes-prostatiques/sondes-3-voies-2-2.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Dufour 100 % Silicone 3 Voies Ch22 — produit professionnel de la gamme Urologie, sous-catégorie Sondes Dufour Prostatiques. Spécification : CH22. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-ureterale",
+    "name": "Sonde Ureterale",
+    "rawName": "SONDE URETERALE",
+    "categorySlug": "sondes-ureterales",
+    "category": "Sondes Urétérales",
+    "specialtySlug": "urologie",
+    "image": "https://www.medfirst.care/images/sonde-chevassu/sonde-chevassu-HD.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Ureterale — produit professionnel de la gamme Urologie, sous-catégorie Sondes Urétérales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-ureterale-ch7",
+    "name": "Sonde Ureterale Ch7",
+    "rawName": "SONDE URETERALE CH7",
+    "categorySlug": "sondes-ureterales",
+    "category": "Sondes Urétérales",
+    "specialtySlug": "urologie",
+    "image": "https://www.medfirst.care/images/sonde-chevassu/sonde-chevassu-HD.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Ureterale Ch7 — produit professionnel de la gamme Urologie, sous-catégorie Sondes Urétérales. Spécification : CH7. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sonde-ureterale-ch6",
+    "name": "Sonde Ureterale Ch6",
+    "rawName": "SONDE URETERALE CH6",
+    "categorySlug": "sondes-ureterales",
+    "category": "Sondes Urétérales",
+    "specialtySlug": "urologie",
+    "image": "https://www.medfirst.care/images/sonde-chevassu/sonde-chevassu-HD.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sonde Ureterale Ch6 — produit professionnel de la gamme Urologie, sous-catégorie Sondes Urétérales. Spécification : CH6. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "peniflow-s-m-l-xl",
+    "name": "Peniflow S/ M / L / Xl",
+    "rawName": "PENIFLOW S/ M / L / XL",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "https://vitalemedicale.com.tn/1423-large_default/peniflow.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Peniflow S/ M / L / Xl — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "poche-a-urine-adulte-et-pediatrique",
+    "name": "Poche A Urine Adulte Et Pediatrique",
+    "rawName": "POCHE A URINE ADULTE ET PEDIATRIQUE",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "https://dabadocmarket.com/uploads/product_image/product_925_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Poche A Urine Adulte Et Pediatrique — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "urimetre",
+    "name": "Urimetre",
+    "rawName": "URIMETRE",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "http://questsurgicalnational.com.au/wp-content/uploads/2017/08/urimeter1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Urimetre — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "urinal-homme",
+    "name": "Urinal Homme",
+    "rawName": "URINAL HOMME",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "https://www.acemedicalinc.com/cdn/shop/products/8105M-R_20MAIN.jpg?v=1665882173&width=1946",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Urinal Homme — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "urinal-mixte",
+    "name": "Urinal Mixte",
+    "rawName": "URINAL MIXTE",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_2aba4a42-1f4e-4267-ae61-d8e7e84f11a3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Urinal Mixte — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "biopsie-hepatique",
+    "name": "Biopsie Hepatique",
+    "rawName": "BIOPSIE HEPATIQUE",
+    "categorySlug": "trocards-hepatique",
+    "category": "Trocards Biopsie Hépatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://chirurgiemed.ma/wp-content/uploads/2025/02/3-Cortex-Trocart-De-Bom.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Biopsie Hepatique — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Hépatique. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-hepatique-g18-x-100-mm",
+    "name": "Trocard De Biopsie Hepatique G18 X 100 Mm",
+    "rawName": "TROCARD DE BIOPSIE HEPATIQUE G18 X 100 MM",
+    "categorySlug": "trocards-hepatique",
+    "category": "Trocards Biopsie Hépatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://chirurgiemed.ma/wp-content/uploads/2025/02/3-Cortex-Trocart-De-Bom.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Hepatique G18 X 100 Mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Hépatique. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-hepatique-g16-x-120-mm",
+    "name": "Trocard De Biopsie Hepatique G16 X 120 Mm",
+    "rawName": "TROCARD DE BIOPSIE HEPATIQUE G16 X 120 MM",
+    "categorySlug": "trocards-hepatique",
+    "category": "Trocards Biopsie Hépatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.teknimed.com/wp-content/blogs.dir/3/files/2021/03/V_Trocars_MD.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Hepatique G16 X 120 Mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Hépatique. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-bio-feather-coaxial-g14-x100mm",
+    "name": "Trocard Biopsie Semi -automatique Bio-feather Coaxial G14 X100mm",
+    "rawName": "TROCARD BIOPSIE SEMI -AUTOMATIQUE BIO-FEATHER COAXIAL G14 X100MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi -automatique Bio-feather Coaxial G14 X100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-semi-automatique-co-axial",
+    "name": "Trocard Semi Automatique Co Axial",
+    "rawName": "TROCARD SEMI AUTOMATIQUE CO AXIAL",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Semi Automatique Co Axial — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-bio-feather-coaxial-g16x100mm",
+    "name": "Trocard Biopsie Semi -automatique Bio-feather Coaxial G16x100mm",
+    "rawName": "TROCARD BIOPSIE SEMI -AUTOMATIQUE BIO-FEATHER COAXIAL G16X100MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi -automatique Bio-feather Coaxial G16x100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-bio-feather-coaxial-g18x150mm",
+    "name": "Trocard Biopsie Semi -automatique Bio-feather Coaxial G18x150mm",
+    "rawName": "TROCARD BIOPSIE SEMI -AUTOMATIQUE BIO-FEATHER COAXIAL G18X150MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://chirurgiemed.ma/wp-content/uploads/2025/02/3-Aiguille_Pour_Biopsie_Semi_Automatique_Avec_Coaxial.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi -automatique Bio-feather Coaxial G18x150mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-bio-feather-coaxial-g14x150-mm",
+    "name": "Trocard Biopsie Semi-automatique Bio-feather Coaxial G14x150 Mm",
+    "rawName": "TROCARD BIOPSIE SEMI-AUTOMATIQUE BIO-FEATHER COAXIAL G14X150 MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://chirurgiemed.ma/wp-content/uploads/2025/02/3-Aiguille_Pour_Biopsie_Semi_Automatique_Avec_Coaxial.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi-automatique Bio-feather Coaxial G14x150 Mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-bio-feather-coaxial-g16x150-mm",
+    "name": "Trocard Biopsie Semi-automatique Bio-feather Coaxial G16x150 Mm",
+    "rawName": "TROCARD BIOPSIE SEMI-AUTOMATIQUE BIO-FEATHER COAXIAL G16X150 MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi-automatique Bio-feather Coaxial G16x150 Mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-semi-automatique",
+    "name": "Trocard Semi Automatique",
+    "rawName": "TROCARD SEMI AUTOMATIQUE",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Semi Automatique — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-g14-x-100mm",
+    "name": "Trocard Biopsie Semi-automatique G14 X 100mm",
+    "rawName": "TROCARD BIOPSIE SEMI-AUTOMATIQUE G14 X 100MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi-automatique G14 X 100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-g16-x-160mm",
+    "name": "Trocard Biopsie Semi-automatique G16 X 160mm",
+    "rawName": "TROCARD BIOPSIE SEMI-AUTOMATIQUE G16 X 160MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi-automatique G16 X 160mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-g18-x-150mm",
+    "name": "Trocard Biopsie Semi-automatique G18 X 150mm",
+    "rawName": "TROCARD BIOPSIE SEMI-AUTOMATIQUE G18 X 150MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.be/media/catalog/product/cache/5b155edbcf0169fd7cec967d14c80ba5/4/0/40446.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi-automatique G18 X 150mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-biopsie-semi-automatique-g16-x-50mm",
+    "name": "Trocard Biopsie Semi-automatique G16 X 50mm",
+    "rawName": "TROCARD BIOPSIE SEMI-AUTOMATIQUE G16 X 50MM",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Biopsie Semi-automatique G16 X 50mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-bom",
+    "name": "Trocard Bom",
+    "rawName": "TROCARD BOM",
+    "categorySlug": "trocards-bom",
+    "category": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Bom — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Ostéo-Médullaire. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-osteo-meddulaire-g8-x-100mm",
+    "name": "Trocard De Biopsie Osteo Meddulaire G8 X 100mm",
+    "rawName": "TROCARD DE BIOPSIE OSTEO MEDDULAIRE G8 X 100MM",
+    "categorySlug": "trocards-bom",
+    "category": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/HEMAX-600x600.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Osteo Meddulaire G8 X 100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Ostéo-Médullaire. Spécification : G8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-osteo-meddulaire-g9-x-100mm",
+    "name": "Trocard De Biopsie Osteo Meddulaire G9 X 100mm",
+    "rawName": "TROCARD DE BIOPSIE OSTEO MEDDULAIRE G9 X 100MM",
+    "categorySlug": "trocards-bom",
+    "category": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/HEMAX-600x600.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Osteo Meddulaire G9 X 100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Ostéo-Médullaire. Spécification : G9. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-osteo-meddulaire-g11-x-100mm",
+    "name": "Trocard De Biopsie Osteo Meddulaire G11 X 100mm",
+    "rawName": "TROCARD DE BIOPSIE OSTEO MEDDULAIRE G11 X 100MM",
+    "categorySlug": "trocards-bom",
+    "category": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.materielmedical.fr/57631-thickbox_default/trocart-de-biopsie-osteomedullaire-pickup.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Osteo Meddulaire G11 X 100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Ostéo-Médullaire. Spécification : G11. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-osteo-meddulaire-g13-x-150mm",
+    "name": "Trocard De Biopsie Osteo Meddulaire G13 X 150mm",
+    "rawName": "TROCARD DE BIOPSIE OSTEO MEDDULAIRE G13 X 150MM",
+    "categorySlug": "trocards-bom",
+    "category": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://empreintemedicale.com/wp-content/uploads/2022/08/6-768x511.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Osteo Meddulaire G13 X 150mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Ostéo-Médullaire. Spécification : G13. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-de-biopsie-osteo-meddulaire-g11-x-150mm",
+    "name": "Trocard De Biopsie Osteo Meddulaire G11 X 150mm",
+    "rawName": "TROCARD DE BIOPSIE OSTEO MEDDULAIRE G11 X 150MM",
+    "categorySlug": "trocards-bom",
+    "category": "Trocards Biopsie Ostéo-Médullaire",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.materielmedical.fr/57631-thickbox_default/trocart-de-biopsie-osteomedullaire-pickup.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard De Biopsie Osteo Meddulaire G11 X 150mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Biopsie Ostéo-Médullaire. Spécification : G11. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme",
+    "name": "trocard Myelogramme",
+    "rawName": "TROCARD MYELOGRAMME",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "**trocard Myelogramme** — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g14-x-30mm",
+    "name": "Trocard Myelogramme Perfectus G14 X 30mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G14 X 30MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G14 X 30mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g15-x-30mm",
+    "name": "Trocard Myelogramme Perfectus G15 X 30mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G15 X 30MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G15 X 30mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G15. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g16-x-30mm",
+    "name": "Trocard Myelogramme Perfectus G16 X 30mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G16 X 30MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G16 X 30mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g18-x-30-mm",
+    "name": "Trocard Myelogramme Perfectus G18 X 30 Mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G18 X 30 MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G18 X 30 Mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g14-x-50mm",
+    "name": "Trocard Myelogramme Perfectus G14 X 50mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G14 X 50MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G14 X 50mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g15-x-50mm",
+    "name": "Trocard Myelogramme Perfectus G15 X 50mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G15 X 50MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G15 X 50mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G15. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-myelogramme-perfectus-g16-x-50mm",
+    "name": "Trocard Myelogramme Perfectus G16 X 50mm",
+    "rawName": "TROCARD MYELOGRAMME PERFECTUS G16 X 50MM",
+    "categorySlug": "trocards-myelogramme",
+    "category": "Trocards Myélogramme",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/PERFECTUS.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocard Myelogramme Perfectus G16 X 50mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Myélogramme. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocard-automatique",
+    "name": "trocard Automatique",
+    "rawName": "TROCARD AUTOMATIQUE",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/REA-B-B-20150708121120.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "**trocard Automatique** — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "pistolet-biopsie-automatique-medcut-g14x100mm-medax",
+    "name": "Pistolet Biopsie Automatique Medcut G14x100mm Medax",
+    "rawName": "PISTOLET BIOPSIE AUTOMATIQUE MEDCUT G14X100MM MEDAX",
+    "categorySlug": "trocards-auto",
+    "category": "Pistolets Biopsie Automatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/MEDCUT-1-300x300.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Pistolet Biopsie Automatique Medcut G14x100mm Medax — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Pistolets Biopsie Automatique. Spécification : G14. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "pistolet-biopsie-automatique-medcut-g16x200mm-medax",
+    "name": "Pistolet Biopsie Automatique Medcut G16x200mm Medax",
+    "rawName": "PISTOLET BIOPSIE AUTOMATIQUE MEDCUT G16X200MM MEDAX",
+    "categorySlug": "trocards-auto",
+    "category": "Pistolets Biopsie Automatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/MEDCUT-1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Pistolet Biopsie Automatique Medcut G16x200mm Medax — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Pistolets Biopsie Automatique. Spécification : G16. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "pistolet-biopsie-automatique-medcut-g18x200mm-medax",
+    "name": "Pistolet Biopsie Automatique Medcut G18x200mm Medax",
+    "rawName": "PISTOLET BIOPSIE AUTOMATIQUE MEDCUT G18X200MM MEDAX",
+    "categorySlug": "trocards-auto",
+    "category": "Pistolets Biopsie Automatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/MEDCUT-1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Pistolet Biopsie Automatique Medcut G18x200mm Medax — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Pistolets Biopsie Automatique. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "pistolet-biopsie-automatique-medcut-g18x250mm-medax",
+    "name": "Pistolet Biopsie Automatique Medcut G18x250mm Medax",
+    "rawName": "PISTOLET BIOPSIE AUTOMATIQUE MEDCUT G18X250MM MEDAX",
+    "categorySlug": "trocards-auto",
+    "category": "Pistolets Biopsie Automatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/MEDCUT-1-300x300.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Pistolet Biopsie Automatique Medcut G18x250mm Medax — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Pistolets Biopsie Automatique. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguilles-de-chiba",
+    "name": "aiguilles De Chiba",
+    "rawName": "AIGUILLES DE CHIBA",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "**aiguilles De Chiba** — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-chiba-g18-200mm",
+    "name": "Aiguille Chiba G18*200mm",
+    "rawName": "AIGUILLE CHIBA G18*200MM",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Chiba G18*200mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Spécification : G18. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-chiba-g20x100mm",
+    "name": "Aiguille Chiba G20x100mm",
+    "rawName": "AIGUILLE CHIBA G20X100MM",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Chiba G20x100mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Spécification : G20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-chiba-g22x160mm",
+    "name": "Aiguille Chiba G22x160mm",
+    "rawName": "AIGUILLE CHIBA G22X160MM",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Chiba G22x160mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Spécification : G22. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-chiba-g22x250mm",
+    "name": "Aiguille Chiba G22x250mm",
+    "rawName": "AIGUILLE CHIBA G22X250MM",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Chiba G22x250mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Spécification : G22. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-chiba-g22x80mm",
+    "name": "Aiguille Chiba G22x80mm",
+    "rawName": "AIGUILLE CHIBA G22X80MM",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Chiba G22x80mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Spécification : G22. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-chiba-g25-200mm",
+    "name": "Aiguille Chiba G25*200mm",
+    "rawName": "AIGUILLE CHIBA G25*200MM",
+    "categorySlug": "aiguilles-chiba",
+    "category": "Aiguilles de Chiba",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://metzecare.com/cdn/shop/files/aiguilleCHIBA_2048x.png?v=1694506551",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Chiba G25*200mm — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Aiguilles de Chiba. Spécification : G25. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "drap-d-examen-blanc-50-m",
+    "name": "Drap D'examen Blanc 50 M",
+    "rawName": "DRAP D'EXAMEN BLANC 50 M",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.aireesthetique.com/122-thickbox_default/drap-d-examen-gaufre-blanc-50-cm.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Drap D'examen Blanc 50 M — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "drap-d-examen-plastifie-bleu",
+    "name": "Drap D'examen Plastifie Bleu",
+    "rawName": "DRAP D'EXAMEN PLASTIFIE BLEU",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://otmparamed.com/wp-content/uploads/2023/02/a_23c49d40-3820-4225-a3b8-01aa631fccae.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Drap D'examen Plastifie Bleu — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "charlottes-a-u-u-bleues-blanches-s-100u",
+    "name": "Charlottes A U.u Bleues/blanches (s.100u)",
+    "rawName": "CHARLOTTES A U.U BLEUES/BLANCHES (S.100U)",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.gants-epi.com/1141-tm_thickbox_default/charlottes-a-clip-bleues-53cm-non-tissees.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Charlottes A U.u Bleues/blanches (s.100u) — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "calots-a-lacets",
+    "name": "Calots A Lacets",
+    "rawName": "CALOTS A LACETS",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.dispoma.com/wp-content/uploads/2020/06/calot-lacet.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Calots A Lacets — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "surblouse-u-u-sachet-de-10-bleues",
+    "name": "Surblouse U.u (sachet De 10) Bleues",
+    "rawName": "SURBLOUSE U.U (SACHET DE 10) BLEUES",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://m.media-amazon.com/images/I/71bWAuXyq9L._SL1500_.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Surblouse U.u (sachet De 10) Bleues — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "surchaussures-bleues-sachet-de-100",
+    "name": "Surchaussures Bleues (sachet De 100)",
+    "rawName": "SURCHAUSSURES BLEUES (SACHET DE 100)",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.materielmedical.fr/39864-large_default/sur-chaussures-sans-semelles-bleues-sachet-de-100.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Surchaussures Bleues (sachet De 100) — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "pyjamas-jetables-25-g",
+    "name": "Pyjamas Jetables 25 G",
+    "rawName": "PYJAMAS JETABLES 25 G",
+    "categorySlug": "non-tisse",
+    "category": "Non-Tissé (Charlottes, Calots, Surblouses)",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.voussert.fr/Asset/PHOTOS2000/40480.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Pyjamas Jetables 25 G — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Non-Tissé (Charlottes, Calots, Surblouses). Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masques-chirurgicaux-boite-de-50",
+    "name": "Masques Chirurgicaux Boite De 50",
+    "rawName": "MASQUES CHIRURGICAUX BOITE DE 50",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.distrimed.com/images/imagesmulti/104001_2_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masques Chirurgicaux Boite De 50 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masques-de-protection-boite-de-100",
+    "name": "Masques De Protection Boite De 100",
+    "rawName": "MASQUES DE PROTECTION BOITE DE 100",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.cdiscount.com/pdt2/4/0/7/1/700x700/cra3664632027407/rw/crazychic-x100-masques-ffp2-nr-certifie-norme-ce.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masques De Protection Boite De 100 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "masques-ffp2",
+    "name": "Masques Ffp2",
+    "rawName": "MASQUES FFP2",
+    "categorySlug": "masques-protection",
+    "category": "Masques de Protection",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://thefacemaskstore.co.uk/wp-content/uploads/2024/03/1872v-008__56964.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Masques Ffp2 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Masques de Protection. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gel-hydroalcoolique",
+    "name": "Gel Hydroalcoolique",
+    "rawName": "GEL HYDROALCOOLIQUE",
+    "categorySlug": "hygiene-solutions",
+    "category": "Gels & Solutions Hydroalcooliques",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/5b155edbcf0169fd7cec967d14c80ba5/5/4/54915.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gel Hydroalcoolique — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gels & Solutions Hydroalcooliques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "solution-hydroalcoolique",
+    "name": "Solution Hydroalcoolique",
+    "rawName": "SOLUTION HYDROALCOOLIQUE",
+    "categorySlug": "hygiene-solutions",
+    "category": "Gels & Solutions Hydroalcooliques",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://res.cloudinary.com/afdb/image/upload/s--5iHJdFjr--/c_pad,dpr_auto,f_auto,h_500,w_500/v1/afdb-fr/AFD_78689__.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Solution Hydroalcoolique — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gels & Solutions Hydroalcooliques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "alcool-70",
+    "name": "Alcool 70 %",
+    "rawName": "ALCOOL 70 %",
+    "categorySlug": "hygiene-solutions",
+    "category": "Gels & Solutions Hydroalcooliques",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://i5.walmartimages.com/seo/Epic-Medical-Supply-Isopropyl-Rubbing-Alcohol-70-USP-32-oz-Bottle-Multipurpose-First-Aid-Antiseptic-for-Minor-Wounds-Cuts-and-Scrapes_c715deaf-a367-4097-b696-1effce071b13.102e6af55e22af2055d9e25148815c0a.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Alcool 70 % — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gels & Solutions Hydroalcooliques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "alcool-92",
+    "name": "Alcool 92 %",
+    "rawName": "ALCOOL 92 %",
+    "categorySlug": "hygiene-solutions",
+    "category": "Gels & Solutions Hydroalcooliques",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://odontohaus.com.br/wp-content/uploads/2025/06/Alcool-TUPI-928%C2%B0.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Alcool 92 % — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gels & Solutions Hydroalcooliques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "alcool-96",
+    "name": "Alcool 96 %",
+    "rawName": "ALCOOL 96 %",
+    "categorySlug": "hygiene-solutions",
+    "category": "Gels & Solutions Hydroalcooliques",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://empreintemedicale.com/wp-content/uploads/2022/07/000024.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Alcool 96 % — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gels & Solutions Hydroalcooliques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaine-de-sterilisation-10-200",
+    "name": "Gaine De Sterilisation 10*200",
+    "rawName": "GAINE DE STERILISATION 10*200",
+    "categorySlug": "gaines-sterilisation",
+    "category": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "image": "https://www.capvital.fr/media/catalog/product/g/a/gaine-sterilisation-100x200-bte4-2015104404-min.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaine De Sterilisation 10*200 — produit professionnel de la gamme Stérilisation, sous-catégorie Gaines de Stérilisation. Spécification : N 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaine-de-sterilisation-15-200",
+    "name": "Gaine De Sterilisation 15*200",
+    "rawName": "GAINE DE STERILISATION 15*200",
+    "categorySlug": "gaines-sterilisation",
+    "category": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "image": "https://www.gacd.fr/media/catalog/product/cache/49e5be8eafa5c812af04e3ff0daeb03d/1/0/104-740_new.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaine De Sterilisation 15*200 — produit professionnel de la gamme Stérilisation, sous-catégorie Gaines de Stérilisation. Spécification : N 15. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaine-de-sterilisation-20-200",
+    "name": "Gaine De Sterilisation 20*200",
+    "rawName": "GAINE DE STERILISATION 20*200",
+    "categorySlug": "gaines-sterilisation",
+    "category": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "image": "https://www.arcade-dentaire.com/media/catalog/product/877-0515/image_1/877-0515.jpg?width=700&height=700&store=arcade_fr&image-type=image",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaine De Sterilisation 20*200 — produit professionnel de la gamme Stérilisation, sous-catégorie Gaines de Stérilisation. Spécification : N 20. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaine-de-sterilisation-25-200",
+    "name": "Gaine De Sterilisation 25*200",
+    "rawName": "GAINE DE STERILISATION 25*200",
+    "categorySlug": "gaines-sterilisation",
+    "category": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "image": "https://www.plateformeexportmedical.com/5140-large_default/gaine-de-sterilisation-autoclave-larg-25-cm-rouleau-de-200-metres.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaine De Sterilisation 25*200 — produit professionnel de la gamme Stérilisation, sous-catégorie Gaines de Stérilisation. Spécification : N 25. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaine-de-sterilisation-30-200",
+    "name": "Gaine De Sterilisation 30*200",
+    "rawName": "GAINE DE STERILISATION 30*200",
+    "categorySlug": "gaines-sterilisation",
+    "category": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "image": "https://www.megadental.fr/media/catalog/product/956-3168/image_1/rouleau-sterilisation-30cmx200m.JPG?width=265&height=265&store=default&image-type=image",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaine De Sterilisation 30*200 — produit professionnel de la gamme Stérilisation, sous-catégorie Gaines de Stérilisation. Spécification : N 30. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaine-de-sterilisation-40-200",
+    "name": "Gaine De Sterilisation 40*200",
+    "rawName": "GAINE DE STERILISATION 40*200",
+    "categorySlug": "gaines-sterilisation",
+    "category": "Gaines de Stérilisation",
+    "specialtySlug": "sterilisation",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/637f41413a07ff6c6f0585741a6b4607/g/a/gaine_de_st_rilisation_plate_10_cm_x_200_m.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaine De Sterilisation 40*200 — produit professionnel de la gamme Stérilisation, sous-catégorie Gaines de Stérilisation. Spécification : N 40. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "ruban-temoin-autoclave",
+    "name": "Ruban Temoin Autoclave",
+    "rawName": "RUBAN TEMOIN AUTOCLAVE",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
+    "image": "https://cdn-01.media-brady.com/store/sefr/media/catalog/product/cache/17/image/85e4522595efc69f496374d01ef2bf13/1563983584/s/e/sefr_7895_01_std.lang.all.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Ruban Temoin Autoclave — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "teste-de-bowie-dick",
+    "name": "Teste De Bowie Dick",
+    "rawName": "TESTE DE BOWIE DICK",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
+    "image": "https://medizone.ro/cdn/shop/files/test-bowie-dick_490x@2x.progressive.jpg?v=1730616559",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Teste De Bowie Dick — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "integrateur-de-sterilisation",
+    "name": "Integrateur De Sterilisation",
+    "rawName": "INTEGRATEUR DE STERILISATION",
+    "categorySlug": "indicateurs-sterilisation",
+    "category": "Indicateurs & Tests",
+    "specialtySlug": "sterilisation",
+    "image": "https://haiermedical-en.oss-cn-hongkong.aliyuncs.com/upload/asset/20240607/B%20Sterilization%206.07.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Integrateur De Sterilisation — produit professionnel de la gamme Stérilisation, sous-catégorie Indicateurs & Tests. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-sterile-18-g-x-1-x-1-2-bte-de100pc",
+    "name": "Aiguille Sterile 18 G X 1 X 1/2\"(bte De100pc)",
+    "rawName": "AIGUILLE STERILE 18 G X 1 X 1/2\"(BTE DE100PC)",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AIGUILLE-SPINALE-PONCTION-LOMBAIRE-G18-ROSE-20151210175719.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Sterile 18 G X 1 X 1/2\"(bte De100pc) — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Spécification : 1/2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-sterile-21g-x-1-x-1-2-bte-de-100ps",
+    "name": "Aiguille Sterile 21g X 1 X 1/2\"(bte De 100ps)",
+    "rawName": "AIGUILLE STERILE 21G X 1 X 1/2\"(BTE DE 100PS)",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://www.gpmedline.com/cdn/shop/products/gp-medline-syringe-2N21G.jpg?v=1669615427&width=1946",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Sterile 21g X 1 X 1/2\"(bte De 100ps) — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Spécification : 1/2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-sterile25g-x-5-8-bte-de-100pcs",
+    "name": "Aiguille Sterile25g X 5/8\"(bte De 100pcs)",
+    "rawName": "AIGUILLE STERILE25G X 5/8\"(BTE DE 100PCS)",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AIGUILLE-SPINALE-PONCTION-LOMBAIRE-G18-ROSE-20151210175719.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Sterile25g X 5/8\"(bte De 100pcs) — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Spécification : 5/8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-sterile27g-x-5-8-bte-de-100ps",
+    "name": "Aiguille Sterile27g X 5/8\"(bte De 100ps)",
+    "rawName": "AIGUILLE STERILE27G X 5/8\"(BTE DE 100PS)",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/AIGUILLE-SPINALE-PONCTION-LOMBAIRE-G18-ROSE-20151210175719.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Sterile27g X 5/8\"(bte De 100ps) — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Spécification : 5/8. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aiguille-sterile-30g-x-1-2-bte-de-100ps",
+    "name": "Aiguille Sterile 30g X 1/2 \"(bte De 100ps)",
+    "rawName": "AIGUILLE STERILE 30G X 1/2 \"(BTE DE 100PS)",
+    "categorySlug": "aiguilles-steriles",
+    "category": "Aiguilles Stériles",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://cdn.redcare-pharmacie.fr/images/BE0/060/530/3/BE00605303-p13.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aiguille Sterile 30g X 1/2 \"(bte De 100ps) — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Aiguilles Stériles. Spécification : 1/2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-1cc-25g",
+    "name": "Seringue 1cc 25g",
+    "rawName": "SERINGUE 1CC 25G",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://1stneedsmedical.com/wp-content/uploads/2023/01/f62znm7qzhsp9ddnq3cw-2.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 1cc 25g — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 1CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-2-5-cc",
+    "name": "Seringue 2,5 Cc",
+    "rawName": "SERINGUE 2,5 CC",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://imazone.dz/uploads/products/daa1312addfb9362aada8485bcc04596.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 2,5 Cc — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 5 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-5cc-21g",
+    "name": "Seringue 5cc 21g",
+    "rawName": "SERINGUE 5CC 21G",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://cdn11.bigcommerce.com/s-5t8r4xtx7v/images/stencil/1280x1280/products/6052/9714/2023-05-12_15__64834.1683891768.png?c=1",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 5cc 21g — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 5CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-10cc-21g",
+    "name": "Seringue 10cc 21g",
+    "rawName": "SERINGUE 10CC 21G",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://www.beydounmedical.com/wp-content/uploads/2025/10/image43.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 10cc 21g — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 10CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-10cc-18g",
+    "name": "Seringue 10cc 18g",
+    "rawName": "SERINGUE 10CC 18G",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://4mdmedical.com/wp-content/uploads/2024/01/EXEL26257.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 10cc 18g — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 10CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-20cc-21g",
+    "name": "Seringue 20cc 21g",
+    "rawName": "SERINGUE 20CC 21G",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://gcaremedics.com/cdn/shop/files/Syringe-20CC-21Gx1-1_2.webp?v=1734643996&width=1946",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 20cc 21g — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 20CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-50-cc-a-vis",
+    "name": "Seringue 50 Cc A Vis",
+    "rawName": "SERINGUE 50 CC A VIS",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://rwmedical.ca/cdn/shop/products/3159715188.png?v=1698696973&width=768",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 50 Cc A Vis — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 50 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-60-cc-a-gavage",
+    "name": "Seringue 60 Cc A Gavage",
+    "rawName": "SERINGUE 60 CC A GAVAGE",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://unimed.ma/wp-content/uploads/2025/07/seringue-gavage.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 60 Cc A Gavage — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 60 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-2-5-cc-rr",
+    "name": "Seringue 2,5 Cc Rr",
+    "rawName": "SERINGUE 2,5 CC RR",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://beautymall.ma/wp-content/uploads/2024/01/RR-seringue-2.5ml.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 2,5 Cc Rr — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 5 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-5cc-rr",
+    "name": "Seringue 5cc Rr",
+    "rawName": "SERINGUE 5CC RR",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://beautymall.ma/wp-content/uploads/RR-seringue-2.5ml.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 5cc Rr — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 5CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-10cc-rr",
+    "name": "Seringue 10cc Rr",
+    "rawName": "SERINGUE 10CC RR",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://beautymall.ma/wp-content/uploads/2024/01/RR-seringue-10ml.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 10cc Rr — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 10CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-20cc-rr",
+    "name": "Seringue 20cc Rr",
+    "rawName": "SERINGUE 20CC RR",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://beautymall.ma/wp-content/uploads/RR-seringue-20ml.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 20cc Rr — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 20CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-50-cc-a-vis-rr",
+    "name": "Seringue 50 Cc A Vis Rr",
+    "rawName": "SERINGUE 50 CC A VIS RR",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://rwmedical.ca/cdn/shop/products/3159715188.png?v=1698696973&width=768",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 50 Cc A Vis Rr — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 50 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-60-cc-a-gavage-rr",
+    "name": "Seringue 60 Cc A Gavage Rr",
+    "rawName": "SERINGUE 60 CC A GAVAGE RR",
+    "categorySlug": "seringues",
+    "category": "Seringues",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://unimed.ma/wp-content/uploads/2025/07/seringue-gavage.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 60 Cc A Gavage Rr — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues. Spécification : 60 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-1cc-insuline-30g",
+    "name": "Seringue 1cc Insuline 30g",
+    "rawName": "SERINGUE 1CC INSULINE 30G",
+    "categorySlug": "seringues-insuline",
+    "category": "Seringues à Insuline",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://www.saveritemedical.com/cdn/shop/products/care-touch-u-100-insulin-syringes-30g-516-8mm-1cc-diabetes-caretouch-481912.webp?v=1657746051&width=1214",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 1cc Insuline 30g — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues à Insuline. Spécification : 1CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "seringue-0-5-cc-insuline",
+    "name": "Seringue 0,5 Cc Insuline",
+    "rawName": "SERINGUE 0,5 CC INSULINE",
+    "categorySlug": "seringues-insuline",
+    "category": "Seringues à Insuline",
+    "specialtySlug": "aiguilles-seringues",
+    "image": "https://www.mcguffmedical.com/content/images/thumbs/0010662_05cc-insulin-syringe-29g-x-12-safety-bd-safetyglide-100box.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Seringue 0,5 Cc Insuline — produit professionnel de la gamme Aiguilles & Seringues, sous-catégorie Seringues à Insuline. Spécification : 5 CC. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gants-latex-s-m-l",
+    "name": "Gants Latex S/ M / L",
+    "rawName": "GANTS LATEX S/ M / L",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.eloi-medical.com/5493-thickbox_default/gants-d-examen-en-latex-non-poudres-sterile-taille-sml-eurotex.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gants Latex S/ M / L — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gants-nitriles-s-m-l",
+    "name": "Gants Nitriles S/ M / L",
+    "rawName": "GANTS NITRILES S/ M / L",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.pmd.ma/114-large_default/gants-d-examen-nitrile-s-m-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gants Nitriles S/ M / L — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gant-steriles-6-6-5-7-7-5-8",
+    "name": "Gant Steriles 6/ 6,5/ 7/ 7,5 / 8",
+    "rawName": "GANT STERILES 6/ 6,5/ 7/ 7,5 / 8",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/NON-POUDREE-20150720104658.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gant Steriles 6/ 6,5/ 7/ 7,5 / 8 — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "doigtier-2-doigts-sachet-de-100unites",
+    "name": "Doigtier 2 Doigts \"sachet De 100unités\"",
+    "rawName": "DOIGTIER 2 DOIGTS \"SACHET DE 100UNITÉS\"",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.ld-medical.fr/7310-large_default/doigtier-latex.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Doigtier 2 Doigts \"sachet De 100unités\" — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "doigtier-1-doigt",
+    "name": "Doigtier 1 Doigt",
+    "rawName": "DOIGTIER 1 DOIGT",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://medika-france.com/114-large_default/doigtier-1-doigt-roule-latex.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Doigtier 1 Doigt — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "doigtier-5-doigts",
+    "name": "Doigtier 5 Doigts",
+    "rawName": "DOIGTIER 5 DOIGTS",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.medisafe.fr/media/cache/medisafe_product_extra_large_thumbnail/product/854-image-2-doigtier-latex.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Doigtier 5 Doigts — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gaze-hydrophile",
+    "name": "Gaze Hydrophile",
+    "rawName": "GAZE HYDROPHILE",
+    "categorySlug": "gants",
+    "category": "Gants",
+    "specialtySlug": "protection-hygiene",
+    "image": "https://www.pharmacie-du-centre-albert.fr/media/finish/img/normal/98/3401076513505-urgo-compresses-steriles-gaze-10-x-10-cm-bte-50-gaze-hydrophile-pur-coton-10-x-10-cm-sachet-de-2.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gaze Hydrophile — produit professionnel de la gamme Protection & Hygiène, sous-catégorie Gants. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clip-rouge",
+    "name": "Clip Rouge",
+    "rawName": "CLIP ROUGE",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://laboutiquedesinfirmieres.com/cdn/shop/products/garrot_clip_rouge_1200x.jpg?v=1597058515",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clip Rouge — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clip-doree",
+    "name": "Clip Doree",
+    "rawName": "CLIP DOREE",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.confiancemedical.com/wp-content/uploads/2025/03/vitry-prestige-inox-doree-pince-a-epiler.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clip Doree — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clip-violet",
+    "name": "Clip Violet",
+    "rawName": "CLIP VIOLET",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "image": "http://5.imimg.com/data5/SELLER/Default/2023/3/293549022/WB/PR/FP/3979851/hem-o-lok-clip-hemolock-weck-teleflexx-1000x1000.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clip Violet — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clip-jaune",
+    "name": "Clip Jaune",
+    "rawName": "CLIP JAUNE",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://capmed-boutique.fr/cdn/shop/files/garrot-enfant-motifs-jaune-capmed-materiel-medical-instrumentation-garrots-clip-reutilisable-automatique_1024x.jpg?v=1706602198",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clip Jaune — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clip-vert",
+    "name": "Clip Vert",
+    "rawName": "CLIP VERT",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://laboutiquedesinfirmieres.com/cdn/shop/products/garrot_clip_vert_1200x.jpg?v=1597058515",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clip Vert — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "lame-bistouri-paramont",
+    "name": "Lame Bistouri Paramont",
+    "rawName": "LAME BISTOURI PARAMONT",
+    "categorySlug": "lames-bistouri",
+    "category": "Lames de Bistouri",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.dispoma.com/wp-content/uploads/2018/09/PARAMOUNT-22-1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Lame Bistouri Paramont — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Lames de Bistouri. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "lame-bistouri-kiato",
+    "name": "Lame Bistouri Kiato",
+    "rawName": "LAME BISTOURI KIATO",
+    "categorySlug": "lames-bistouri",
+    "category": "Lames de Bistouri",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.podologic.ca/cdn/shop/products/Lameskiato_10_600x600.jpg?v=1660168766",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Lame Bistouri Kiato — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Lames de Bistouri. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-6-11-duzey",
+    "name": "Plaque A Hernie 6*11 Duzey",
+    "rawName": "PLAQUE A HERNIE 6*11 DUZEY",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://images.prom.ua/2181520882_w640_h640_citka-hirurgichna-dlya.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 6*11 Duzey — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-15-15-duzey",
+    "name": "Plaque A Hernie 15*15 Duzey",
+    "rawName": "PLAQUE A HERNIE 15*15 DUZEY",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.pmd.ma/326-large_default/plaque-hernie-1515.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 15*15 Duzey — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-30-30-duzey",
+    "name": "Plaque A Hernie 30*30 Duzey",
+    "rawName": "PLAQUE A HERNIE 30*30 DUZEY",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.pmd.ma/324-large_default/plaque-hernie-3030.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 30*30 Duzey — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-15-30-duzey",
+    "name": "Plaque A Hernie 15*30 Duzey",
+    "rawName": "PLAQUE A HERNIE 15*30 DUZEY",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://empreintemedicale.com/wp-content/uploads/2022/08/3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 15*30 Duzey — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-13-9-duzey",
+    "name": "Plaque A Hernie 13*9 Duzey",
+    "rawName": "PLAQUE A HERNIE 13*9 DUZEY",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://empreintemedicale.com/wp-content/uploads/2022/08/3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 13*9 Duzey — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-de-masse-jetable",
+    "name": "Plaque De Masse Jetable",
+    "rawName": "PLAQUE DE MASSE JETABLE",
+    "categorySlug": "agrafeuses",
+    "category": "Agrafeuses Chirurgicales",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/10/PLAQUE-DE-MASSE-JETABLE-1-1024x1024.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque De Masse Jetable — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Agrafeuses Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-4-0-17mm-1-2-rond-single-75-cm-vicryl",
+    "name": "Glikolak 4/0 17mm 1/2 Rond Single 75 Cm (vicryl)",
+    "rawName": "GLIKOLAK 4/0 17MM 1/2 ROND SINGLE 75 CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://www.medisave.co.uk/cdn/shop/products/img_8636_-_edit_1.jpg?v=1679924773&width=1445",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 4/0 17mm 1/2 Rond Single 75 Cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 4/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-3-0-17mm-1-2-rond-single-75-cm-vicryl",
+    "name": "Glikolak 3/0 17mm 1/2 Rond Single 75 Cm (vicryl)",
+    "rawName": "GLIKOLAK 3/0 17MM 1/2 ROND SINGLE 75 CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://cdn.shopify.com/s/files/1/0086/2355/4640/products/W9114_1024x.jpg?v=1593055761",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 3/0 17mm 1/2 Rond Single 75 Cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 3/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-1-22mm-1-2-round-single-75cm-vicryl",
+    "name": "Glikolak 1 22mm 1/2 Round Single 75cm(vicryl)",
+    "rawName": "GLIKOLAK 1 22MM 1/2 ROUND SINGLE 75CM(VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://k2pharmacy.ph/cdn/shop/products/Ethicon_3-0Vicryl_75cm3.jpg?v=1671038322",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 1 22mm 1/2 Round Single 75cm(vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 22MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "monoprolen-2-0-25mm-1-2-round-single-75cm-prolen",
+    "name": "Monoprolen 2/0 25mm 1/2 Round Single 75cm(prolen)",
+    "rawName": "MONOPROLEN 2/0 25MM 1/2 ROUND SINGLE 75CM(PROLEN)",
+    "categorySlug": "sutures-prolene",
+    "category": "Prolène (Non-Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://cdn.shopify.com/s/files/1/0086/2355/4640/products/W295_1600x.jpg?v=1592975775",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Monoprolen 2/0 25mm 1/2 Round Single 75cm(prolen) — produit professionnel de la gamme Fils de Suture, sous-catégorie Prolène (Non-Résorbable). Spécification : N 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-5-0-12-mm-3-8-cut-edge-45cm-vicryl",
+    "name": "Glikolak 5/0 12 Mm 3/8 Cut Edge 45cm(vicryl)",
+    "rawName": "GLIKOLAK 5/0 12 MM 3/8 CUT EDGE 45CM(VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://platincdn.com/2899/pictures/GL2206.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 5/0 12 Mm 3/8 Cut Edge 45cm(vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 5/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-4-0-16mm-1-2cut-edge-75cm-vicryl",
+    "name": "Glikolak 4/0 16mm 1/2cut Edge 75cm (vicryl)",
+    "rawName": "GLIKOLAK 4/0 16MM 1/2CUT EDGE 75CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://www.trycare.co.uk/images/ww/product/W9918.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 4/0 16mm 1/2cut Edge 75cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 4/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-4-0-13mm-3-8-cut-edge-75cm-vicryl",
+    "name": "Glikolak 4/0 13mm 3/8 Cut Edge 75cm (vicryl)",
+    "rawName": "GLIKOLAK 4/0 13MM 3/8 CUT EDGE 75CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://henryschein.com.au/images/ProductImages/JJ-VCP494G_2.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 4/0 13mm 3/8 Cut Edge 75cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 4/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-0-30mm-3-8-cut-edge-75cm-vicryl",
+    "name": "Glikolak 0 30mm 3/8 Cut Edge 75cm (vicryl)",
+    "rawName": "GLIKOLAK 0 30MM 3/8 CUT EDGE 75CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://inovet.eu/product/image/mediumlarge/t002346_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 0 30mm 3/8 Cut Edge 75cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 30MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-0-250-cm-bobine-vicryl",
+    "name": "Glikolak 0 250 Cm Bobine (vicryl)",
+    "rawName": "GLIKOLAK 0 250 CM BOBINE (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://dmsveterinary.com/wp-content/uploads/2018/02/w9020.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 0 250 Cm Bobine (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 250 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "monamid-0-25mm-3-8-cut-edge-75cm-nylon",
+    "name": "Monamid 0 25mm 3/8 Cut Edge 75cm(nylon)",
+    "rawName": "MONAMID 0 25MM 3/8 CUT EDGE 75CM(NYLON)",
+    "categorySlug": "sutures-nylon",
+    "category": "Nylon (Monofilament)",
+    "specialtySlug": "sutures",
+    "image": "https://platincdn.com/2899/pictures/MA2541.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Monamid 0 25mm 3/8 Cut Edge 75cm(nylon) — produit professionnel de la gamme Fils de Suture, sous-catégorie Nylon (Monofilament). Spécification : 25MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-2-26-mm-1-2-round-single-75-cm-vicryl",
+    "name": "Glikolak 2 26 Mm 1/2 Round Single 75 Cm(vicryl)",
+    "rawName": "GLIKOLAK 2 26 MM 1/2 ROUND SINGLE 75 CM(VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://cdn.shopify.com/s/files/1/0086/2355/4640/products/W9121_1024x.jpg?v=1593079328",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 2 26 Mm 1/2 Round Single 75 Cm(vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 26 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "fastlak-3-0-19mm-3-8-cut-edge-75-cm-rapid",
+    "name": "Fastlak 3/0 19mm 3/8 Cut Edge 75 Cm (rapid)",
+    "rawName": "FASTLAK 3/0 19MM 3/8 CUT EDGE 75 CM (RAPID)",
+    "categorySlug": "sutures-rapid",
+    "category": "Rapid (Résorption Rapide)",
+    "specialtySlug": "sutures",
+    "image": "https://dental-public-images.s3.amazonaws.com/base-products/rc-upload-1686261782954-2.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Fastlak 3/0 19mm 3/8 Cut Edge 75 Cm (rapid) — produit professionnel de la gamme Fils de Suture, sous-catégorie Rapid (Résorption Rapide). Spécification : 3/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-3-0-24mm-3-8-cut-edge-75cm-vicryl",
+    "name": "Glikolak 3/0 24mm 3/8 Cut Edge 75cm (vicryl)",
+    "rawName": "GLIKOLAK 3/0 24MM 3/8 CUT EDGE 75CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://www.medica100.com/images/virtuemart/product/26410/e_26410_8.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 3/0 24mm 3/8 Cut Edge 75cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 3/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "glikolak-2-0-250cm-vicryl",
+    "name": "Glikolak 2/0 250cm (vicryl)",
+    "rawName": "GLIKOLAK 2/0 250CM (VICRYL)",
+    "categorySlug": "sutures-vicryl",
+    "category": "Vicryl (Résorbable)",
+    "specialtySlug": "sutures",
+    "image": "https://eclazon.ma/wp-content/uploads/2025/10/Vicryl-2-0-Rapide.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Glikolak 2/0 250cm (vicryl) — produit professionnel de la gamme Fils de Suture, sous-catégorie Vicryl (Résorbable). Spécification : 2/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "monamid-4-0-19-mm-3-8-cut-edge-75cm-nylon",
+    "name": "Monamid 4/0 19 Mm 3/8 Cut Edge 75cm(nylon)",
+    "rawName": "MONAMID 4/0 19 MM 3/8 CUT EDGE 75CM(NYLON)",
+    "categorySlug": "sutures-nylon",
+    "category": "Nylon (Monofilament)",
+    "specialtySlug": "sutures",
+    "image": "https://platincdn.com/2899/pictures/MA2541.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Monamid 4/0 19 Mm 3/8 Cut Edge 75cm(nylon) — produit professionnel de la gamme Fils de Suture, sous-catégorie Nylon (Monofilament). Spécification : 4/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "monamid-3-0-19mm-3-8-cut-edge-75cm-nylon",
+    "name": "Monamid 3/0 19mm 3/8 Cut Edge 75cm( Nylon)",
+    "rawName": "MONAMID 3/0 19MM 3/8 CUT EDGE 75CM( NYLON)",
+    "categorySlug": "sutures-nylon",
+    "category": "Nylon (Monofilament)",
+    "specialtySlug": "sutures",
+    "image": "https://www.dentsuture.com/wp-content/uploads/2021/03/MA3111-Monamid-2.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Monamid 3/0 19mm 3/8 Cut Edge 75cm( Nylon) — produit professionnel de la gamme Fils de Suture, sous-catégorie Nylon (Monofilament). Spécification : 3/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "monamid-1-25mm-3-8-cut-edge-75-cm-nylon",
+    "name": "Monamid 1 25mm 3/8 Cut Edge 75 Cm ( Nylon)",
+    "rawName": "MONAMID 1 25MM 3/8 CUT EDGE 75 CM ( NYLON)",
+    "categorySlug": "sutures-nylon",
+    "category": "Nylon (Monofilament)",
+    "specialtySlug": "sutures",
+    "image": "https://www.boztibbi.com/wp-content/uploads/2018/07/monamid-emilemeyen-cerrahi-ameliyat-ipli%C4%9Fi-s%C3%BCt%C3%BCr-non-absorbable-surgical-suture-boz-t%C4%B1bbi-a%C3%A7%C4%B1k-mekik.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Monamid 1 25mm 3/8 Cut Edge 75 Cm ( Nylon) — produit professionnel de la gamme Fils de Suture, sous-catégorie Nylon (Monofilament). Spécification : 25MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "silk-3-0-30-mm-1-2-cut-egde-75-cm-soie",
+    "name": "Silk 3/0 30 Mm 1/2 Cut Egde 75 Cm (soie)",
+    "rawName": "SILK 3/0 30 MM 1/2 CUT EGDE 75 CM (SOIE)",
+    "categorySlug": "sutures-soie",
+    "category": "Soie",
+    "specialtySlug": "sutures",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2024/05/steri-strip-3M.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Silk 3/0 30 Mm 1/2 Cut Egde 75 Cm (soie) — produit professionnel de la gamme Fils de Suture, sous-catégorie Soie. Spécification : 3/0. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-resine-5cm",
+    "name": "Bande De Resine 5cm",
+    "rawName": "BANDE DE RESINE 5CM",
+    "categorySlug": "bandes-resine",
+    "category": "Bandes de Résine",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.distrimed.com/images/imagesmulti/880341_1_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Resine 5cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Résine. Spécification : 5CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-resine-7-5cm",
+    "name": "Bande De Resine 7,5cm",
+    "rawName": "BANDE DE RESINE 7,5CM",
+    "categorySlug": "bandes-resine",
+    "category": "Bandes de Résine",
+    "specialtySlug": "traumatologie",
+    "image": "https://img.newpharma.net/images/products/fr/500/3m-scotchcast-plus-bande-de-resine-rouge-7-5cm-x-3-6m-piece-1-82003r.2003.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Resine 7,5cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Résine. Spécification : 5CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-resine-10cm",
+    "name": "Bande De Resine 10cm",
+    "rawName": "BANDE DE RESINE 10CM",
+    "categorySlug": "bandes-resine",
+    "category": "Bandes de Résine",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.distrimed.com/images/imagesmulti/880261_6_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Resine 10cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Résine. Spécification : 10CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-resine-12-5cm",
+    "name": "Bande De Resine 12,5cm",
+    "rawName": "BANDE DE RESINE 12,5CM",
+    "categorySlug": "bandes-resine",
+    "category": "Bandes de Résine",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.plateformeexportmedical.com/6238-medium_default/bande-de-resine-delta-lite-plus-blanc-3-60m-x-12-5cm.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Resine 12,5cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Résine. Spécification : 5CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "jersey-25-x-10cm-biege",
+    "name": "Jersey 25 X 10cm Biege",
+    "rawName": "JERSEY 25 X 10CM BIEGE",
+    "categorySlug": "jersey",
+    "category": "Jersey",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.medisave.co.uk/cdn/shop/products/header_paddings_stockinettes.jpg?v=1680581183&width=1946",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Jersey 25 X 10cm Biege — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Jersey. Spécification : 10CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "jersey-25-x-15-cm-biege",
+    "name": "Jersey 25 X 15 Cm Biege",
+    "rawName": "JERSEY 25 X 15 CM BIEGE",
+    "categorySlug": "jersey",
+    "category": "Jersey",
+    "specialtySlug": "traumatologie",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/JR04X-20150717112111.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Jersey 25 X 15 Cm Biege — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Jersey. Spécification : 15 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "jersey-25-x-20cm-biege",
+    "name": "Jersey 25 X 20cm Biege",
+    "rawName": "JERSEY 25 X 20CM BIEGE",
+    "categorySlug": "jersey",
+    "category": "Jersey",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.cdnaws.com/i/spormedikal2/ZW3D2Lqi2qQZW3D2QvGYHPsSdwLZW3D2/images/urunler/61e134d2e8fd1-48673-2.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Jersey 25 X 20cm Biege — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Jersey. Spécification : 20CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-protection-5-x-2-7",
+    "name": "Bande De Protection 5 X 2,7",
+    "rawName": "BANDE DE PROTECTION 5 X 2,7",
+    "categorySlug": "bandes-protection",
+    "category": "Bandes de Protection",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.distrimed.com/images/imagesmulti/100971_4_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Protection 5 X 2,7 — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Protection. Spécification : N 5. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-protection-7-5-x-2-7",
+    "name": "Bande De Protection 7,5 X 2,7",
+    "rawName": "BANDE DE PROTECTION 7,5 X 2,7",
+    "categorySlug": "bandes-protection",
+    "category": "Bandes de Protection",
+    "specialtySlug": "traumatologie",
+    "image": "https://locamed.ma/wp-content/uploads/2018/05/bande-1024x773.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Protection 7,5 X 2,7 — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Protection. Spécification : N 7. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-protection-10-x-2-7",
+    "name": "Bande De Protection 10 X 2,7",
+    "rawName": "BANDE DE PROTECTION 10 X 2,7",
+    "categorySlug": "bandes-protection",
+    "category": "Bandes de Protection",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.distrimed.com/images/imagesmulti/100971_4_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Protection 10 X 2,7 — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Protection. Spécification : N 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bande-de-protection-15-x-2-7",
+    "name": "Bande De Protection 15 X 2,7",
+    "rawName": "BANDE DE PROTECTION 15 X 2,7",
+    "categorySlug": "bandes-protection",
+    "category": "Bandes de Protection",
+    "specialtySlug": "traumatologie",
+    "image": "https://locamed.ma/wp-content/uploads/2018/05/bande-1024x773.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bande De Protection 15 X 2,7 — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Bandes de Protection. Spécification : N 15. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tensoplast-6-x-2-5-cm",
+    "name": "Tensoplast 6 X 2,5 Cm",
+    "rawName": "TENSOPLAST 6 X 2,5 CM",
+    "categorySlug": "tensoplast",
+    "category": "Tensoplast",
+    "specialtySlug": "traumatologie",
+    "image": "https://cdn.sport-orthese.com/img/prod/3000/14640/bande-adhesive-elastique-tensoplast-6-cm-x-25-m-hb.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tensoplast 6 X 2,5 Cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Tensoplast. Spécification : 5 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tensoplast-8-x-2-5-cm",
+    "name": "Tensoplast 8 X 2,5 Cm",
+    "rawName": "TENSOPLAST 8 X 2,5 CM",
+    "categorySlug": "tensoplast",
+    "category": "Tensoplast",
+    "specialtySlug": "traumatologie",
+    "image": "https://gn-para.com/wp-content/uploads/2025/08/Good-News-23.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tensoplast 8 X 2,5 Cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Tensoplast. Spécification : 5 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tensoplast-10-x-2-5-cm",
+    "name": "Tensoplast 10 X 2,5 Cm",
+    "rawName": "TENSOPLAST 10 X 2,5 CM",
+    "categorySlug": "tensoplast",
+    "category": "Tensoplast",
+    "specialtySlug": "traumatologie",
+    "image": "https://www.unodis.com/images/imagecache/250x250/png/TENSOPLAST-BANDE-ADHESIVE-ELASTIQUE-10-cm-LE-ROULEAU.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tensoplast 10 X 2,5 Cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Tensoplast. Spécification : 5 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tensoplast-15-x-2-5-cm",
+    "name": "Tensoplast 15 X 2,5 Cm",
+    "rawName": "TENSOPLAST 15 X 2,5 CM",
+    "categorySlug": "tensoplast",
+    "category": "Tensoplast",
+    "specialtySlug": "traumatologie",
+    "image": "https://cdn1.costatic.com/img/product/400/62f2841619fbf/bsn-medical-tensoplast-p47610.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tensoplast 15 X 2,5 Cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Tensoplast. Spécification : 5 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "tensoplast-20-x-2-5-cm",
+    "name": "Tensoplast 20 X 2,5 Cm",
+    "rawName": "TENSOPLAST 20 X 2,5 CM",
+    "categorySlug": "tensoplast",
+    "category": "Tensoplast",
+    "specialtySlug": "traumatologie",
+    "image": "https://gn-para.com/wp-content/uploads/2025/08/Good-News-25.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Tensoplast 20 X 2,5 Cm — produit professionnel de la gamme Traumatologie & Plâtrerie, sous-catégorie Tensoplast. Spécification : 5 CM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "fuji-film-20-25",
+    "name": "Fuji Film 20*25",
+    "rawName": "FUJI FILM 20*25",
+    "categorySlug": "films-radio",
+    "category": "Films Radiologiques",
+    "specialtySlug": "radiologie",
+    "image": "https://globaltrade31.com/wp-content/uploads/2025/02/Fujifilm-medical-x-ray-film-DI-HL-format-20x25-cm-blue-base-ref.-47410.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Fuji Film 20*25 — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Films Radiologiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "fuji-film-25-30",
+    "name": "Fuji Film 25*30",
+    "rawName": "FUJI FILM 25*30",
+    "categorySlug": "films-radio",
+    "category": "Films Radiologiques",
+    "specialtySlug": "radiologie",
+    "image": "http://globaltrade31.com/wp-content/uploads/2016/01/fuji-medical-25-30-1000-1200.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Fuji Film 25*30 — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Films Radiologiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "fuji-film-26-36",
+    "name": "Fuji Film 26*36",
+    "rawName": "FUJI FILM 26*36",
+    "categorySlug": "films-radio",
+    "category": "Films Radiologiques",
+    "specialtySlug": "radiologie",
+    "image": "https://img.mbizmarket.co.id/products/thumbs/800x800/2023/01/27/66cd0fae5d100e421a0887738429120e.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Fuji Film 26*36 — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Films Radiologiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "fuji-film-35-43",
+    "name": "Fuji Film 35*43",
+    "rawName": "FUJI FILM 35*43",
+    "categorySlug": "films-radio",
+    "category": "Films Radiologiques",
+    "specialtySlug": "radiologie",
+    "image": "http://globaltrade31.com/wp-content/uploads/2017/01/fuji-35x43-front-side.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Fuji Film 35*43 — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Films Radiologiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "papier-sony-upp-110s",
+    "name": "Papier Sony Upp 110s",
+    "rawName": "PAPIER SONY UPP 110S",
+    "categorySlug": "papier-echographe",
+    "category": "Papiers Échographe",
+    "specialtySlug": "radiologie",
+    "image": "https://www.azulmed.ma/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/u/p/upp110s__tl.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Papier Sony Upp 110s — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Papiers Échographe. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "papier-sony-uup-110-hg",
+    "name": "Papier Sony Uup 110 Hg",
+    "rawName": "PAPIER SONY UUP 110 HG",
+    "categorySlug": "papier-echographe",
+    "category": "Papiers Échographe",
+    "specialtySlug": "radiologie",
+    "image": "https://au.getzhealthcare.com/dev-au-getzhealthcare/products/medical-hospital/video-printer-paper/updated-may-2022/image-thumb__9822__fancybox_full_size_gallery/Sony-Upp110hg-_tl-Large.jpeg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Papier Sony Uup 110 Hg — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Papiers Échographe. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "curette-dr-karman-n-4-n-5-6-7-8-9-10",
+    "name": "Curette Dr Karman N°4, N° 5 / 6 / 7 / 8 /9 / 10",
+    "rawName": "CURETTE DR KARMAN N°4, N° 5 / 6 / 7 / 8 /9 / 10",
+    "categorySlug": "curettes",
+    "category": "Curettes",
+    "specialtySlug": "gynecologie",
+    "image": "https://www.herlimedical.com/media/catalog/product/cache/1/image/1000x/c3aacd308501a7d5042950a40ecf112d/k/a/karman_curette_1.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Curette Dr Karman N°4, N° 5 / 6 / 7 / 8 /9 / 10 — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Curettes. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "speculum-vaginal-s-m-l",
+    "name": "Speculum Vaginal S/ M / L",
+    "rawName": "SPECULUM VAGINAL S/ M / L",
+    "categorySlug": "speculums",
+    "category": "Spéculums Vaginaux",
+    "specialtySlug": "gynecologie",
+    "image": "https://image.made-in-china.com/2f0j00zYhorplJYGum/Single-Use-Disposable-Medical-Sterile-S-M-L-Side-Screw-Type-Vaginal-Speculum.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Speculum Vaginal S/ M / L — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Spéculums Vaginaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "speculum-en-inox-s-m-l",
+    "name": "Speculum En Inox S/m/l",
+    "rawName": "SPECULUM EN INOX S/M/L",
+    "categorySlug": "speculums",
+    "category": "Spéculums Vaginaux",
+    "specialtySlug": "gynecologie",
+    "image": "https://vitrimedik.ma/1450-medium_default/speculum-vaginal-en-inox.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Speculum En Inox S/m/l — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Spéculums Vaginaux. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "test-de-grossesse",
+    "name": "Test De Grossesse",
+    "rawName": "TEST DE GROSSESSE",
+    "categorySlug": "tests-grossesse",
+    "category": "Tests & Bandelettes",
+    "specialtySlug": "gynecologie",
+    "image": "https://www.distrimed.com/images/imagesmulti/120491_1_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Test De Grossesse — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Tests & Bandelettes. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sterilet",
+    "name": "Sterilet",
+    "rawName": "STERILET",
+    "categorySlug": "tests-grossesse",
+    "category": "Tests & Bandelettes",
+    "specialtySlug": "gynecologie",
+    "image": "https://www.kmedhealth.com/wp-content/uploads/2023/08/sterilized-medical-packing-scaled.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sterilet — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Tests & Bandelettes. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bandelettes-urinaires-2-5-11-parametres",
+    "name": "Bandelettes Urinaires 2/ 5 / 11 Parametres",
+    "rawName": "BANDELETTES URINAIRES 2/ 5 / 11 PARAMETRES",
+    "categorySlug": "tests-grossesse",
+    "category": "Tests & Bandelettes",
+    "specialtySlug": "gynecologie",
+    "image": "https://www.materielmedical.fr/30236-thickbox_default/bandelettes-urinaires-11-parametres-lot-de-50.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bandelettes Urinaires 2/ 5 / 11 Parametres — produit professionnel de la gamme Gynécologie & Obstétrique, sous-catégorie Tests & Bandelettes. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gel-echo-5-l",
+    "name": "Gel Echo 5 L",
+    "rawName": "GEL ECHO 5 L",
+    "categorySlug": "gel-echo",
+    "category": "Gel & Accessoires Écho",
+    "specialtySlug": "radiologie",
+    "image": "https://media.s-bol.com/qE6WoZqp0ZD/550x639.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gel Echo 5 L — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Gel & Accessoires Écho. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "papier-essui-gel-echo-sachet-de-2-unites",
+    "name": "Papier Essui Gel Echo ( Sachet De 2 Unites)",
+    "rawName": "PAPIER ESSUI GEL ECHO ( SACHET DE 2 UNITES)",
+    "categorySlug": "gel-echo",
+    "category": "Gel & Accessoires Écho",
+    "specialtySlug": "radiologie",
+    "image": "https://medeva-dz.com/media/2024/04/PAPIER-ECHO600-e1596021094910-390x392.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Papier Essui Gel Echo ( Sachet De 2 Unites) — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Gel & Accessoires Écho. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "robinets-a-3-voies",
+    "name": "Robinets A 3 Voies",
+    "rawName": "ROBINETS A 3 VOIES",
+    "categorySlug": "robinets-3voies",
+    "category": "Robinets 3 Voies & Prolongateurs",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.plateformeexportmedical.com/6407-large_default/robinet-3-voies-lipido-resistant-a-prolongateur-1000mm-uniways-x100.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Robinets A 3 Voies — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Robinets 3 Voies & Prolongateurs. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "marqueur-de-chirurgie",
+    "name": "Marqueur De Chirurgie",
+    "rawName": "MARQUEUR DE CHIRURGIE",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.moria-surgical.com/media/cache/product_viewer/files/image/9e06ba543e049946f7722b6e9b70642611de1a8d.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Marqueur De Chirurgie — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "brosses-betadinees",
+    "name": "Brosses Betadinees",
+    "rawName": "BROSSES BETADINEES",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.gohealthymedical.com/wp-content/uploads/2024/07/betadine-unidosis-sol-cutan-10x5ml.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Brosses Betadinees — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sac-d-extraction",
+    "name": "Sac D'extraction",
+    "rawName": "SAC D'EXTRACTION",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.aseptinmed.fr/wp-content/uploads/2018/08/301-Sac-dextraction-ExbagR.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sac D'extraction — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "systeme-de-drainage-ch-10-12-14-16-18",
+    "name": "Système De Drainage Ch 10-12-14-16-18",
+    "rawName": "SYSTÈME DE DRAINAGE CH 10-12-14-16-18",
+    "categorySlug": "systeme-drainage",
+    "category": "Systèmes de Drainage",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://www.pharma-gdd.com/cache/product_show/systeme-clos-de-drainage.jpg.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Système De Drainage Ch 10-12-14-16-18 — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Systèmes de Drainage. Spécification : CH 10. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "housse-camera",
+    "name": "Housse Camera",
+    "rawName": "HOUSSE CAMERA",
+    "categorySlug": "housses",
+    "category": "Housses Caméra & Microscope",
+    "specialtySlug": "divers",
+    "image": "https://smedic.ma/wp-content/uploads/2025/07/cover-main-camera.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Housse Camera — produit professionnel de la gamme Divers & Consommables, sous-catégorie Housses Caméra & Microscope. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "housse-microscope-zeiss-65-mm",
+    "name": "Housse Microscope Zeiss 65 Mm",
+    "rawName": "HOUSSE MICROSCOPE ZEISS 65 MM",
+    "categorySlug": "housses",
+    "category": "Housses Caméra & Microscope",
+    "specialtySlug": "divers",
+    "image": "https://fcdn.goodq.top/caches/261c3fe2a996c86ebe81c8007e3f91fe/aHR0cHM6Ly9mci5ib2VubWVkaWNhbC5jb20vcWZ5LWNvbnRlbnQvdXBsb2Fkcy8yMDIzLzA3LzMyNzRiZjZlZDAzYmNkYTk4MzgyNDU5OGZkYTgwOGQ2LTYwMHg2MDAtMTAwLndlYnA_p_p100_p_3D.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Housse Microscope Zeiss 65 Mm — produit professionnel de la gamme Divers & Consommables, sous-catégorie Housses Caméra & Microscope. Spécification : 65 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "spirometre-peakflow",
+    "name": "Spirometre Peakflow",
+    "rawName": "SPIROMETRE PEAKFLOW",
+    "categorySlug": "oxygenotherapie",
+    "category": "Oxygénothérapie",
+    "specialtySlug": "oxygenotherapie",
+    "image": "https://image.made-in-china.com/202f0j00fGZeCgzFfcbO/Medical-Equipment-Spirometer-Medical-Peak-Flow-Meter-Peak-Flow-Meter-for-Lungs.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Spirometre Peakflow — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "thermometre-electronique",
+    "name": "Thermometre Electronique",
+    "rawName": "THERMOMETRE ELECTRONIQUE",
+    "categorySlug": "diagnostic",
+    "category": "Diagnostic & Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
+    "image": "https://img.medicalexpo.com/images_me/photo-g/69795-5909047.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Thermometre Electronique — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Diagnostic & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "gel-echographie-bleu-et-blanc-5-l",
+    "name": "Gel Echographie Bleu Et Blanc 5 L",
+    "rawName": "GEL ECHOGRAPHIE BLEU ET BLANC 5 L",
+    "categorySlug": "gel-echo",
+    "category": "Gel & Accessoires Écho",
+    "specialtySlug": "radiologie",
+    "image": "https://eclazon.ma/wp-content/uploads/2024/09/Gel-Echographie-5L-Prix-Maroc-750x750.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Gel Echographie Bleu Et Blanc 5 L — produit professionnel de la gamme Radiologie & Imagerie, sous-catégorie Gel & Accessoires Écho. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "vaseline-1kg",
+    "name": "Vaseline 1kg",
+    "rawName": "VASELINE 1KG",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://calmed.de/media/d6/6e/6f/1672912351/1711_vaseline_1kg_calmed_web_1000x1000-1_6384.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Vaseline 1kg — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "huile-de-paraffine-1-l",
+    "name": "Huile De Paraffine 1 L",
+    "rawName": "HUILE DE PARAFFINE 1 L",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.veto-plus.fr/7571-medium_default/huile-de-paraffine-fluide-savetis-1l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Huile De Paraffine 1 L — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clamp-ombilical-boite-de-100",
+    "name": "Clamp Ombilical Boite De 100",
+    "rawName": "CLAMP OMBILICAL BOITE DE 100",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://medicaltanger.com/wp-content/uploads/2025/10/Clamp-ombilical-Maroc.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clamp Ombilical Boite De 100 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bracelet-d-identification-nv-ne",
+    "name": "Bracelet D Identification Nv Ne",
+    "rawName": "BRACELET D IDENTIFICATION NV NE",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://sc01.alicdn.com/kf/H4bf88bc6440540f999382165b018ef33J.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bracelet D Identification Nv Ne — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "abaisse-langue-adulte-et-enfants-boite-de-100",
+    "name": "Abaisse Langue Adulte Et Enfants Boite De 100",
+    "rawName": "ABAISSE LANGUE ADULTE ET ENFANTS BOITE DE 100",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.realme.fr/7110-thickbox_default/abaisse-langue-bois-usage-unique.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Abaisse Langue Adulte Et Enfants Boite De 100 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "couches-adultes-t-l",
+    "name": "Couches Adultes T : L",
+    "rawName": "COUCHES ADULTES T : L",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://img.leboncoin.fr/api/v1/lbcpb1/images/e0/bb/40/e0bb40f5cf1debd630c8043dac1eff23c1537df4.jpg?rule=ad-large",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Couches Adultes T : L — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "boc-a-lavement",
+    "name": "Boc A Lavement",
+    "rawName": "BOC A LAVEMENT",
+    "categorySlug": "poches-urines",
+    "category": "Poches & Accessoires Urinaires",
+    "specialtySlug": "urologie",
+    "image": "https://kingphar.ma/12994-large_default/darcare-boc-a-lavement-premium-2000ml.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Boc A Lavement — produit professionnel de la gamme Urologie, sous-catégorie Poches & Accessoires Urinaires. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aleses-60-x-90",
+    "name": "Aleses 60 X 90",
+    "rawName": "ALESES 60 X 90",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://urbandrugstore.ma/wp-content/uploads/2025/08/Medicare-Aleses-Light-60x90cm-30-unite.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aleses 60 X 90 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aleses-90-x-180",
+    "name": "Aleses 90 X 180",
+    "rawName": "ALESES 90 X 180",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.cdiscount.com/pdt2/2/9/6/1/700x700/auc4052199241296/rw/confiance-20-aleses-absorbantes-90-x-180-cm.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aleses 90 X 180 — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "coton-hydrophile-250-g",
+    "name": "Coton Hydrophile 250 G",
+    "rawName": "COTON HYDROPHILE 250 G",
+    "categorySlug": "coton-hydrophile",
+    "category": "Coton Hydrophile",
+    "specialtySlug": "pansements-soins",
+    "image": "https://statics.promofarma.com/static/promofarma/prod/product_images/mr/8YZWNJY6_fr_FR_0.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Coton Hydrophile 250 G — produit professionnel de la gamme Pansements & Soins, sous-catégorie Coton Hydrophile. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "coton-hydrophile-500-g",
+    "name": "Coton Hydrophile 500 G",
+    "rawName": "COTON HYDROPHILE 500 G",
+    "categorySlug": "coton-hydrophile",
+    "category": "Coton Hydrophile",
+    "specialtySlug": "pansements-soins",
+    "image": "https://www.manutan-collectivites.fr/media/catalog/product/cache/44a27a335bc48dba63582da6b284479f/C/o/Coton_hydrophile_en_accordeon_500g-ITG12005110.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Coton Hydrophile 500 G — produit professionnel de la gamme Pansements & Soins, sous-catégorie Coton Hydrophile. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "compresses-steriles",
+    "name": "Compresses Steriles",
+    "rawName": "COMPRESSES STERILES",
+    "categorySlug": "pansements",
+    "category": "Pansements & Compresses",
+    "specialtySlug": "pansements-soins",
+    "image": "https://cgn-mig.farmaline.be/images/F00/299/311/F00299311-p15.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Compresses Steriles — produit professionnel de la gamme Pansements & Soins, sous-catégorie Pansements & Compresses. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sparadrap-predecoupe",
+    "name": "Sparadrap Predecoupe",
+    "rawName": "SPARADRAP PREDECOUPE",
+    "categorySlug": "sparadraps",
+    "category": "Sparadraps",
+    "specialtySlug": "pansements-soins",
+    "image": "https://beautymall.ma/wp-content/uploads/Comfort-plast-sparadrap-predecoupe-10pcs-1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sparadrap Predecoupe — produit professionnel de la gamme Pansements & Soins, sous-catégorie Sparadraps. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sparadrap-rouleau-perfore",
+    "name": "Sparadrap Rouleau Perfore",
+    "rawName": "SPARADRAP ROULEAU PERFORE",
+    "categorySlug": "sparadraps",
+    "category": "Sparadraps",
+    "specialtySlug": "pansements-soins",
+    "image": "https://hygiamed.tn/wp-content/uploads/2023/03/neopl5-18.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sparadrap Rouleau Perfore — produit professionnel de la gamme Pansements & Soins, sous-catégorie Sparadraps. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "housse-microscope",
+    "name": "Housse Microscope",
+    "rawName": "HOUSSE MICROSCOPE",
+    "categorySlug": "housses",
+    "category": "Housses Caméra & Microscope",
+    "specialtySlug": "divers",
+    "image": "https://fcdn.goodq.top/caches/261c3fe2a996c86ebe81c8007e3f91fe/aHR0cHM6Ly9mci5ib2VubWVkaWNhbC5jb20vcWZ5LWNvbnRlbnQvdXBsb2Fkcy8yMDIzLzA3LzMyNzRiZjZlZDAzYmNkYTk4MzgyNDU5OGZkYTgwOGQ2LTYwMHg2MDAtMTAwLndlYnA_p_p100_p_3D.webp",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Housse Microscope — produit professionnel de la gamme Divers & Consommables, sous-catégorie Housses Caméra & Microscope. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-6x11",
+    "name": "Plaque A Hernie 6x11",
+    "rawName": "PLAQUE A HERNIE 6X11",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/11/559780024/WV/BY/UV/21602920/polypropylene-hernia-mesh-1000x1000.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 6x11 — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-15x-15",
+    "name": "Plaque A Hernie 15x 15",
+    "rawName": "PLAQUE A HERNIE 15X 15",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/10/349292272/EY/NQ/GI/185269526/hernia-bard-mesh-1000x1000.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 15x 15 — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-15x-30",
+    "name": "Plaque A Hernie 15x 30",
+    "rawName": "PLAQUE A HERNIE 15X 30",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://empreintemedicale.com/wp-content/uploads/2022/08/3.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 15x 30 — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-a-hernie-30-x-30",
+    "name": "Plaque A Hernie 30 X 30",
+    "rawName": "PLAQUE A HERNIE 30 X 30",
+    "categorySlug": "plaques-hernie",
+    "category": "Plaques à Hernie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.pmd.ma/324-large_default/plaque-hernie-3030.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque A Hernie 30 X 30 — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Plaques à Hernie. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "manche-bistouri",
+    "name": "Manche Bistouri",
+    "rawName": "MANCHE BISTOURI",
+    "categorySlug": "bistouris-manches",
+    "category": "Bistouris & Manches",
+    "specialtySlug": "instruments-chirurgicaux",
+    "image": "https://physio-k.eu/wp-content/uploads/2022/01/bistouriheft-1024x1024.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Manche Bistouri — produit professionnel de la gamme Instruments Chirurgicaux, sous-catégorie Bistouris & Manches. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "plaque-neutre",
+    "name": "Plaque Neutre",
+    "rawName": "PLAQUE NEUTRE",
+    "categorySlug": "agrafeuses",
+    "category": "Agrafeuses Chirurgicales",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.distrimed.com/images/imagesmulti/717231_1_b.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Plaque Neutre — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Agrafeuses Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bocal-d-aspiration-2l-cami",
+    "name": "Bocal D'aspiration 2l Cami",
+    "rawName": "BOCAL D'ASPIRATION 2L CAMI",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
+    "image": "https://www.realme.fr/4474-product_hd/bocal-d-aspiration-2l-avec-couvercle-plastique-a-pression.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bocal D'aspiration 2l Cami — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Spécification : N 2. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "bocal-d-aspiration-4-l-cami",
+    "name": "Bocal D\"aspiration 4 L Cami",
+    "rawName": "BOCAL D\"ASPIRATION 4 L CAMI",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
+    "image": "https://www.realme.fr/4474-product_hd/bocal-d-aspiration-2l-avec-couvercle-plastique-a-pression.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Bocal D\"aspiration 4 L Cami — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Spécification : N 4. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "regulateur-de-vide",
+    "name": "Regulateur De Vide",
+    "rawName": "REGULATEUR DE VIDE",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
+    "image": "https://www.realme.fr/4462-product_large/regulateur-de-vide-rvtm3-branchement-sur-rail.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Regulateur De Vide — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocart-celioscopie-5x-100-mm-bladeless",
+    "name": "Trocart Celioscopie 5x 100 Mm Bladeless",
+    "rawName": "TROCART CELIOSCOPIE 5X 100 MM BLADELESS",
+    "categorySlug": "trocarts-celioscopie",
+    "category": "Trocarts Cœlioscopie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://cdn10.bigcommerce.com/s-x81fqsb/products/11402/images/16403/1741305581.1280.1280.png?c=2",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocart Celioscopie 5x 100 Mm Bladeless — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Trocarts Cœlioscopie. Spécification : 100 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocart-celioscopie-10-x-100-mm-bladeless",
+    "name": "Trocart Celioscopie 10 X 100 Mm Bladeless",
+    "rawName": "TROCART CELIOSCOPIE 10 X 100 MM BLADELESS",
+    "categorySlug": "trocarts-celioscopie",
+    "category": "Trocarts Cœlioscopie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://cdn10.bigcommerce.com/s-x81fqsb/products/11402/images/16403/1741305581.1280.1280.png?c=2",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocart Celioscopie 10 X 100 Mm Bladeless — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Trocarts Cœlioscopie. Spécification : 100 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "trocart-celioscopie-12-x-100-mm-bladeless",
+    "name": "Trocart Celioscopie 12 X 100 Mm Bladeless",
+    "rawName": "TROCART CELIOSCOPIE 12 X 100 MM BLADELESS",
+    "categorySlug": "trocarts-celioscopie",
+    "category": "Trocarts Cœlioscopie",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://cdn10.bigcommerce.com/s-x81fqsb/products/11394/images/16395/1741304032.1280.1280.png?c=2",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Trocart Celioscopie 12 X 100 Mm Bladeless — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Trocarts Cœlioscopie. Spécification : 100 MM. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "clip",
+    "name": "Clip",
+    "rawName": "CLIP",
+    "categorySlug": "clips-hemostatiques",
+    "category": "Clips Hémostatiques",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/07/clips-coelioscopie.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Clip — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Clips Hémostatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "sondes-carlens",
+    "name": "Sondes Carlens",
+    "rawName": "SONDES CARLENS",
+    "categorySlug": "sondes-carlens",
+    "category": "Sondes de Carlens",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://image.slideserve.com/505152/sonde-de-carlens-l.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Sondes Carlens — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Sondes de Carlens. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "set-de-pression-mono",
+    "name": "Set De Pression Mono",
+    "rawName": "SET DE PRESSION MONO",
+    "categorySlug": "sets-pression",
+    "category": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://mosahil.ma/wp-content/uploads/2023/11/Set-de-Pression.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Set De Pression Mono — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Sets de Pression. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "set-de-pression-double",
+    "name": "Set De Pression Double",
+    "rawName": "SET DE PRESSION DOUBLE",
+    "categorySlug": "sets-pression",
+    "category": "Sets de Pression",
+    "specialtySlug": "perfusion-transfusion",
+    "image": "https://www.wegomedical.com/wp-content/uploads/2024/03/double-infusion-set.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Set De Pression Double — produit professionnel de la gamme Perfusion & Transfusion, sous-catégorie Sets de Pression. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-2-pieges-a-eau-pediatrique",
+    "name": "Circuit Patient Avec 2 Pieges A Eau Pediatrique",
+    "rawName": "CIRCUIT PATIENT AVEC 2 PIEGES A EAU PEDIATRIQUE",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://vmmmedical.com/media/products/912430-201025.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec 2 Pieges A Eau Pediatrique — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "circuit-patient-avec-2-pieges-a-eau-neonatal-babylog",
+    "name": "Circuit Patient Avec 2 Pieges A Eau Neonatal Babylog",
+    "rawName": "CIRCUIT PATIENT AVEC 2 PIEGES A EAU NEONATAL BABYLOG",
+    "categorySlug": "circuit-patient",
+    "category": "Circuits Patient",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://r2rmedical.ma/wp-content/uploads/2023/09/1.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Circuit Patient Avec 2 Pieges A Eau Neonatal Babylog — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Circuits Patient. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "biopsie-automatique",
+    "name": "Biopsie Automatique",
+    "rawName": "BIOPSIE AUTOMATIQUE",
+    "categorySlug": "trocards-auto",
+    "category": "Pistolets Biopsie Automatique",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://edimex.com/wp-content/uploads/2024/03/MEDCUT-1-300x300.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Biopsie Automatique — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Pistolets Biopsie Automatique. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "biopsie-semi-automatique",
+    "name": "Biopsie Semi Automatique",
+    "rawName": "BIOPSIE SEMI AUTOMATIQUE",
+    "categorySlug": "trocards-semi-auto",
+    "category": "Trocards Semi-Automatiques",
+    "specialtySlug": "biopsie-ponction",
+    "image": "https://www.girodmedical.com/media/catalog/product/cache/6b0562781b6ca618460f5c8676ea9575/4/0/40450.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Biopsie Semi Automatique — produit professionnel de la gamme Biopsie & Ponction, sous-catégorie Trocards Semi-Automatiques. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "chaux-sodee-flexicare",
+    "name": "Chaux Sodee Flexicare",
+    "rawName": "CHAUX SODEE FLEXICARE",
+    "categorySlug": "anesthesie-divers",
+    "category": "Anesthésie - Divers",
+    "specialtySlug": "anesthesie-reanimation",
+    "image": "https://sofia.medicalistes.fr/spip/IMG/jpg/chaux_sodee.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Chaux Sodee Flexicare — produit professionnel de la gamme Anesthésie & Réanimation, sous-catégorie Anesthésie - Divers. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "agraffeuse-a-peau",
+    "name": "Agraffeuse A Peau",
+    "rawName": "AGRAFFEUSE A PEAU",
+    "categorySlug": "agrafeuses",
+    "category": "Agrafeuses Chirurgicales",
+    "specialtySlug": "chirurgie-generale",
+    "image": "https://www.herlimedical.com/media/catalog/product/cache/2/image/1000x/c3aacd308501a7d5042950a40ecf112d/p/r/proximate_plus_md_skin_stapler.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Agraffeuse A Peau — produit professionnel de la gamme Chirurgie Générale & Cœlioscopie, sous-catégorie Agrafeuses Chirurgicales. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "accessoire-pour-monitoring-cable-ecg-moniteur",
+    "name": "Accessoire Pour Monitoring (cable Ecg,moniteur ...)",
+    "rawName": "ACCESSOIRE POUR MONITORING (CABLE ECG,MONITEUR ...)",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
+    "image": "https://deseel.com.mx/wp-content/uploads/2024/04/DEEA0309C5A-CableECGCompleto5DerivTipoClip.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Accessoire Pour Monitoring (cable Ecg,moniteur ...) — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Électrodes & Accessoires Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "endobag-sac-d-extraction-500-ml",
+    "name": "Endobag Sac D’extraction 500 Ml",
+    "rawName": "ENDOBAG SAC D’EXTRACTION 500 ML",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://www.biomedica.tn/368-large_default/endobag-sac-d-extraction-pour-chirurgie.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Endobag Sac D’extraction 500 Ml — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Spécification : N 500. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "brassard-moniteur",
+    "name": "Brassard Moniteur",
+    "rawName": "BRASSARD MONITEUR",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
+    "image": "https://www.maroc-medical-industrie.com/img/p/1/8/0/4/1804-large_default.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Brassard Moniteur — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Électrodes & Accessoires Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aspirateur-mobile-new-askir-350-avec-pedale",
+    "name": "Aspirateur Mobile New Askir 350 Avec Pedale",
+    "rawName": "ASPIRATEUR MOBILE NEW ASKIR 350 AVEC PEDALE",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
+    "image": "https://www.plateformeexportmedical.com/2902-home_default/aspirateur-chirurgical-2-bocaux-2-litres-pedale.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aspirateur Mobile New Askir 350 Avec Pedale — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "aspirateur-mobile-new-askir-400-avec-pedale",
+    "name": "Aspirateur Mobile New Askir 400 Avec Pedale",
+    "rawName": "ASPIRATEUR MOBILE NEW ASKIR 400 AVEC PEDALE",
+    "categorySlug": "aspirateurs",
+    "category": "Aspirateurs Mobiles",
+    "specialtySlug": "divers",
+    "image": "https://www.plateformeexportmedical.com/2902-home_default/aspirateur-chirurgical-2-bocaux-2-litres-pedale.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Aspirateur Mobile New Askir 400 Avec Pedale — produit professionnel de la gamme Divers & Consommables, sous-catégorie Aspirateurs Mobiles. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "papier-ecg",
+    "name": "Papier Ecg",
+    "rawName": "PAPIER ECG",
+    "categorySlug": "papiers-ecg",
+    "category": "Papiers ECG & Monitoring",
+    "specialtySlug": "divers",
+    "image": "https://halbachmedical.nl/assets/e3bfa905-7713-4c62-8328-a1ec659a078f/ecg-papier-rol-voor-physio-control-lifepak-11-1215.webp?width=700&format=webp&quality=90",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Papier Ecg — produit professionnel de la gamme Divers & Consommables, sous-catégorie Papiers ECG & Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "papier-monitoring",
+    "name": "Papier Monitoring",
+    "rawName": "PAPIER MONITORING",
+    "categorySlug": "electrodes",
+    "category": "Électrodes & Accessoires Monitoring",
+    "specialtySlug": "diagnostic-monitoring",
+    "image": "https://www.medplus24.at/media/image/product/26073/lg/medical-econet-ctg-papier-smart-1-fetalmonitor.png",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Papier Monitoring — produit professionnel de la gamme Diagnostic & Monitoring, sous-catégorie Électrodes & Accessoires Monitoring. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
+  },
+  {
+    "slug": "strippeur-a-varices",
+    "name": "Strippeur A Varices",
+    "rawName": "STRIPPEUR A VARICES",
+    "categorySlug": "divers-consommables",
+    "category": "Autres Consommables",
+    "specialtySlug": "divers",
+    "image": "https://fr.vygon.com/sites/vygon_fr/files/vylinks/medias/wide/prd-disp-img-vpev100jpg.jpg",
+    "sourceUrl": "",
+    "price": "",
+    "description": "Strippeur A Varices — produit professionnel de la gamme Divers & Consommables, sous-catégorie Autres Consommables. Stérile, conforme aux normes médicales, livraison rapide partout au Maroc. Devis sur demande."
   }
 ];
 
 export const getProductBySlug = (slug: string) => PRODUCTS.find(p => p.slug === slug);
 export const getProductsByCategory = (slug: string) => PRODUCTS.filter(p => p.categorySlug === slug);
+export const getProductsBySpecialty = (slug: string) => PRODUCTS.filter(p => p.specialtySlug === slug);
 export const getCategory = (slug: string) => CATEGORIES.find(c => c.slug === slug);
+export const getSpecialty = (slug: string) => SPECIALTIES.find(s => s.slug === slug);
+export const getCategoriesBySpecialty = (slug: string) => CATEGORIES.filter(c => c.specialtySlug === slug);
+
+// Returns a usable image URL from a sibling product in the same category
+// (then same specialty). Useful as a runtime fallback when a product image
+// is missing or fails to load.
+export function getFallbackImage(product: Product, exclude?: string): string | undefined {
+  const skip = new Set<string>([product.slug, ...(exclude ? [exclude] : [])]);
+  const sameCat = PRODUCTS.find(
+    (p) => p.categorySlug === product.categorySlug && p.image && !skip.has(p.image),
+  );
+  if (sameCat?.image) return sameCat.image;
+  const sameSpec = PRODUCTS.find(
+    (p) => p.specialtySlug === product.specialtySlug && p.image && !skip.has(p.image),
+  );
+  return sameSpec?.image;
+}
 
 export type ProductMeta = {
   availability: "Disponible" | "Sur commande" | "Devis requis";
@@ -4247,10 +11042,9 @@ export function getProductMeta(product: Product): ProductMeta {
   const text = `${product.name} ${product.rawName} ${product.category}`;
   const typeRule = TYPE_RULES.find((rule) => rule.match.test(text));
   const brandRule = BRAND_RULES.find((rule) => rule.match.test(text));
-
   return {
     availability: product.price ? "Disponible" : "Devis requis",
-    productType: typeRule?.type ?? product.category.split(" & ")[0],
+    productType: typeRule?.type ?? product.category,
     useCase: typeRule?.useCase ?? product.category,
     brand: brandRule?.brand ?? "R2R Medical",
     hasPrice: Boolean(product.price),

@@ -4,7 +4,7 @@ import { HelpCircle } from "lucide-react";
 export type FAQItem = { q: string; a: string };
 
 const GENERAL_FAQS: FAQItem[] = [
-  { q: "Quels types de produits proposez-vous ?", a: "R2R Medical propose plus de 412 produits médicaux répartis en 10 catégories : oxygénothérapie, anesthésie, consommables, diagnostic, orthopédie, protection, mobilité, instruments chirurgicaux, pansements et stérilisation." },
+  { q: "Quels types de produits proposez-vous ?", a: "R2R Medical propose plus de 838+ produits médicaux répartis en 10 catégories : oxygénothérapie, anesthésie, consommables, diagnostic, orthopédie, protection, mobilité, instruments chirurgicaux, pansements et stérilisation." },
   { q: "Comment passer une commande ?", a: "Ajoutez les produits à votre panier devis, puis envoyez votre demande via WhatsApp. Notre équipe confirme la disponibilité, le prix et les délais de livraison." },
   { q: "Livrez-vous partout au Maroc ?", a: "Oui, R2R Medical assure la livraison sur tout le territoire marocain. Les délais varient selon la ville et la disponibilité des produits." },
   { q: "Proposez-vous des devis personnalisés ?", a: "Absolument. Pour les commandes en quantité ou les besoins spécifiques, notre équipe prépare un devis adapté via WhatsApp." },

@@ -2,9 +2,9 @@
 // Replace WHATSAPP_NUMBER with the real international format (e.g. 212661234567).
 import type { QuoteLine } from "@/lib/quote";
 
-export const WHATSAPP_NUMBER = "212600000000";
+export const WHATSAPP_NUMBER = "212690987700";
 
-export const WHATSAPP_DISPLAY = "+212 6 00 00 00 00";
+export const WHATSAPP_DISPLAY = "+212 690-987700";
 
 export type QuoteRequestDetails = {
   name?: string;

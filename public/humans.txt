@@ -1,0 +1,12 @@
+/* TEAM */
+Design & development: El Mehdi Sekrare
+Contact: elmehdisekrare@gmail.com
+GitHub: https://github.com/elmehdi-sekrare
+LinkedIn: https://www.linkedin.com/in/el-mehdi-sekrare-77000629b
+From: Morocco
+
+/* SITE */
+Client: R2R Medical
+Language: French / Arabic / English
+Standards: HTML5, CSS3, TypeScript
+Components: React, TanStack Start, Tailwind CSS, Framer Motion

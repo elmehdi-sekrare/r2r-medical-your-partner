@@ -95,7 +95,7 @@ function AboutPage() {
                     <p className="mt-2 font-display text-2xl font-bold">Équipements professionnels, accompagnement humain.</p>
                     <div className="mt-4 grid grid-cols-3 gap-3">
                       {[
-                        ["412+", "Produits"],
+                        ["838+", "Produits"],
                         ["10", "Catégories"],
                         ["7j/7", "Support"],
                       ].map(([value, label]) => (
@@ -116,7 +116,7 @@ function AboutPage() {
       {/* Stats */}
       <section className="border-y border-border bg-card py-14">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 px-4 md:grid-cols-4">
-          <Stat value={412} suffix="+" label="Produits référencés" />
+          <Stat value={838} suffix="+" label="Produits référencés" />
           <Stat value={10} suffix="" label="Catégories médicales" />
           <Stat value={15} suffix="+" label="Villes desservies" />
           <Stat value={7} suffix="j/7" label="Support disponible" />
@@ -133,7 +133,7 @@ function AboutPage() {
             </h2>
             <p className="mt-6 text-muted-foreground leading-relaxed">
               Nous croyons que chaque clinique, hôpital et cabinet médical mérite un accès simple et rapide
-              à des équipements médicaux de qualité. Notre plateforme centralise plus de 412 références
+              à des équipements médicaux de qualité. Notre plateforme centralise plus de 838+ références
               avec un processus de commande transparent via WhatsApp.
             </p>
             <p className="mt-4 text-muted-foreground leading-relaxed">

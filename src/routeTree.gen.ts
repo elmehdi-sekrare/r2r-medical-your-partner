@@ -9,8 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkerDashboardRouteImport } from './routes/worker-dashboard'
 import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as MarchesPublicsRouteImport } from './routes/marches-publics'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as GlossaireRouteImport } from './routes/glossaire'
 import { Route as FavorisRouteImport } from './routes/favoris'
 import { Route as DevisRouteImport } from './routes/devis'
@@ -18,9 +20,9 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ConformiteRouteImport } from './routes/conformite'
 import { Route as ComparaisonRouteImport } from './routes/comparaison'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as CataloguesRouteImport } from './routes/catalogues'
 import { Route as CatalogueRouteImport } from './routes/catalogue'
 import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProduitSlugRouteImport } from './routes/produit.$slug'
@@ -29,7 +31,13 @@ import { Route as BlogTestProduitRouteImport } from './routes/blog.test-produit'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as BlogTestProduitSlugRouteImport } from './routes/blog.test-produit.$slug'
+import { Route as ApiPublicImgRouteImport } from './routes/api/public/img'
 
+const WorkerDashboardRoute = WorkerDashboardRouteImport.update({
+  id: '/worker-dashboard',
+  path: '/worker-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReferencesRoute = ReferencesRouteImport.update({
   id: '/references',
   path: '/references',
@@ -38,6 +46,11 @@ const ReferencesRoute = ReferencesRouteImport.update({
 const MarchesPublicsRoute = MarchesPublicsRouteImport.update({
   id: '/marches-publics',
   path: '/marches-publics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlossaireRoute = GlossaireRouteImport.update({
@@ -75,6 +88,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CataloguesRoute = CataloguesRouteImport.update({
+  id: '/catalogues',
+  path: '/catalogues',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogueRoute = CatalogueRouteImport.update({
   id: '/catalogue',
   path: '/catalogue',
@@ -83,11 +101,6 @@ const CatalogueRoute = CatalogueRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AProposRoute = AProposRouteImport.update({
@@ -130,13 +143,18 @@ const BlogTestProduitSlugRoute = BlogTestProduitSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogTestProduitRoute,
 } as any)
+const ApiPublicImgRoute = ApiPublicImgRouteImport.update({
+  id: '/api/public/img',
+  path: '/api/public/img',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/admin': typeof AdminRoute
   '/blog': typeof BlogRouteWithChildren
   '/catalogue': typeof CatalogueRoute
+  '/catalogues': typeof CataloguesRoute
   '/categories': typeof CategoriesRoute
   '/comparaison': typeof ComparaisonRoute
   '/conformite': typeof ConformiteRoute
@@ -144,21 +162,24 @@ export interface FileRoutesByFullPath {
   '/devis': typeof DevisRoute
   '/favoris': typeof FavorisRoute
   '/glossaire': typeof GlossaireRoute
+  '/home': typeof HomeRoute
   '/marches-publics': typeof MarchesPublicsRoute
   '/references': typeof ReferencesRoute
+  '/worker-dashboard': typeof WorkerDashboardRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/test-produit': typeof BlogTestProduitRouteWithChildren
   '/categorie/$slug': typeof CategorieSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
+  '/api/public/img': typeof ApiPublicImgRoute
   '/blog/test-produit/$slug': typeof BlogTestProduitSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/admin': typeof AdminRoute
   '/blog': typeof BlogRouteWithChildren
   '/catalogue': typeof CatalogueRoute
+  '/catalogues': typeof CataloguesRoute
   '/categories': typeof CategoriesRoute
   '/comparaison': typeof ComparaisonRoute
   '/conformite': typeof ConformiteRoute
@@ -166,22 +187,25 @@ export interface FileRoutesByTo {
   '/devis': typeof DevisRoute
   '/favoris': typeof FavorisRoute
   '/glossaire': typeof GlossaireRoute
+  '/home': typeof HomeRoute
   '/marches-publics': typeof MarchesPublicsRoute
   '/references': typeof ReferencesRoute
+  '/worker-dashboard': typeof WorkerDashboardRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/test-produit': typeof BlogTestProduitRouteWithChildren
   '/categorie/$slug': typeof CategorieSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
+  '/api/public/img': typeof ApiPublicImgRoute
   '/blog/test-produit/$slug': typeof BlogTestProduitSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/admin': typeof AdminRoute
   '/blog': typeof BlogRouteWithChildren
   '/catalogue': typeof CatalogueRoute
+  '/catalogues': typeof CataloguesRoute
   '/categories': typeof CategoriesRoute
   '/comparaison': typeof ComparaisonRoute
   '/conformite': typeof ConformiteRoute
@@ -189,13 +213,16 @@ export interface FileRoutesById {
   '/devis': typeof DevisRoute
   '/favoris': typeof FavorisRoute
   '/glossaire': typeof GlossaireRoute
+  '/home': typeof HomeRoute
   '/marches-publics': typeof MarchesPublicsRoute
   '/references': typeof ReferencesRoute
+  '/worker-dashboard': typeof WorkerDashboardRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/test-produit': typeof BlogTestProduitRouteWithChildren
   '/categorie/$slug': typeof CategorieSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
+  '/api/public/img': typeof ApiPublicImgRoute
   '/blog/test-produit/$slug': typeof BlogTestProduitSlugRoute
 }
 export interface FileRouteTypes {
@@ -203,9 +230,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
-    | '/admin'
     | '/blog'
     | '/catalogue'
+    | '/catalogues'
     | '/categories'
     | '/comparaison'
     | '/conformite'
@@ -213,21 +240,24 @@ export interface FileRouteTypes {
     | '/devis'
     | '/favoris'
     | '/glossaire'
+    | '/home'
     | '/marches-publics'
     | '/references'
+    | '/worker-dashboard'
     | '/api/chat'
     | '/blog/$slug'
     | '/blog/test-produit'
     | '/categorie/$slug'
     | '/produit/$slug'
+    | '/api/public/img'
     | '/blog/test-produit/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
-    | '/admin'
     | '/blog'
     | '/catalogue'
+    | '/catalogues'
     | '/categories'
     | '/comparaison'
     | '/conformite'
@@ -235,21 +265,24 @@ export interface FileRouteTypes {
     | '/devis'
     | '/favoris'
     | '/glossaire'
+    | '/home'
     | '/marches-publics'
     | '/references'
+    | '/worker-dashboard'
     | '/api/chat'
     | '/blog/$slug'
     | '/blog/test-produit'
     | '/categorie/$slug'
     | '/produit/$slug'
+    | '/api/public/img'
     | '/blog/test-produit/$slug'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
-    | '/admin'
     | '/blog'
     | '/catalogue'
+    | '/catalogues'
     | '/categories'
     | '/comparaison'
     | '/conformite'
@@ -257,22 +290,25 @@ export interface FileRouteTypes {
     | '/devis'
     | '/favoris'
     | '/glossaire'
+    | '/home'
     | '/marches-publics'
     | '/references'
+    | '/worker-dashboard'
     | '/api/chat'
     | '/blog/$slug'
     | '/blog/test-produit'
     | '/categorie/$slug'
     | '/produit/$slug'
+    | '/api/public/img'
     | '/blog/test-produit/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
-  AdminRoute: typeof AdminRoute
   BlogRoute: typeof BlogRouteWithChildren
   CatalogueRoute: typeof CatalogueRoute
+  CataloguesRoute: typeof CataloguesRoute
   CategoriesRoute: typeof CategoriesRoute
   ComparaisonRoute: typeof ComparaisonRoute
   ConformiteRoute: typeof ConformiteRoute
@@ -280,15 +316,25 @@ export interface RootRouteChildren {
   DevisRoute: typeof DevisRoute
   FavorisRoute: typeof FavorisRoute
   GlossaireRoute: typeof GlossaireRoute
+  HomeRoute: typeof HomeRoute
   MarchesPublicsRoute: typeof MarchesPublicsRoute
   ReferencesRoute: typeof ReferencesRoute
+  WorkerDashboardRoute: typeof WorkerDashboardRoute
   ApiChatRoute: typeof ApiChatRoute
   CategorieSlugRoute: typeof CategorieSlugRoute
   ProduitSlugRoute: typeof ProduitSlugRoute
+  ApiPublicImgRoute: typeof ApiPublicImgRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/worker-dashboard': {
+      id: '/worker-dashboard'
+      path: '/worker-dashboard'
+      fullPath: '/worker-dashboard'
+      preLoaderRoute: typeof WorkerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/references': {
       id: '/references'
       path: '/references'
@@ -301,6 +347,13 @@ declare module '@tanstack/react-router' {
       path: '/marches-publics'
       fullPath: '/marches-publics'
       preLoaderRoute: typeof MarchesPublicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/glossaire': {
@@ -352,6 +405,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogues': {
+      id: '/catalogues'
+      path: '/catalogues'
+      fullPath: '/catalogues'
+      preLoaderRoute: typeof CataloguesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalogue': {
       id: '/catalogue'
       path: '/catalogue'
@@ -364,13 +424,6 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a-propos': {
@@ -429,6 +482,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTestProduitSlugRouteImport
       parentRoute: typeof BlogTestProduitRoute
     }
+    '/api/public/img': {
+      id: '/api/public/img'
+      path: '/api/public/img'
+      fullPath: '/api/public/img'
+      preLoaderRoute: typeof ApiPublicImgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -459,9 +519,9 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
-  AdminRoute: AdminRoute,
   BlogRoute: BlogRouteWithChildren,
   CatalogueRoute: CatalogueRoute,
+  CataloguesRoute: CataloguesRoute,
   CategoriesRoute: CategoriesRoute,
   ComparaisonRoute: ComparaisonRoute,
   ConformiteRoute: ConformiteRoute,
@@ -469,12 +529,24 @@ const rootRouteChildren: RootRouteChildren = {
   DevisRoute: DevisRoute,
   FavorisRoute: FavorisRoute,
   GlossaireRoute: GlossaireRoute,
+  HomeRoute: HomeRoute,
   MarchesPublicsRoute: MarchesPublicsRoute,
   ReferencesRoute: ReferencesRoute,
+  WorkerDashboardRoute: WorkerDashboardRoute,
   ApiChatRoute: ApiChatRoute,
   CategorieSlugRoute: CategorieSlugRoute,
   ProduitSlugRoute: ProduitSlugRoute,
+  ApiPublicImgRoute: ApiPublicImgRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

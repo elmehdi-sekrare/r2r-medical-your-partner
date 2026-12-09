@@ -1,4 +1,4 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/Navbar";
 import { QuickViewModal } from "@/components/QuickViewModal";
@@ -11,11 +11,16 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { ReassuranceStrip } from "@/components/ReassuranceStrip";
 import { SocialProofTicker } from "@/components/SocialProofTicker";
 import { TopLoadingBar } from "@/components/TopLoadingBar";
+import { RouteLoadingSplash } from "@/components/RouteLoadingSplash";
 import { KeyboardShortcuts } from "@/components/KeyboardShortcuts";
 import { ExitIntentModal } from "@/components/ExitIntentModal";
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider } from "@/lib/i18n";
 import { DEFAULT_OG_IMAGE, SITE_URL, canonical, seoMeta } from "@/lib/seo";
+import { COMPANY_EMAIL, COMPANY_POSTAL_ADDRESS, INSTAGRAM_URL } from "@/lib/contact";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
+import { DEVELOPER } from "@/lib/developer";
+import { BuiltByBadge } from "@/components/BuiltByBadge";
 
 function NotFoundComponent() {
   return (
@@ -53,6 +58,7 @@ export const Route = createRootRoute({
           "équipement médical Maroc, matériel médical Maroc, fournisseur médical Maroc, oxygénothérapie, fauteuil roulant Maroc, stéthoscope Maroc, tensiomètre Maroc",
       },
       { name: "author", content: "R2R Medical" },
+      { name: "creator", content: `${DEVELOPER.name} (${DEVELOPER.email})` },
       { name: "theme-color", content: "#006c70" },
       { name: "robots", content: "index, follow" },
     ],
@@ -61,6 +67,7 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "author", href: "/humans.txt" },
       { rel: "stylesheet", href: appCss },
       {
         rel: "stylesheet",
@@ -76,7 +83,10 @@ export const Route = createRootRoute({
           name: "R2R Medical",
           url: SITE_URL,
           image: DEFAULT_OG_IMAGE,
-          address: { "@type": "PostalAddress", addressCountry: "MA" },
+          telephone: `+${WHATSAPP_NUMBER}`,
+          email: COMPANY_EMAIL,
+          address: { "@type": "PostalAddress", ...COMPANY_POSTAL_ADDRESS },
+          sameAs: [INSTAGRAM_URL],
           description: "Fournisseur d'équipements médicaux professionnels au Maroc",
           areaServed: { "@type": "Country", name: "Morocco" },
         }),
@@ -104,6 +114,17 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const quickView = useQuickView();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const dashboardRoute = pathname === "/home" || pathname === "/worker-dashboard";
+
+  if (dashboardRoute) {
+    return (
+      <I18nProvider>
+        <Outlet />
+      </I18nProvider>
+    );
+  }
+
   return (
     <I18nProvider>
       <a
@@ -114,6 +135,7 @@ function RootComponent() {
       </a>
       <div className="min-h-screen flex flex-col">
         <TopLoadingBar />
+        <RouteLoadingSplash />
         <Navbar />
         <main id="main-content" className="flex-1 pt-16">
           <Outlet />
@@ -121,6 +143,7 @@ function RootComponent() {
         <ReassuranceStrip />
         <Footer />
         <WhatsAppFloat />
+        <BuiltByBadge />
         <AIAssistant />
         <SocialProofTicker />
         <BackToTop />

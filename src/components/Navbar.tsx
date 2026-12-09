@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { GitCompare, Globe2, Heart, MessageCircle, Menu, Search, ShoppingCart, X } from "lucide-react";
+import { GitCompare, Heart, MessageCircle, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { useState } from "react";
 import { BrandHeroLockup } from "@/components/Brand";
 import { CommandSearch, useCommandSearch } from "@/components/CommandSearch";
@@ -15,6 +15,7 @@ const NAV = [
   { to: "/", labelKey: "navHome" },
   { to: "/catalogue", labelKey: "navCatalog" },
   { to: "/categories", labelKey: "navCategories" },
+  { to: "/catalogues", labelKey: "navCatalogs" },
   { to: "/a-propos", labelKey: "navAbout" },
   { to: "/blog", labelKey: "navBlog" },
   { to: "/contact", labelKey: "navContact" },
@@ -35,7 +36,12 @@ export function Navbar() {
   const { totalQuantity } = useQuoteBasket();
   const favorites = useFavorites();
   const compare = useCompare();
-  const { language, t, toggleLanguage } = useI18n();
+  const { language, t, setLanguage } = useI18n();
+  const LANGS = [
+    { code: "fr" as const, label: "FR" },
+    { code: "ar" as const, label: "AR" },
+    { code: "en" as const, label: "EN" },
+  ];
   const cmdSearch = useCommandSearch();
 
   return (
@@ -55,10 +61,18 @@ export function Navbar() {
           <BrandHeroLockup compact />
         </Link>
 
-        <nav className="relative hidden items-center gap-1 rounded-full border border-border/70 bg-card/70 p-1 shadow-soft backdrop-blur lg:flex">
+        <nav className="relative hidden items-center gap-0.5 rounded-full border border-border/70 bg-card/70 p-1 shadow-soft backdrop-blur lg:flex xl:gap-1">
           {NAV.map((n) => {
             const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
             const isCat = n.to === "/categories";
+            const shortLabel =
+              n.labelKey === "navCatalogs"
+                ? language === "en"
+                  ? "Catalogs"
+                  : language === "ar"
+                  ? "كتالوجات"
+                  : "Catalogues"
+                : t(n.labelKey);
             return (
               <div
                 key={n.to}
@@ -69,11 +83,11 @@ export function Navbar() {
                 <Link
                   to={n.to}
                   className={cn(
-                    "relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors inline-block",
+                    "relative whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-colors inline-block xl:px-3.5",
                     active ? "text-primary" : "text-foreground/65 hover:text-foreground",
                   )}
                 >
-                  <span className="relative z-10">{t(n.labelKey)}</span>
+                  <span className="relative z-10">{shortLabel}</span>
                   {active && (
                     <motion.span
                       layoutId="nav-active"
@@ -142,15 +156,27 @@ export function Navbar() {
           <div className="hidden min-[420px]:block">
             <DarkModeToggle />
           </div>
-          <button
-            onClick={toggleLanguage}
-            className="hidden h-10 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-bold shadow-soft transition-colors hover:border-primary/25 hover:text-primary min-[420px]:inline-flex"
+          <div
+            className="hidden h-10 items-center gap-0.5 rounded-full border border-border bg-card p-1 shadow-soft min-[420px]:inline-flex"
+            role="tablist"
             aria-label={t("language")}
-            title={t("language")}
           >
-            <Globe2 className="h-4 w-4" />
-            {language === "fr" ? "AR" : "FR"}
-          </button>
+            {LANGS.map((l) => (
+              <button
+                key={l.code}
+                onClick={() => setLanguage(l.code)}
+                aria-pressed={language === l.code}
+                className={cn(
+                  "h-8 min-w-[2.1rem] rounded-full px-2 text-[11px] font-bold transition-colors",
+                  language === l.code
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
           <button
             className="rounded-full border border-border bg-card p-2 shadow-soft hover:bg-muted lg:hidden"
             onClick={() => setOpen((o) => !o)}
@@ -210,7 +236,7 @@ export function Navbar() {
                 </Link>
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-[1fr_auto_auto] gap-2 border-t border-border pt-3">
+            <div className="mt-3 grid grid-cols-[1fr_auto] gap-2 border-t border-border pt-3">
               <button
                 onClick={() => {
                   setOpen(false);
@@ -221,14 +247,22 @@ export function Navbar() {
                 <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp
               </button>
               <DarkModeToggle />
-              <button
-                onClick={toggleLanguage}
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-bold shadow-soft"
-                aria-label={t("language")}
-              >
-                <Globe2 className="h-4 w-4" />
-                {language === "fr" ? "AR" : "FR"}
-              </button>
+            </div>
+            <div className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl border border-border bg-card p-1">
+              {LANGS.map((l) => (
+                <button
+                  key={l.code}
+                  onClick={() => setLanguage(l.code)}
+                  className={cn(
+                    "h-9 flex-1 rounded-lg text-xs font-bold",
+                    language === l.code
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {l.label}
+                </button>
+              ))}
             </div>
           </div>
         </motion.div>

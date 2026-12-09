@@ -1,6 +1,7 @@
 {
   "name": "tanstack_start_ts",
   "private": true,
+  "author": "El Mehdi Sekrare <elmehdisekrare@gmail.com> (https://github.com/elmehdi-sekrare)",
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -70,6 +71,7 @@
   "devDependencies": {
     "@eslint/js": "^9.32.0",
     "@lovable.dev/vite-tanstack-config": "^1.4.0",
+    "@netlify/vite-plugin-tanstack-start": "^1.3.14",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

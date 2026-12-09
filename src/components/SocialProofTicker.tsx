@@ -40,7 +40,7 @@ export function SocialProofTicker() {
           animate={{ opacity: 1, y: 0, x: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-[calc(7rem+env(safe-area-inset-bottom))] left-4 z-40 w-[min(calc(100vw-2rem),23rem)] overflow-hidden rounded-3xl border border-primary/15 bg-card/95 shadow-hero backdrop-blur sm:bottom-32 sm:left-6"
+          className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] left-4 z-40 w-[min(calc(100vw-2rem),23rem)] overflow-hidden rounded-3xl border border-primary/15 bg-card/95 shadow-hero backdrop-blur sm:bottom-40 sm:left-6"
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,var(--primary-soft),transparent_45%),linear-gradient(135deg,transparent,oklch(0.9_0.08_240_/_0.22))]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,var(--primary),oklch(0.62_0.15_155),var(--primary))]" />

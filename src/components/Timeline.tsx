@@ -36,7 +36,7 @@ const MILESTONES = [
   },
   {
     year: "2025",
-    title: "412+ produits & plateforme digitale",
+    title: "838+ produits & plateforme digitale",
     text: "Lancement de la plateforme e-commerce avec devis WhatsApp instantané et assistant IA intégré.",
     icon: Award,
   },

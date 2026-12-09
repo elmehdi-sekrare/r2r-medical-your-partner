@@ -15,11 +15,14 @@ import {
   Truck,
 } from "lucide-react";
 import { useRef, useState } from "react";
-import { CATEGORIES, PRODUCTS } from "@/data/products";
+import { CATEGORIES, PRODUCTS, SPECIALTIES, type Specialty } from "@/data/products";
 import { Testimonials } from "@/components/Testimonials";
 import { BrandLockup, BrandSeal } from "@/components/Brand";
 import { BrandMarquee } from "@/components/BrandMarquee";
-import { CategoryCard } from "@/components/CategoryCard";
+import { CatalogCard } from "@/components/CatalogCard";
+import { CatalogPreviewModal } from "@/components/CatalogPreviewModal";
+import { CATALOGS, type Catalog } from "@/data/catalogs";
+import { getIcon } from "@/lib/icon-map";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductThumb } from "@/components/ProductThumb";
 import { RecentlyViewedCarousel } from "@/components/RecentlyViewedCarousel";
@@ -97,6 +100,7 @@ function HeroPulse() {
 }
 
 function HeroCatalogueShowcase() {
+  const { t } = useI18n();
   const showcaseProducts = [
     PRODUCTS.find((product) => product.slug === "concentrateur-doxygene"),
     PRODUCTS.find((product) => product.rawName.includes("FAUTEUIL")),
@@ -112,15 +116,15 @@ function HeroCatalogueShowcase() {
       <div className="relative flex h-full flex-col">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">Catalogue R2R</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">{t("catalogR2R")}</p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">
-              412 produits médicaux
+              {t("catalogCount")}
             </h2>
           </div>
           <div className="rounded-2xl bg-primary px-4 py-3 text-right text-primary-foreground shadow-soft">
             <p className="text-2xl font-bold leading-none">10</p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider opacity-80">
-              Catégories
+              {t("catalogCategoriesLabel")}
             </p>
           </div>
         </div>
@@ -128,7 +132,7 @@ function HeroCatalogueShowcase() {
         <div className="mt-5 rounded-2xl border border-border bg-background/85 p-3 shadow-soft backdrop-blur">
           <div className="flex items-center gap-2 rounded-xl bg-muted px-3 py-2 text-sm text-muted-foreground">
             <Search className="h-4 w-4 text-primary" />
-            Rechercher fauteuil, oxygène, diagnostic...
+            {t("showcaseSearchPlaceholder")}
           </div>
         </div>
 
@@ -254,12 +258,62 @@ function HeroMedicalShowcase() {
   );
 }
 
+function SpecialtyCard({ specialty, index }: { specialty: Specialty; index: number }) {
+  const Icon = getIcon(specialty.icon);
+  const [hovering, setHovering] = useState(false);
+  const { t } = useI18n();
+  const previewProduct = PRODUCTS.find(
+    (p) => p.specialtySlug === specialty.slug && p.image,
+  );
+  return (
+    <Link
+      to="/catalogue"
+      search={{ specialty: specialty.slug }}
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+      className="interactive-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-soft hover:border-primary/25"
+      style={{ animationDelay: `${index * 50}ms` }}
+    >
+      <div
+        className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary-soft transition-all duration-500"
+        style={{ transform: hovering ? "scale(1.6)" : "scale(1)", opacity: hovering ? 0.7 : 0.5 }}
+      />
+      {previewProduct?.image && (
+        <div
+          className="absolute right-3 top-3 h-16 w-16 overflow-hidden rounded-xl border border-border bg-surface shadow-soft transition-all duration-300"
+          style={{
+            opacity: hovering ? 1 : 0,
+            transform: hovering ? "scale(1) translateY(0)" : "scale(0.8) translateY(8px)",
+          }}
+        >
+          <img src={previewProduct.image} alt="" className="h-full w-full object-contain p-1.5" loading="lazy" />
+        </div>
+      )}
+      <div className="relative">
+        <div className="h-12 w-12 rounded-xl bg-primary text-primary-foreground grid place-items-center shadow-soft transition-transform duration-300 group-hover:scale-110">
+          <Icon className="h-6 w-6" strokeWidth={2} />
+        </div>
+        <h3 className="mt-4 font-display font-bold text-base leading-tight">{specialty.name}</h3>
+        <p className="mt-2 text-xs text-muted-foreground line-clamp-2">{specialty.description}</p>
+        <div className="mt-4 flex items-center justify-between">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-soft text-primary text-xs font-semibold">
+            {specialty.count} {t("products").toLowerCase()}
+          </span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            {specialty.categorySlugs.length} {t("categories").toLowerCase()}
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 function HomePage() {
   const navigate = useNavigate();
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
-  const featured = PRODUCTS.filter((product) => product.price).slice(0, 4);
+  const [previewCatalog, setPreviewCatalog] = useState<Catalog | null>(null);
   const requested = PRODUCTS.filter((product) =>
     /concentrateur|fauteuil|tensiometre|stethoscope|masque|nebuliseur|pansement/i.test(product.rawName),
   ).slice(0, 8);
@@ -293,7 +347,7 @@ function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
               {t("heroBadge")}
             </motion.span>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-[0.98] sm:mt-5 sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.02] pb-1 sm:mt-5 sm:text-6xl sm:leading-[0.98] sm:pb-0 lg:text-7xl">
               {heroText.map((line, i) => (
                 <motion.span
                   key={line}
@@ -392,7 +446,7 @@ function HomePage() {
             initial={{ opacity: 0, x: 28 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.85, delay: 0.22, ease: heroEase }}
-            className="relative h-[360px] sm:h-[520px] lg:h-[560px]"
+            className="relative h-[300px] sm:h-[520px] lg:h-[560px]"
           >
             <HeroMedicalShowcase />
           </motion.div>
@@ -406,7 +460,7 @@ function HomePage() {
       </section>
 
       {/* FAST PATHS */}
-      <section className="relative z-10 -mt-8 pb-10">
+      <section className="relative z-10 -mt-4 pb-10 sm:-mt-8">
         <div className="mx-auto grid max-w-7xl gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             { icon: Search, title: t("fastFindTitle"), text: t("fastFindText"), to: "/catalogue" },
@@ -437,14 +491,14 @@ function HomePage() {
         <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:px-8">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-              R2R en chiffres
+              {t("statsKicker")}
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">
-              Une expérience pensée pour commander vite et clairement.
+              {t("statsHeadline")}
             </h2>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <StatItem value={412} suffix="+" label={t("products")} icon={Package} />
+            <StatItem value={838} suffix="+" label={t("products")} icon={Package} />
             <StatItem value={10} label={t("categories")} icon={Search} />
             <StatItem value={100} suffix="%" label={t("deliveryMorocco")} icon={Truck} />
             <StatItem value={7} suffix="j/7" label={t("whatsappSupport")} icon={Headphones} />
@@ -460,18 +514,16 @@ function HomePage() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Confiance professionnelle
+              {t("trustKicker")}
             </span>
             <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">
-              Un partenaire pensé pour les achats médicaux sérieux.
+              {t("trustHeadline")}
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              R2R Medical accompagne les professionnels, cliniques, pharmacies, cabinets et besoins
-              à domicile avec un catalogue structuré, une demande de devis rapide et un contact direct
-              via WhatsApp.
+              {t("trustCopy")}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Fournisseur agréé", "Devis rapide", "Livraison Maroc", "Support avant achat"].map((item) => (
+              {[t("chipApproved"), t("chipFastQuote"), t("chipMorocco"), t("chipPresale")].map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground/80"
@@ -485,10 +537,9 @@ function HomePage() {
               <div className="flex items-start gap-4">
                 <BrandSeal className="shrink-0" />
                 <div>
-                  <p className="font-display text-lg font-bold">Signal de confiance client</p>
+                  <p className="font-display text-lg font-bold">{t("trustSignal")}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    Le site présente clairement les produits, les demandes de devis et les moyens de
-                    contact pour rassurer les acheteurs avant la commande.
+                    {t("trustSignalText")}
                   </p>
                 </div>
               </div>
@@ -501,35 +552,35 @@ function HomePage() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                    Tableau de confiance
+                    {t("trustBoardKicker")}
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-bold">R2R Medical Maroc</h3>
                 </div>
                 <div className="rounded-full bg-success/10 px-3 py-2 text-xs font-bold text-success">
-                  Actif 7j/7
+                  {t("trustBoardActive")}
                 </div>
               </div>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {[
               {
                 icon: ShieldCheck,
-                    title: "Fournisseur agréé",
-                    text: "Positionnement clair pour les professionnels et achats médicaux au Maroc.",
+                    title: t("trustItem1Title"),
+                    text: t("trustItem1Text"),
               },
               {
                 icon: ClipboardList,
-                    title: "Devis structuré",
-                    text: "Panier, quantités, notes et message prêt pour accélérer la validation.",
+                    title: t("trustItem2Title"),
+                    text: t("trustItem2Text"),
               },
               {
                 icon: Truck,
-                    title: "Livraison nationale",
-                    text: "Demande adaptée à la ville, la quantité et l'urgence du besoin.",
+                    title: t("trustItem3Title"),
+                    text: t("trustItem3Text"),
               },
               {
                 icon: Headphones,
-                    title: "Conseil humain",
-                    text: "Assistant IA et WhatsApp guident rapidement vers les bons produits.",
+                    title: t("trustItem4Title"),
+                    text: t("trustItem4Text"),
               },
             ].map((item, index) => (
               <motion.div
@@ -550,9 +601,9 @@ function HomePage() {
               </div>
               <div className="mt-5 grid gap-4 border-t border-border pt-5 sm:grid-cols-3">
                 {[
-                  ["Maroc", "Couverture"],
-                  ["WhatsApp", "Contact direct"],
-                  ["Catalogue", "412 références"],
+                  ["Maroc", t("coverageLabel")],
+                  ["WhatsApp", t("directContact")],
+                  [t("navCatalog"), t("refCount")],
                 ].map(([value, label]) => (
                   <div key={label}>
                     <p className="font-display text-xl font-bold text-primary">{value}</p>
@@ -571,22 +622,22 @@ function HomePage() {
           <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Parcours client
+                {t("processKicker")}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">
-                De la recherche au devis, sans friction.
+                {t("processHeadline")}
               </h2>
             </div>
             <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-              Le client comprend rapidement où cliquer, quoi comparer et comment envoyer sa demande.
+              {t("processCopy")}
             </p>
           </div>
-          <div className="grid gap-4 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["1", "Chercher", "Trouvez le produit par catégorie, usage ou besoin."],
-              ["2", "Comparer", "Ajoutez aux favoris, comparez ou préparez un devis."],
-              ["3", "Envoyer", "Transmettez la demande complète sur WhatsApp."],
-              ["4", "Confirmer", "Validez disponibilité, livraison et détails techniques."],
+              ["1", t("step1Title"), t("step1Text")],
+              ["2", t("step2Title"), t("step2Text")],
+              ["3", t("step3Title"), t("step3Text")],
+              ["4", t("step4Title"), t("step4Text")],
             ].map(([step, title, text]) => (
               <div key={step} className="relative flex gap-4 border-l border-border bg-transparent py-2 pl-5">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
@@ -603,7 +654,7 @@ function HomePage() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="py-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t("ourCategories")}</span>
           <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">
@@ -613,38 +664,30 @@ function HomePage() {
             {t("categoryCopy")}
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {CATEGORIES.map((c, i) => (
-            <CategoryCard key={c.slug} category={c} index={i} />
+        <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {SPECIALTIES.slice(0, 8).map((s, i) => (
+            <SpecialtyCard key={s.slug} specialty={s} index={i} />
           ))}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/catalogue"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-soft hover:gap-3 transition-all"
+          >
+            {t("viewAll")} les univers médicaux <ArrowRight className="rtl-flip h-4 w-4" />
+          </Link>
         </div>
       </section>
 
-      {/* FEATURED */}
-      <section className="py-20 bg-surface">
+      {/* RECENTLY VIEWED (moved up — replaces priced products) */}
+      <section className="py-12 sm:py-20 bg-surface">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10 gap-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t("selection")}</span>
-              <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold">{t("pricedProducts")}</h2>
-            </div>
-            <Link
-              to="/catalogue"
-              className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all"
-            >
-              {t("viewAll")} <ArrowRight className="rtl-flip h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {featured.map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} />
-            ))}
-          </div>
+          <RecentlyViewedCarousel />
         </div>
       </section>
 
       {/* REQUESTED */}
-      <section className="relative py-20">
+      <section className="relative py-12 sm:py-20">
         <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden">
           <BrandMarquee className="border-primary/15 bg-primary/[0.055] py-3.5" />
         </div>
@@ -670,7 +713,7 @@ function HomePage() {
       </section>
 
       {/* WHY US */}
-      <section className="py-20 bg-surface">
+      <section className="py-12 sm:py-20 bg-surface">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t("why")}</span>
@@ -678,7 +721,7 @@ function HomePage() {
             {t("promiseTitle")}
           </h2>
         </div>
-        <div className="grid md:grid-cols-4 gap-5">
+        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-4">
           {[
             { icon: Package, title: t("fullCatalog"), text: t("fullCatalogText") },
             { icon: ShieldCheck, title: t("certifiedQuality"), text: t("certifiedQualityText") },
@@ -691,7 +734,7 @@ function HomePage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="p-8 rounded-2xl bg-card border border-border shadow-soft"
+              className="p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-soft"
             >
               <div className="h-12 w-12 rounded-xl gradient-primary text-primary-foreground grid place-items-center">
                 <f.icon className="h-6 w-6" />
@@ -707,21 +750,51 @@ function HomePage() {
       {/* TIMELINE */}
       <Timeline />
 
-      <Testimonials />
+      {/* CATALOGUES */}
+      <section className="relative overflow-hidden border-y border-border bg-[linear-gradient(180deg,oklch(0.98_0.01_245),transparent)] py-12 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                {t("libraryKicker")}
+              </span>
+              <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">
+                <span className="gradient-accent-text">{t("libraryHeadline")}</span>
+              </h2>
+              <p className="mt-3 text-muted-foreground">
+                {t("libraryCopy")}
+              </p>
+            </div>
+            <Link
+              to="/catalogues"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+            >
+              {t("libraryViewAll")} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-      {/* RECENTLY VIEWED */}
-      <RecentlyViewedCarousel />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {CATALOGS.map((c) => (
+              <CatalogCard key={c.slug} catalog={c} onPreview={setPreviewCatalog} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CatalogPreviewModal catalog={previewCatalog} onClose={() => setPreviewCatalog(null)} />
+
+      <Testimonials />
 
       {/* INSTAGRAM */}
       <InstagramSection />
 
       {/* CTA */}
-      <section className="py-24 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl gradient-primary p-12 md:p-20 text-center shadow-hero">
+      <section className="py-12 sm:py-24 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl gradient-primary p-8 sm:p-12 md:p-20 text-center shadow-hero">
           <div className="absolute inset-0 grid-pattern opacity-20" />
           <div className="relative">
             <Truck className="h-12 w-12 mx-auto text-primary-foreground/80" />
-            <h2 className="mt-6 font-display text-4xl font-bold text-primary-foreground md:text-6xl">
+            <h2 className="mt-6 font-display text-3xl font-bold text-primary-foreground sm:text-4xl md:text-6xl">
               {t("readyOrder")}
             </h2>
             <p className="mt-4 text-primary-foreground/80 max-w-xl mx-auto text-lg">

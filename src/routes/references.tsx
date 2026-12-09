@@ -18,7 +18,7 @@ export const Route = createFileRoute("/references")({
 const KPIS = [
   { icon: Building2, value: "120+", label: "Établissements clients" },
   { icon: MapPin, value: "12", label: "Régions desservies" },
-  { icon: Heart, value: "412", label: "Références au catalogue" },
+  { icon: Heart, value: "838", label: "Références au catalogue" },
   { icon: TrendingUp, value: "98 %", label: "Taux de satisfaction" },
 ];
 

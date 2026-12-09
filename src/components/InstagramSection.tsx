@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { Heart, Instagram, MessageCircle, ExternalLink } from "lucide-react";
 
-const INSTA_HANDLE = "r2r.medical";
-const INSTA_URL = `https://www.instagram.com/${INSTA_HANDLE}/`;
+import { INSTAGRAM_HANDLE as INSTA_HANDLE, INSTAGRAM_URL as INSTA_URL } from "@/lib/contact";
 
 // Mocked post grid — replace `image`/`href` with real Instagram posts when available.
 const POSTS = [

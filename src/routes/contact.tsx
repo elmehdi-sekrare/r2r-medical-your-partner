@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { MessageCircle, Mail, MapPin, Clock, Check, Phone, Send, Building2, Headphones, ShieldCheck } from "lucide-react";
+import { MessageCircle, Mail, MapPin, Check, Phone, Send, Building2, Headphones, ShieldCheck, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FAQSection } from "@/components/FAQ";
 import { useState } from "react";
 import { buildWhatsAppMessageUrl, openWhatsApp, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_EMAIL_HREF } from "@/lib/contact";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -17,6 +19,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { t } = useI18n();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -61,7 +64,7 @@ function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary"
             >
-              <Headphones className="h-4 w-4" /> Support & Devis
+              <Headphones className="h-4 w-4" /> {t("contactPill")}
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -69,8 +72,8 @@ function ContactPage() {
               transition={{ delay: 0.1 }}
               className="mt-6 font-display text-4xl md:text-6xl font-bold tracking-tight"
             >
-              Parlons de votre{" "}
-              <span className="gradient-accent-text">projet médical</span>
+              {t("contactHeroA")}{" "}
+              <span className="gradient-accent-text">{t("contactHeroB")}</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -78,7 +81,7 @@ function ContactPage() {
               transition={{ delay: 0.2 }}
               className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto"
             >
-              WhatsApp, formulaire ou téléphone — choisissez le canal qui vous convient pour obtenir un devis rapide.
+              {t("contactHeroCopy")}
             </motion.p>
           </div>
 
@@ -90,9 +93,9 @@ function ContactPage() {
             className="mt-12 grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto"
           >
             {[
-              { icon: MessageCircle, label: "WhatsApp", sub: "Réponse en minutes", color: "bg-whatsapp text-whatsapp-foreground", action: () => openWhatsApp() },
-              { icon: Phone, label: WHATSAPP_DISPLAY, sub: "Lun–Sam, 8h–18h", color: "bg-primary text-primary-foreground" },
-              { icon: MapPin, label: "Tout le Maroc", sub: "Livraison nationale", color: "bg-secondary text-secondary-foreground" },
+              { icon: MessageCircle, label: "WhatsApp", sub: t("replyMinutes"), color: "bg-whatsapp text-whatsapp-foreground", action: () => openWhatsApp() },
+              { icon: Phone, label: WHATSAPP_DISPLAY, sub: t("openingHours"), color: "bg-primary text-primary-foreground" },
+              { icon: MapPin, label: "El Oulfa, Casablanca", sub: t("deliveryNational"), color: "bg-secondary text-secondary-foreground" },
             ].map((item, i) => (
               <motion.button
                 key={item.label}
@@ -116,6 +119,20 @@ function ContactPage() {
 
       {/* Main content */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div className="mb-12 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+            <div className="flex items-center gap-2 text-primary"><MapPin className="h-4 w-4" /><span className="text-xs font-bold uppercase tracking-wider">{t("cardAddress")}</span></div>
+            <p className="mt-2 text-sm leading-relaxed text-foreground">{COMPANY_ADDRESS}</p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+            <div className="flex items-center gap-2 text-primary"><Mail className="h-4 w-4" /><span className="text-xs font-bold uppercase tracking-wider">{t("cardEmail")}</span></div>
+            <a href={COMPANY_EMAIL_HREF} className="mt-2 block break-all text-sm font-semibold text-foreground hover:text-primary">{COMPANY_EMAIL}</a>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+            <div className="flex items-center gap-2 text-primary"><Clock className="h-4 w-4" /><span className="text-xs font-bold uppercase tracking-wider">{t("cardHours")}</span></div>
+            <p className="mt-2 text-sm text-foreground">{t("openingHours")}</p>
+          </div>
+        </div>
         <div className="grid lg:grid-cols-2 gap-10">
           {/* WhatsApp CTA */}
           <motion.div
@@ -127,25 +144,25 @@ function ContactPage() {
             <div className="absolute inset-0 grid-pattern opacity-15" />
             <div className="relative">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider backdrop-blur">
-                <MessageCircle className="h-4 w-4" /> Canal recommandé
+                <MessageCircle className="h-4 w-4" /> {t("waCanalRecommended")}
               </div>
               <h2 className="mt-6 font-display text-3xl font-bold">WhatsApp</h2>
               <p className="mt-4 text-lg opacity-90 leading-relaxed">
-                Notre équipe vous répond en quelques minutes pour devis, conseils techniques et suivi de commande.
+                {t("waContactCopy")}
               </p>
               <button
                 onClick={() => openWhatsApp()}
                 className="mt-8 inline-flex items-center gap-2 h-14 px-8 rounded-full bg-whatsapp text-whatsapp-foreground font-bold text-lg shadow-elevated transition-transform hover:scale-105"
               >
-                <MessageCircle className="h-5 w-5" /> Écrire maintenant
+                <MessageCircle className="h-5 w-5" /> {t("waWriteNow")}
               </button>
               <p className="mt-4 text-sm opacity-80">{WHATSAPP_DISPLAY}</p>
 
               <div className="mt-10 grid grid-cols-3 gap-4">
                 {[
-                  { icon: Clock, label: "Réponse rapide", sub: "< 5 min" },
-                  { icon: ShieldCheck, label: "Devis gratuit", sub: "Sans engagement" },
-                  { icon: Building2, label: "Pro & Particulier", sub: "Tous profils" },
+                  { icon: Clock, label: t("waBadgeFast"), sub: "< 5 min" },
+                  { icon: ShieldCheck, label: t("waBadgeFree"), sub: t("waBadgeFreeSub") },
+                  { icon: Building2, label: t("waBadgePro"), sub: t("waBadgeProSub") },
                 ].map((item) => (
                   <div key={item.label} className="rounded-2xl bg-white/10 p-4 backdrop-blur text-center">
                     <item.icon className="h-5 w-5 mx-auto opacity-80" />
@@ -169,8 +186,8 @@ function ContactPage() {
                 <Send className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold">Demande guidée</h2>
-                <p className="text-sm text-muted-foreground">Devis envoyé sur WhatsApp en 1 clic</p>
+                <h2 className="font-display text-2xl font-bold">{t("formGuidedTitle")}</h2>
+                <p className="text-sm text-muted-foreground">{t("formGuidedSub")}</p>
               </div>
             </div>
 
@@ -183,13 +200,13 @@ function ContactPage() {
                 <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-success/20">
                   <Check className="h-8 w-8 text-success" />
                 </div>
-                <p className="mt-4 font-display text-xl font-bold">Merci pour votre demande !</p>
-                <p className="mt-2 text-sm text-muted-foreground">Notre équipe vous contactera très rapidement.</p>
+                <p className="mt-4 font-display text-xl font-bold">{t("formSuccess")}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{t("formSuccessSub")}</p>
                 <button
                   onClick={() => setSubmitted(false)}
                   className="mt-6 inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
                 >
-                  Nouvelle demande
+                  {t("formNew")}
                 </button>
               </motion.div>
             ) : (
@@ -198,16 +215,16 @@ function ContactPage() {
                 className="mt-8 space-y-4"
               >
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <InputField label="Nom" required value={form.name} onChange={(v) => update("name", v)} />
-                  <InputField label="Téléphone" type="tel" required value={form.phone} onChange={(v) => update("phone", v)} />
+                  <InputField label={t("formName")} required value={form.name} onChange={(v) => update("name", v)} />
+                  <InputField label={t("formPhone")} type="tel" required value={form.phone} onChange={(v) => update("phone", v)} />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <InputField label="Ville" required value={form.city} onChange={(v) => update("city", v)} />
-                  <InputField label="Quantité" value={form.quantity} onChange={(v) => update("quantity", v)} />
+                  <InputField label={t("formCity")} required value={form.city} onChange={(v) => update("city", v)} />
+                  <InputField label={t("formQuantity")} value={form.quantity} onChange={(v) => update("quantity", v)} />
                 </div>
-                <InputField label="Produit recherché" required value={form.product} onChange={(v) => update("product", v)} placeholder="Nom du produit ou catégorie" />
+                <InputField label={t("formProduct")} required value={form.product} onChange={(v) => update("product", v)} placeholder={t("formProductPlaceholder")} />
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Message</label>
+                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("formMessage")}</label>
                   <textarea
                     rows={4}
                     value={form.message}
@@ -220,7 +237,7 @@ function ContactPage() {
                   className="w-full h-14 rounded-xl gradient-primary text-primary-foreground font-bold text-lg shadow-soft hover:shadow-elevated transition-shadow"
                 >
                   <Send className="inline h-5 w-5 mr-2" />
-                  Envoyer sur WhatsApp
+                  {t("formSubmit")}
                 </button>
               </form>
             )}
